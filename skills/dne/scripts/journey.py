@@ -270,6 +270,8 @@ def _travel(ctx, intent: dict) -> dict:
     """travel — go to a place on the campaign map, one stretch at a time.
 
     {"action": "travel", "to": "Market", "mode": "foot" | "wagon" | "horse" | "ship"}
+    Speed is miles in a whole day with its rests: foot 24, wagon 20, horse 36, ship 48 (half a mile on foot is 30
+    minutes), times the terrain and anything slowing the road.
     The route is worked out leg by leg. A leg that is closed stops the party before it; an event that comes due
     on the road stops them at that minute. Either way the turn waits for a decision:
       continue — go on (the remaining route is worked out again from where they are)

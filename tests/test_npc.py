@@ -86,7 +86,7 @@ class NpcTests(unittest.TestCase):
         self.assertIn("| Carlos Vane | พลโท | independent |  | hostile |  |", (self.camp / "npcs.md").read_text(encoding="utf-8"))
         entry = self.full().split("## Carlos Vane", 1)[1]
         for part in ("**Aliases:** คาลอส, พลโทคาลอส", "**CR/Level:** CR 12", "**HP:** 148 | **AC:** 16", "### History",
-                     "**Background:** <fill: background", "15 May 2026: first met the party"):
+                     "**Background:** <fill: background", "15 May 2026: <fill: how they first met the party"):
             self.assertIn(part, entry)
         self.assertIn("## Kavin Techaporn", self.full())                       # earlier entries are untouched
         self.assertEqual(self.npc("add", "--name", "carlos vane", "--role", "x", "--cr", "1", ok=False).returncode, 1)

@@ -119,7 +119,8 @@ def check(campaign: str) -> tuple[str, str]:
     if news:
         lines += ["New since then:"] + news
     lines += ["Ask the players: bring this world up to v" + engine + "? (SKILL-commands.md → "
-              "\"Update a world to the engine version\"). Yes → run `audit`, do every item, then `mark`; "
+              "\"Update a world to the engine version\"). Yes → run `audit`, do every item (it may list none: a release "
+              "can change nothing in a saved world), then `mark`; "
               "no → `mark --declined` (they won't be asked again until a newer version)."]
     return "update", "\n".join(lines)
 

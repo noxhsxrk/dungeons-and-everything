@@ -292,7 +292,7 @@ def cmd_add(campaign: str, args) -> int:
         "- <fill: at least two relationships, as **Knows / Owes / Hates / Fears / Allied with:** name — why>\n"
         "\n### History\n"
         "- **Background:** <fill: background, 3-5 sentences on where they come from and what made them who they are>\n"
-        f"- {when}: first met the party. <fill: how they met>\n")
+        f"- {when}: <fill: how they first met the party, in the table's language>\n")
     full = camp / "npcs-full.md"
     old = full.read_text(encoding="utf-8") if full.exists() else f"# NPCs (full entries) — {campaign}\n"
     full.write_text(old.rstrip("\n") + "\n\n" + entry, encoding="utf-8")

@@ -104,6 +104,8 @@ def _roll(ctx: Ctx, intent: dict) -> dict:
     """roll — one roll for one character.
 
     Braid: {"actor": "Mira", "action": "roll", "approach": "finesse", "label": "slip past the guard"}
+    `actor` is who rolls (default "Party"): name the faction or NPC for a roll of your own, and add "secret": true
+    to keep its result with you (a hidden check, a faction's move); `label` only names the roll.
     5e:    {"actor": "Mira", "action": "roll", "spec": "1d20+5", "dc": 13, "label": "Stealth"}
     With roll_mode: players the turn waits for that player's dice (5e: the d20 before bonuses; Braid: both d6 added);
     with roll_mode: auto the engine rolls. Either way the roll happens once: sending the turn
@@ -150,7 +152,7 @@ def _roll(ctx: Ctx, intent: dict) -> dict:
         data["degree"] = graded["degree"] if (num, sides) == (1, 20) else None
         data["passed"] = graded["passed"]
     return {"status": "done", "elapsed_minutes": 0, "data": data,
-            "visible_events": [{"type": "roll", "recipient": "party",
+            "visible_events": [{"type": "roll", "recipient": "dm" if intent.get("secret") else "party",
                                 "text": f"{actor} rolls {data['label'] or intent.get('spec', '')}: {total}"}]}
 
 
@@ -226,7 +228,8 @@ def _check(ctx: Ctx, intent: dict, system: str) -> dict:
         data["stress_crossed"] = mechanics.push(ctx, actor)
     said = f"{graded['total']}, {graded['degree']}" if system == "core" else f"the oracle says {graded['degree']}"
     return {"status": "done", "elapsed_minutes": 0, "data": data,
-            "visible_events": [{"type": "roll", "recipient": "party", "text": f"{actor} rolls {label}: {said}"}]}
+            "visible_events": [{"type": "roll", "recipient": "dm" if intent.get("secret") else "party",
+                                "text": f"{actor} rolls {label}: {said}"}]}
 
 
 def _odds(ctx: Ctx, intent: dict, actor: str, system: str) -> str:

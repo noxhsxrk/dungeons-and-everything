@@ -100,6 +100,15 @@ def _from_record(world, name: str) -> dict:
                  for m in [re.search(rf"\*\*{key}:\*\*\s*([^|\n]+)", entry or "")] if m and not m.group(1).strip().startswith("<")}
     except Exception:
         found = {}
+    try:                                          # npcs.md has a Location column too; the two drift apart
+        rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in
+                (world.camp / "npcs.md").read_text(encoding="utf-8").splitlines() if line.lstrip().startswith("|")]
+        col = next(i for i, h in enumerate(rows[0]) if h.casefold() == "location")
+        listed = next((r[col] for r in rows[2:] if r and r[0].casefold() == name.casefold() and len(r) > col), "")
+        if listed and listed != found.get("location"):
+            found["location_in_npcs_md"] = listed
+    except (OSError, StopIteration, IndexError):
+        pass
     if not found:
         return {"why": "unknown"}
     return {"why": "no structured day: from their record (set one with `npc_schedule` to have the engine place them)",

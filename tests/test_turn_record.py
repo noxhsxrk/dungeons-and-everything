@@ -99,6 +99,12 @@ class TurnRecordTests(EngineCase):
         self.assertTrue(out["results"][0]["repeat"])
         self.assertEqual(out["results"][0]["data"]["holder"], "npc:Bren")
 
+    def test_a_secret_roll_stays_with_the_gm(self):
+        # playtest: a faction's roll went out as "Party rolls …" for everyone to see
+        out = self.do("the Tollmen try the lock", {"action": "roll", "actor": "Tollmen", "spec": "1d20+2", "secret": True})
+        self.assertEqual([e["recipient"] for e in out["visible_events"] if e["type"] == "roll"], ["dm"])
+        self.assertIn("Tollmen rolls", out["visible_events"][0]["text"])
+
     def test_finishing_twice_changes_nothing_more(self):
         self.do("[Mira]: shut it", CLOSE)
         done = self.turn.finish("oldworld", "Shut.")

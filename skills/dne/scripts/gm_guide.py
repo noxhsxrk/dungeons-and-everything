@@ -125,6 +125,8 @@ def session_start(campaign: str) -> list[str]:
             steps.append(f"{_py('sheet.py')} -c {campaign} check   (every character sheet against the Braid rules)")
             steps.append('A new session: send {"action": "pool", "refill": "session"} among the first turn\'s intents '
                          "(tokens come back up to 1).")
+            steps.append("Harm, stress and tokens are the engine's (its block in state.md, `sheet.py show`). Where the "
+                         "Party status line in Current Situation says otherwise, the line is wrong: correct it.")
             import modules                        # lazily: table imports gm_guide, the engine imports modules
             on = modules.enabled(campaign)
             if on:

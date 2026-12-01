@@ -21,6 +21,11 @@ Found by two Theater playtests of 2.1.2 (Braid with the world engine on; 5e with
 - A new `fight` clears harm tracks of nameless enemies left by an earlier one (five new brothers started at "2/3"); every turn's note says when a fight is still open.
 - Theater: `judge` on a 7–9 asks again in a `play:` beat (that PC is the viewer's); `pick` after a `play` says so; choices stored by an older script get their undo point; `undo` and `redo` say what they did to the dice; `oracle.py event` and `scene` take `--campaign --question` and go on the record; `status` counts oracle answers.
 
+- `where` also gives the Location in `npcs.md` when it differs from the record's.
+- A `roll` with `"secret": true` keeps its result with the GM (a faction's or an NPC's roll went out as "Party rolls …").
+- `npc.py add` no longer writes an English "first met the party" sentence into a campaign in another language.
+- Docs that sent GMs two ways: hidden rolls under `roll_mode: auto`; `label` (the roll's name) against `use_label` (a sheet label's +1); travel speed; what `audit` listing nothing means; the engine's harm, stress and tokens against the Party status line.
+
 ### Changed
 - Theater rules: the careful move must still change the scene; 5e Inspiration is called before the roll; an Inspiration award does not name the list; a split party and a 5e round as one beat; a `play:` that cannot be done is said again in the same beat; at load, no dice question and no cold open; the oracle answers facts, not what an NPC wants.
 

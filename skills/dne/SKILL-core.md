@@ -36,7 +36,7 @@ prints each action's manual). Python keeps every number; you decide what it mean
   once, `{"action": "pool", "refill": "session"}` at each session start, `{"action": "pool", "owner": "Mira", "id":
   "tokens", "step_up": true}` to spend.
 - **Engine:** `{"action": "roll", "actor": "Mira", "approach": "wits", "label": "pick the lock"}` rolls 2d6 + Mira's
-  Wits from her sheet; conditions on that approach apply by themselves. Add `"push": true` or `"help": "Theo"`. With
+  Wits from her sheet (`label` only names the roll; a sheet label's +1 is `use_label`, below); conditions on that approach apply by themselves. Add `"push": true` or `"help": "Theo"`. With
   a label or a difficulty, send the whole modifier as a spec and keep the approach for its conditions
   (`"spec": "2d6+3", "approach": "wits"` = Wits +2 and a label). `judge`, `flashback`, `bargain` and `search` take
   the same `approach`, `push` and `help` (in the intent or its `roll`). With `roll_mode: players` the player sends the
@@ -101,7 +101,7 @@ does; you ask for the roll that matters; enemies never roll — they act through
   more pushes; they take a lasting **scar** (a condition, −1 on one approach, cleared at a milestone) and stress goes
   back to 0. The engine does the reset and keeps the scar owed, on every turn's note, until you send it as a
   condition that clears at `"milestone"`, named for what it left in the table's language (`Scar: …`, `แผลใจ: …`); the
-  player picks the approach. Modules that bring fear or composure use this same track unless they say otherwise.
+  player picks the approach (one that has no scar yet, while there is one). Modules that bring fear or composure use this same track unless they say otherwise.
 - **How much:** an enemy deals the harm of its threat (section 4): 1 from a nuisance, up to 3 from something
   overwhelming. Armour or cover that fits takes 1 off. Stress follows the same 1 / 2 / 3 for an unsettling, a
   distressing or a horrifying moment.

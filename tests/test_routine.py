@@ -42,6 +42,11 @@ class RoutineTests(EngineCase):
         self.assertIsNone(got["place"])
         self.assertEqual(got["record"], {"schedule": "at the ferry from dawn to dusk, the inn after dark", "location": "The Ford"})
         self.assertEqual(self.where("Nobody Known")["why"], "unknown")
+        # npcs.md keeps a Location too: when the two disagree, both are given
+        npcs = self.camp / "npcs.md"
+        npcs.write_text(npcs.read_text(encoding="utf-8") + "| Old Hesk | ferryman | independent | Market | neutral | |\n",
+                        encoding="utf-8")
+        self.assertEqual(self.where("Old Hesk")["record"]["location_in_npcs_md"], "Market")
 
     def test_a_trip_that_costs_is_paid_when_he_sets_out_or_not_made(self):
         self.do("the guild pays for the stall", {**MARKET_DAY, "cost": {"payer": "Millers' Guild", "wealth": 2}})
