@@ -8,6 +8,24 @@ The installed version is in the `VERSION` file at the repo root. Run `/dne updat
 
 ## [Unreleased]
 
+## [2.0.6-alpha] — 2026-12-01 — Playtest fixes
+
+### Changed
+- `SKILL.md` is now a 5.6 KB entry (the three session rules and which file to read); the GM rules moved to `SKILL-gm.md`, which its rule 1 sends every agent to read whole. `SKILL-commands.md` and `SKILL-scripts.md` are read by section, never whole.
+
+### Fixed
+- `turn.py`: an intent missing a field (a `set` with no `thing`) crashed every `resolve` and `resume` and left the turn stuck for good. It is now refused with what is wrong, and the turn goes on.
+- `turn.py resolve`: an intent sent again in the same turn (a second `where`) gave no result; it now gives its answer back, marked `repeat`.
+- Braid tokens: the session refill filled them to 3; it now brings them back up to 1 and keeps any carried over (SKILL-core §1). A pool can set its own `refill_to`.
+- `fact`: the place learned every fact as common knowledge, so a theft nobody saw was the whole inn's news. The place now hears of it only when no witnesses are named or with `"public": true`.
+- `knows`: an NPC present in the scene also gets `common_here`, what everyone at that place has heard.
+- `travel`: arriving moves the scene to the new place (no one recorded present) and says to send `scene`; later turns described the place the party had left.
+- `search`, `accuse` and `make_the_case` find the case when there is only one; with more, the error lists their ids.
+- A Braid fight could never end (no HP for `end_when`): `{"action": "fight", "end": "<what settled it>"}` closes any fight.
+- A PC's 7–9 on a Braid `roll` (or a token step-up to it) now says to end the turn on the player's choice of cost.
+- `save_check.py`: the header row waits for the session count to go up (a second session on the same day ticked it at once); a new row for `## Faction Moves`; with no display, the NPCs met are found in the engine's narration too, not only in last session's display tail.
+- `tutor_mode` is session-scoped but stayed on into the next load; session start now turns it off. The second session mark of one `/dne load` (within 30 minutes) keeps the first one's start, baselines and tutor mode.
+
 ## [2.0.5-alpha] — 2026-11-26 — NPCs know only their own
 
 ### Fixed
