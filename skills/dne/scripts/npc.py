@@ -308,6 +308,7 @@ def cmd_add(campaign: str, args) -> int:
         if not campaign_graph._node_by_id(data, node_id):
             data["nodes"].append({"id": node_id, "type": "npc", "name": name})
             campaign_graph._save(campaign, data)
+            print(f"Graph node `{node_id}` added for {name}: use this id in edges, do not add another.")
     if braid:
         print(f"Created {name}: threat {threat}, {threat_stats(threat)['harm']} harm boxes, deals "
               f"{threat_stats(threat)['deals']} harm.")

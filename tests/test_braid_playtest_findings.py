@@ -206,11 +206,13 @@ class BuiltWorld(unittest.TestCase):
         self.assertEqual(code, 0, out)
         code, out = self.py("turn.py", "-c", "monsoon", "resolve", "--intents", json.dumps([
             {"action": "track", "owner": "Mira Vale", "id": "composure", "min": 0, "max": 10, "set": 8},
-            {"action": "pool", "owner": "Mira Vale", "id": "tokens", "max": 3, "set": 2}]))
+            {"action": "pool", "owner": "Mira Vale", "id": "tokens", "max": 3, "set": 2},
+            {"action": "pool", "owner": "Mira Vale", "id": "sand", "die": "d6"}]))
         self.assertEqual(code, 0, out)
         out = self.py("sheet.py", "-c", "monsoon", "show", "Mira Vale")[1]
         self.assertIn("Composure 8/10", out)
         self.assertIn("Tokens 2/3", out)
+        self.assertIn("Sand d6", out)                      # a usage die printed as "Sand 0/3"
 
     def test_a_playtest_shaped_world_is_up_to_date_by_check_and_audit(self):
         kit = {"_meta": {"name": "Ban Lom Mor", "genre": "mystery, horror", "premise": "A village in the monsoon"},

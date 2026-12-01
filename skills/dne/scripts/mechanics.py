@@ -244,7 +244,7 @@ def _step_up(ctx, rec: dict, intent: dict) -> dict:
     wdb.put(ctx.db, "step_up", aid, {"steps": steps, "degree": graded["degree"]})
     return done({"owner": rec["owner"], "id": rec["id"], "value": rec["value"], "check": aid, "actor": actor,
                   "was": data["degree"], "degree": graded["degree"], "passed": graded["passed"],
-                  **({"player_chooses": turn.COST_CHOICE}
+                  **({"player_chooses": turn.cost_choice(ctx.campaign)}
                      if graded["degree"] == "success at a cost" and turn.is_pc(ctx.campaign, actor) else {})},
                  refresh="clocks", visible_events=[{"type": "roll", "recipient": "party",
                                                     "text": f"{actor} spends {cost} {rec['id'].removesuffix('s') if cost == 1 else rec['id']}: {graded['degree']}"}])

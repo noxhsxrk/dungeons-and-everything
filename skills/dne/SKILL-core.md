@@ -154,7 +154,7 @@ when a roll against it misses. Named enemies also get a motive and a weakness.
 ## 6. GM procedure
 
 1. Describe the situation and ask "what do you do?". Follow the fiction; roll only by section 1.
-2. Before a roll, name the stakes and the possible cost; on 7–9 make the player choose (`judge` asks them; after a `roll`, end the turn on that choice and wait for their answer).
+2. Before a roll, name the stakes and the possible cost; on 7–9 make the player choose (`judge` asks them; after a `roll`, end the turn on that choice and wait for their answer). In Theater Mode nobody answers: SKILL-gm.md → Theater Mode says who does.
 3. On a failure, make a move that follows from what is happening. Never "nothing happens"; the situation always
    changes. Moves:
    - inflict harm or stress, as established

@@ -84,6 +84,17 @@ def _unchanged_since(camp: Path, name: str, title: str, since: float, now: str) 
     return False
 
 
+def _file_unchanged_since(camp: Path, name: str, since: float) -> bool:
+    """True when this session's first snapshot holds the same bytes: the file was last written by the load
+    (a faction turn, a calendar read), not by the save. No snapshot this session → False; the file time decides."""
+    for d in sorted(d for d in (camp / ".snapshots").glob("turn_*") if d.is_dir() and (_mtime(d) or 0) >= since):
+        try:
+            return (d / "campaign" / name).read_bytes() == (camp / name).read_bytes()
+        except OSError:
+            continue
+    return False
+
+
 def _mtime(p: Path) -> float | None:
     try:
         return p.stat().st_mtime
@@ -272,7 +283,7 @@ def checklist(campaign: str, since: float) -> list[tuple[bool, str]]:
                        ("graph.json", "relationship edges opened/closed this session"),
                        ("world.md", "threat stage, faction attitudes, settlement facts that changed")):
         if (camp / name).exists():
-            items.append((done(name), f"{name}: {what}"))
+            items.append((done(name) and not _file_unchanged_since(camp, name, since), f"{name}: {what}"))
     items.append((done("session-tail.md") or done("session_tail.json"),
                   "session tail: `verify_tail.sh` / `write_canonical_tail.py` (SKILL-commands → /dne save)"))
     return items

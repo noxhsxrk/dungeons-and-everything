@@ -124,7 +124,9 @@ def engine_state(campaign: str, names: list) -> dict:
             out["conditions"] = [f"{c['name']} {int(c.get('mod') or 0):+d}" for c in wdb.all_of(db, "condition").values()
                                  if str(c.get("owner", "")).casefold() in keys]
             # every other track and pool the engine holds for them (composure, tokens, realm, …)
-            out["other"] = [f"{r['id'].capitalize()} {r['value']}/{r.get('max', '?')}" for kind in ("track", "pool")
+            out["other"] = [f"{r['id'].capitalize()} " + (r["die"] if r.get("die") else "gone" if r.get("gone")
+                                                           else f"{r['value']}/{r.get('max', '?')}")   # a usage die has no points
+                            for kind in ("track", "pool")
                             for r in wdb.all_of(db, kind).values()
                             if str(r.get("owner", "")).casefold() in keys and r.get("id") not in ("harm", "stress")
                             and isinstance(r.get("value"), int)]

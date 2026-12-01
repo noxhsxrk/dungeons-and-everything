@@ -227,6 +227,11 @@ def cmd_add_node(args) -> int:
         print(f"error: node id '{node_id}' already exists. use --id to override.",
               file=sys.stderr)
         return 1
+    twin = next((n for n in data.get("nodes", []) if n.get("type") == args.type
+                 and str(n.get("name", "")).casefold() == args.name.casefold()), None)
+    if twin:                                  # `npc.py add` made npc_<name>; a second id for the same person split their edges
+        print(f"error: {args.name} is already node '{twin['id']}': use that id.", file=sys.stderr)
+        return 1
     node = {
         "id": node_id,
         "type": args.type,

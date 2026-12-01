@@ -191,6 +191,22 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/character.py xp --level 1 --gained 150
 
 ---
 
+## Theater dice — `scripts/theater.py`
+
+For Theater mode (`theater: on`, SKILL-gm.md → Theater Mode): the GM lists what a PC might do, the dice choose.
+
+```bash
+python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP choices --pc "Mira" --drive "…" --flaw "…" --bond "…" --careful "…"   # after each beat's narration; `--other "…"` adds more
+python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP pick --pc "Mira"                       # the viewer said "next": her action this beat
+python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP pick --ask "the price of the 7-9" "pay the guard" "take the worse position"   # a question the rules would put to a player
+python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP play --pc "Mira" "<the viewer's text after play:>"   # the viewer plays this beat
+python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP status
+```
+
+`choices` needs three or more, one of them `--flaw`. Each list and each roll is logged in the campaign's `theater.json`, and a roll is made once (asking again in the same beat returns the same answer). `/dne undo` drops the undone beat's rolls and puts its choices back unrolled. Odds are even; a flaw counts twice while that PC's Braid `stress` track is at half or more.
+
+---
+
 ## Save checklist — `scripts/save_check.py`
 
 ```bash

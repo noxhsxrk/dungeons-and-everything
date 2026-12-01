@@ -107,6 +107,16 @@ class SaveCheckTests(unittest.TestCase):
                 os.environ.pop(k, None)
         self.assertIn("this session's narration: Rina Saelim (now: friendly); Kavin Techaporn", self.run_check())
 
+    def test_a_file_the_load_wrote_is_not_ticked_until_the_save_changes_it(self):
+        # playtests: graph.json and factions.json ticked from a load-time write, with nothing saved to them
+        os.utime(self.camp / "graph.json", None)                       # written at load
+        snap = self.camp / ".snapshots" / "turn_0001" / "campaign"
+        snap.mkdir(parents=True)
+        (snap / "graph.json").write_text("{}", encoding="utf-8")       # the first turn's snapshot has the same bytes
+        self.assertIn("☐ graph.json", self.run_check())
+        (self.camp / "graph.json").write_text('{"edges": [1]}', encoding="utf-8")
+        self.assertIn("✓ graph.json", self.run_check())
+
     def test_bad_since_is_an_error(self):
         r = subprocess.run([sys.executable, str(SCRIPTS / "save_check.py"), "-c", "glitch", "--since", "yesterday"],
                            capture_output=True, encoding="utf-8", env=self.env)

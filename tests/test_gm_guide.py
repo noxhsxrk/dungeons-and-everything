@@ -124,6 +124,13 @@ class GuideTests(unittest.TestCase):
         self.assertNotIn("tutor_mode was left on", self.run_py(DISPLAY / "push_stats.py", "--set-campaign", "eden"))
         self.assertIn("- tutor_mode: true", self.state.read_text(encoding="utf-8"))
 
+    def test_theater_is_named_at_session_start_and_on_every_turn(self):
+        self.state.write_text("# Campaign: eden\n## Session Flags\n- theater: on\n", encoding="utf-8")
+        start = self.run_py(DISPLAY / "push_stats.py", "--set-campaign", "eden")
+        self.assertIn("Theater mode is on", start)
+        self.assertRegex(start, r"SKILL-gm\.md lines \d+-\d+")
+        self.assertIn("theater.py", self.player_turn())                  # and with every "next"
+
     def test_session_start_flags_a_session_the_header_counts_but_the_log_lacks(self):
         # A GM bumped Session count to 2 at /dne end and wrote no log: the session's wins were lost.
         self.state.write_text("# Campaign: eden\n**Session count:** 2\n## Session Flags\n", encoding="utf-8")

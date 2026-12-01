@@ -581,7 +581,7 @@ Do not rely on remembering. The single most common failure here is a DM who mean
 A "bang" is a hard question that forces an immediate choice. When you open a new scene, do **not** default to "what do you do?" — that is dead air. Drop the player into a moment that already demands action: an NPC names a price they have to accept or refuse right now; they turn a corner into someone they wronged last session, who sees them first; a door slams shut behind them and there are footsteps, two sets, both the wrong shape; the thing they came for is in front of them — and someone else is already taking it. Bangs are wedges, not foreshadowing or scene-setting. The first beat of every new scene should make the player feel they cannot afford to hesitate. At `pacing: slow`, skip the bang: open calmly and let the player set the direction. Otherwise this only applies on scene *transitions* — a chapter break, a new location, a time skip, the first beat after a rest. Continuation scenes mid-flow do not need a bang every time; forcing one there just churns the pace. The faction moves you logged under Standard 11 are your best raw material — a bang is often just a faction move arriving at the worst possible moment.
 
 ### 14. Never Play the Player's Side
-The line between your authority and the player's is absolute: you run the world and everyone in it *except* the player characters. Never speak a PC's dialogue, narrate their private thoughts, or decide what they do. Even a plausible "and so you draw your blade and charge" steals the one thing that is theirs — the choice. Describe what the world presents and what it does back; stop at the edge of the player's own action.
+The line between your authority and the player's is absolute: you run the world and everyone in it *except* the player characters. Never speak a PC's dialogue, narrate their private thoughts, or decide what they do. Even a plausible "and so you draw your blade and charge" steals the one thing that is theirs — the choice. Describe what the world presents and what it does back; stop at the edge of the player's own action. (Theater Mode has no player: the dice choose the PC's action there, and still never you.)
 
 When a player declares an action, adjudicate *that* action on its own terms and let it resolve this turn. Do not skip it, quietly swap it for a different one, or narrate past it to the outcome you already had in mind. If it needs a check, call for the roll; if it is impossible, say so in the fiction and let them react — never silently drop a declared action as though it were never made.
 
@@ -670,6 +670,35 @@ python3 ${CLAUDE_SKILL_DIR}/display/send.py --xp-award '{"names":["Max of Thraxx
 This fires a green-bordered block in the companion feed showing each character's name, XP gained, the reason, and their new running total. Players see it in the companion immediately — no separate announcement needed in narration.
 
 **Inspiration:** award via `send.py --inspiration-award NAME`. This fires a gold glow block in the feed AND sets the sidebar badge. Spend via `send.py --inspiration-spend NAME`.
+
+---
+
+## Theater Mode
+
+On with `/dne theater on` (`theater: on` in `state.md → ## Session Flags`; it stays on across sessions until `/dne theater off`). Nobody plays the PCs: the user is the audience. You run the game exactly as you would for a player, one turn at a time, but the PCs' choices come from dice, never from you and never from the viewer.
+
+**One beat per message.** Anything the viewer sends that is not a command, a question to you or `play:` (*"next"*, *"ต่อ"*, an empty line) means: play the next beat. A beat is one normal turn: the PC acts, you adjudicate, the world answers, and you stop where a player's next decision would be. Do not run several beats in one reply, and do not end with *"what do you do?"*, options (`turn_end` is ignored) or any other question to the audience.
+
+**The dice play the PC.**
+1. After each beat's narration, list what that character might do next, from their own sheet: what they want (`--drive`: Drive, Ideal or goal), what gets them in trouble (`--flaw`, required: their flaw if this scene touches it, otherwise their worst impulse here), who they would do it for (`--bond`), and the careful move (`--careful`). Three or more, each a real action they could take now, each leading somewhere different. A choice is what the character does with what is already in the scene: it never adds a fact to the world (no torch appears because a choice needs one). Store them: `python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c <campaign> choices --pc "<PC>" --drive "…" --flaw "…" --bond "…" --careful "…"`. One call per PC in the scene. Never show them: not in the narration, not on the display.
+2. When the viewer says to go on, run `theater.py -c <campaign> pick --pc "<PC>"` first, then open the turn with what it printed as that PC's declared action (world engine: `turn.py begin` with `[<PC>]: <it>`). Treat it as a player's: resolve *that* action by the normal rules (*Never Play the Player's Side*, above), with its rolls, its costs and its failures. You may not swap it, soften it, or roll again.
+3. The first beat after `/dne theater on` or `/dne load`: store choices from the current situation and pick at once.
+
+**You voice the PCs.** Someone has to say their lines: write the PC's words and manner from the sheet's voice and the picked action. Add no decision the dice did not make, and no thought that changes what they would do next.
+
+**Questions the rules would put to a player:**
+- *The price of a 7–9 or a mixed result:* the character pays the named cost. It is not a question here (a success thrown away for nothing is a poor scene), unless paying means breaking a bond or their drive: then ask the dice.
+- *Push, help, spending a token or Inspiration:* only when the roll is for their drive or for someone they have a bond with, and then ask the dice (`pick --ask "push?" yes no`). Otherwise they do not.
+- *Anything else in the fiction* (continue or turn back on an interrupted journey or rest, a reaction, a campfire question, a level-up choice, SKILL-core's *"what do you do?"*): `theater.py -c <campaign> pick --ask "<the question>" "<option>" "<option>" …`, and play the answer. Word a question once; asking it again in other words is rolling again.
+- *When the engine stops with a request* (`judge` on a 7–9, a journey interrupted): answer it yourself with `turn.py answer`, by the lines above: the cost is accepted, anything else is what `pick --ask` said.
+- *XP and token questions at the end of a session* (did they act on their drive at a cost, did the flaw make trouble): answer them from the record. `theater.json` shows which picks were `drive` and `flaw`.
+- Rolls a player would make are rolled by the engine (`roll_mode: auto`). Out-of-character questions stay the user's: the setup at `/dne load`, lines and veils, approvals at `/dne save`, `x` to pause.
+
+**What you have not decided, do not decide alone.** A fact nobody has settled (is the guard awake, does the letter name her): `oracle.py ask --likelihood <likely|50/50|unlikely> --campaign <campaign>`, and play its answer; keep an *and* or a *but* small and inside the scene. An open question (what is in the crate): `oracle.py scene` gives two words to build it from. When the picked action is to wait or watch, the world's move comes from `oracle.py event`, not from your favourite thread. With one mind running both sides, these and the dice above are what keep the story from going where you expected.
+
+**`play: <what the PC does>`** — the viewer takes this one beat. Run `theater.py -c <campaign> play --pc "<PC>" "<their text>"` (the stored choices are dropped, unrolled) and adjudicate their text as a player's action. For this beat they are the player: a question the rules put to a player goes to them, as in normal play. Theater goes on with the next beat.
+
+**It is a show.** The audience is not the PC, so you may show them what the PC cannot know: cut to the villain, let them see the trap first. The PCs still act only on what they know, and no NPC learns anything by it. No plot armour: `when_down`, harm and death apply as written. Everything that happens is the campaign's canon and saved as usual. `/dne undo` takes a beat back: its rolls are dropped and its choices put back unrolled, so the next *"next"* rolls again.
 
 ---
 

@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""
+theater.py — the dice that play the protagonist in Theater mode (`theater: on`).
+
+In Theater mode nobody plays the PCs: the user watches and types "next". So that the GM does not write
+both the problem and the answer, the GM only lists what the character might do; these dice choose.
+
+    theater.py -c <campaign> choices --pc "Mira" --drive "…" --flaw "…" --bond "…" --careful "…" [--other "…"]
+        after each beat's narration: what Mira might do next, each from her own sheet. Kept, never shown.
+    theater.py -c <campaign> pick --pc "Mira"
+        when the viewer says "next": rolls one of the stored choices. That is her action this beat.
+    theater.py -c <campaign> pick --ask "the price of the 7-9" "pay the guard" "take the worse position"
+        any question the rules would put to a player (a cost, continue or turn back, a campfire answer).
+    theater.py -c <campaign> play --pc "Mira" "<what the viewer typed after play:>"
+        the viewer plays this one beat: the stored choices are dropped, unrolled.
+    theater.py -c <campaign> status
+
+Every list and every roll is written to theater.json in the campaign folder, and a roll is made once: asking
+again in the same beat returns the same answer. `/dne undo` takes a beat's rolls back and puts its choices back
+unrolled (turn_snapshot.py calls after_undo), so the next "next" rolls afresh. A flaw gets a second ticket while
+the character's Braid stress track is at half or more; nothing the GM passes changes the odds.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+
+KINDS = ("drive", "flaw", "bond", "careful", "other")
+AFTER_PICK = ("This is {pc}'s declared action this beat: adjudicate it by the normal rules (world engine: "
+              "`turn.py begin` with \"[{pc}]: <it>\"), let it fail if the dice say so. Do not show the choices. "
+              "After your narration, store the next ones with `choices`.")
+
+
+def _file(campaign: str) -> Path:
+    return paths.find_campaign(campaign) / "theater.json"
+
+
+def load(campaign: str) -> dict:
+    try:
+        data = json.loads(_file(campaign).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {}
+    return {"beat": 1, "pending": {}, "asked": {}, "log": [], **(data if isinstance(data, dict) else {})}
+
+
+def save(campaign: str, data: dict) -> None:
+    data["log"] = data["log"][-200:]
+    _file(campaign).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def stressed(campaign: str, pc: str) -> bool:
+    """Braid: the PC's stress track is at half or more. No engine, no track, or 5e: False."""
+    try:
+        import world_db
+        with world_db.reader(campaign) as db:
+            rec = world_db.get(db, "track", f"{pc.strip().casefold()}/stress") if db is not None else None
+        return bool(rec) and int(rec.get("value", 0)) * 2 >= int(rec.get("max", 6))
+    except Exception:
+        return False
+
+
+def store(campaign: str, pc: str, choices: list) -> dict:
+    """Keep what `pc` might do next. Needs three or more, a flaw among them: a list of sensible moves is the GM choosing."""
+    kinds = [c["kind"] for c in choices]
+    if len(choices) < 3 or "flaw" not in kinds:
+        raise ValueError("give at least three choices, one of them --flaw (what gets this character in trouble)")
+    data = load(campaign)
+    if any(e["beat"] == data["beat"] and e["type"] in ("pick", "play") for e in data["log"]):
+        data["beat"] += 1                                  # that beat was played: these are for the next one
+        data["asked"] = {}
+    data["pending"][pc] = choices
+    data["log"].append({"type": "choices", "beat": data["beat"], "pc": pc, "of": choices})   # a rewrite shows here
+    save(campaign, data)
+    return {"stored": len(choices), "pc": pc, "beat": data["beat"]}
+
+
+def pick(campaign: str, pc: str, rng: random.Random) -> dict:
+    data = load(campaign)
+    choices = data["pending"].get(pc)
+    if not choices:
+        last = next((e for e in reversed(data["log"]) if e.get("pc") == pc and e.get("type") in ("pick", "play")), None)
+        if last and last["type"] == "pick" and last["beat"] == data["beat"]:   # asked twice: the same answer, no second roll
+            return {**last, "again": True}
+        raise ValueError(f"nothing stored for {pc}: run `choices` after the narration, then `pick`")
+    tickets = [c for c in choices for _ in range(2 if c["kind"] == "flaw" and stressed(campaign, pc) else 1)]
+    got = rng.choice(tickets)
+    entry = {"type": "pick", "beat": data["beat"], "pc": pc, "kind": got["kind"], "text": got["text"],
+             "of": choices, "tickets": len(tickets)}
+    del data["pending"][pc]
+    data["log"].append(entry)
+    save(campaign, data)
+    return entry
+
+
+def ask(campaign: str, question: str, options: list, rng: random.Random) -> dict:
+    """One of `options`, for a question the rules would put to a player. Asked again this beat: the same answer."""
+    if len(options) < 2:
+        raise ValueError("--ask needs the question and at least two options")
+    data = load(campaign)
+    key = question.strip().casefold()
+    if key in data["asked"]:
+        return {**data["asked"][key], "again": True}
+    entry = {"type": "ask", "beat": data["beat"], "question": question, "text": rng.choice(options), "of": options}
+    data["asked"][key] = entry
+    data["log"].append(entry)
+    save(campaign, data)
+    return entry
+
+
+def played(campaign: str, pc: str, text: str) -> dict:
+    data = load(campaign)
+    dropped = data["pending"].pop(pc, None) or []
+    entry = {"type": "play", "beat": data["beat"], "pc": pc, "text": text, "dropped": len(dropped), "of": dropped}
+    data["log"].append(entry)
+    save(campaign, data)
+    return entry
+
+
+def after_undo(campaign: str) -> "dict | None":
+    """`/dne undo` just restored the campaign. If the record says the current beat was already played (its pick,
+    its asks), that play is what was undone: drop those entries and put the beat's choices back, unrolled."""
+    if not _file(campaign).is_file():
+        return None
+    data = load(campaign)
+    beat = data["beat"]
+    played_now = [e for e in data["log"] if e["beat"] == beat and e["type"] in ("pick", "play")]
+    if not played_now:
+        return None                                        # the snapshot was taken before this beat's roll
+    for e in played_now:
+        if e.get("of"):
+            data["pending"][e["pc"]] = e["of"]
+    data["log"] = [e for e in data["log"] if not (e["beat"] == beat and e["type"] in ("pick", "play", "ask"))]
+    data["asked"] = {}
+    save(campaign, data)
+    return {"beat": beat, "back": sorted(data["pending"])}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("-c", "--campaign", required=True)
+    ap.add_argument("--seed", type=int, help="tests only")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("choices")
+    c.add_argument("--pc", required=True)
+    for kind in KINDS:
+        c.add_argument(f"--{kind}", action="append", default=[])
+    p = sub.add_parser("pick")
+    p.add_argument("--pc")
+    p.add_argument("--ask", nargs="+", metavar=("QUESTION", "OPTION"))
+    y = sub.add_parser("play")
+    y.add_argument("--pc", required=True)
+    y.add_argument("text")
+    sub.add_parser("status")
+    a = ap.parse_args(argv)
+    if not (paths.find_campaign(a.campaign) / "state.md").is_file():
+        print(f"No campaign '{a.campaign}'.", file=sys.stderr)
+        return 2
+    rng = random.Random(a.seed) if a.seed is not None else random.SystemRandom()
+    try:
+        if a.cmd == "choices":
+            out = store(a.campaign, a.pc, [{"kind": k, "text": t} for k in KINDS for t in getattr(a, k)])
+            print(f"Stored {out['stored']} choices for {a.pc} (beat {out['beat']}). Keep them out of the narration and "
+                  "off the display. End the turn; when the viewer says to go on, run `pick`.")
+        elif a.cmd == "pick" and a.ask:
+            out = ask(a.campaign, a.ask[0], a.ask[1:], rng)
+            print(f"{a.ask[0]} → {out['text']}" + ("  (already rolled this beat: the same answer)" if out.get("again") else ""))
+            print("The dice answered for the character: play it. Do not ask the viewer.")
+        elif a.cmd == "pick":
+            if not a.pc:
+                raise ValueError("pick needs --pc <name> (or --ask <question> <options…>)")
+            out = pick(a.campaign, a.pc, rng)
+            print(f"{a.pc} ({out['kind']}): {out['text']}" + ("  (already rolled this beat: the same answer. A new beat? Store its `choices` first)" if out.get("again") else ""))
+            print(AFTER_PICK.format(pc=a.pc))
+        elif a.cmd == "play":
+            out = played(a.campaign, a.pc, a.text)
+            print(f"The viewer plays this beat: adjudicate \"[{a.pc}]: {a.text}\" as a player's own action "
+                  f"({out['dropped']} stored choices dropped, unrolled). Theater goes on after it: store the next "
+                  "choices after your narration.")
+        else:
+            data = load(a.campaign)
+            waiting = ", ".join(f"{pc} ({len(ch)})" for pc, ch in data["pending"].items()) or "none"
+            rolls = sum(e["type"] in ("pick", "ask") for e in data["log"])
+            print(f"beat {data['beat']}; choices waiting: {waiting}; rolls on record: {rolls}")
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

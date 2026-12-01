@@ -157,6 +157,13 @@ def _roll(ctx: Ctx, intent: dict) -> dict:
 # SKILL-core §1: on a 7-9 the player picks; a plain roll has no question of its own, so the turn's narration asks it
 COST_CHOICE = ("name the cost and end your narration on the choice: accept it, or a worse position. "
                "Wait for the player; do not pick for them")
+COST_THEATER = ("Theater: name the cost; the character pays it and the beat goes on. Only if paying breaks a bond or "
+                "their drive, ask the dice (`theater.py pick --ask`). No question to the audience")
+
+
+def cost_choice(campaign: str) -> str:
+    """Who settles a 7-9's cost: the player, or in Theater mode (nobody plays) the rule in SKILL-gm.md."""
+    return COST_THEATER if paths.session_flag(campaign, "theater", "off") == "on" else COST_CHOICE
 
 
 def is_pc(campaign: str, name: str) -> bool:
@@ -200,7 +207,7 @@ def _check(ctx: Ctx, intent: dict, system: str) -> dict:
         import oracle
         data.update(likelihood=likelihood, chaos=chaos, answer=oracle.verdict(rolled[0], likelihood, chaos))
     if system == "core" and graded["degree"] == "success at a cost" and is_pc(ctx.campaign, actor):
-        data["player_chooses"] = COST_CHOICE
+        data["player_chooses"] = cost_choice(ctx.campaign)
     if edge["notes"]:
         data["edges"] = edge["notes"]
     if edge["push"]:

@@ -60,7 +60,7 @@ SEND_PY = str(_display_dir() / "send.py")
 
 # Time of day labels and approximate hour ranges
 TIMES_OF_DAY = [
-    ("midnight",    0,  1),
+    ("midnight",    0,  0),      # 01:58 read "midnight" while hour 1 sat in both ranges
     ("early morning", 1, 4),
     ("dawn",        5,  5),
     ("morning",     6,  10),

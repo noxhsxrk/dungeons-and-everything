@@ -64,12 +64,13 @@ CAMPAIGN_FILES = [
     "session-log-archive.md",
     "npc-timeline.json",
     "world.db",
+    "theater.json",
 ]
 
 #: What snapshots tracked before "tracked" was recorded in meta.json.
 _LEGACY_TRACKED = [f for f in CAMPAIGN_FILES if f not in (
     "calendar.json", "subsystems.json", "factions.json", "dne-version.json", "xp-ledger.jsonl", "worldkit.json",
-    "session_tail.json", "session-tail.md", "session-log-archive.md", "npc-timeline.json", "world.db",
+    "session_tail.json", "session-tail.md", "session-log-archive.md", "npc-timeline.json", "world.db", "theater.json",
 )]
 
 # The display's stats and feed, as dne-display-app.py names them. (They were listed as ".stats.json" and
@@ -345,6 +346,11 @@ def _move_snapshot(campaign: str, to_turn, dry_run: bool, notify_display: bool, 
                 shutil.rmtree(s["dir"], ignore_errors=True)
 
         if not redo:
+            try:                              # Theater: the undone beat's choices go back, unrolled (before the fingerprint)
+                import theater
+                theater.after_undo(campaign)
+            except Exception:
+                pass
             meta_path = pathlib.Path(inverse["dir"]) / "meta.json"
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
             meta["state_after_undo"] = _fingerprint(cdir)

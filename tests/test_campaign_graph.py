@@ -81,6 +81,17 @@ class GraphSubcommandTests(unittest.TestCase):
         self.assertIn("阿尔德里克", names)
         self.assertIn("Mira", names)
 
+    def test_a_second_node_for_the_same_person_is_refused(self):
+        """Playtest: `npc.py add` made npc_<name>, the GM added the same NPC under a romanised id, and every
+        turn's context warned about the split."""
+        (self.camp_dir / "graph.json").write_text(json.dumps({"version": 1, "nodes": [
+            {"id": "npc_เทิ่ง", "type": "npc", "name": "เทิ่ง"}], "edges": []}, ensure_ascii=False), encoding="utf-8")
+        rc, out, err = _run(["add-node", "--campaign", self.campaign, "--type", "npc", "--name", "เทิ่ง",
+                             "--id", "npc_toeng"], env_overrides=self.env)
+        self.assertEqual(rc, 1)
+        self.assertIn("already node 'npc_เทิ่ง'", err)
+        self.assertEqual(len(self._graph_json()["nodes"]), 1)
+
     def test_corrupt_graph_backed_up_before_continue(self):
         """An undecodable graph.json is copied aside BEFORE the flow continues,
         so the next save can't silently flatten the original bytes."""

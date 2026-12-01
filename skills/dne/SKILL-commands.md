@@ -1023,6 +1023,21 @@ Toggle tutor/learning mode. Write `tutor_mode: true/false` to `state.md` under `
 
 ---
 
+## `/dne theater on` / `/dne theater off`
+
+Theater mode: the user watches, and dice play the PCs. The rules are `SKILL-gm.md → ## Theater Mode`; they bind from the first beat.
+
+**On:**
+1. Write `theater: on` and `roll_mode: auto` to `state.md → ## Session Flags` (nobody is there to roll).
+2. Tell the user, in the table's language and in two or three lines: any message (*"next"*, *"ต่อ"*) plays the next beat; `play: <what the character does>` lets them play one beat themselves; `/dne theater off` gives the characters back to them.
+3. Play the first beat: store each PC's choices from the current situation (`theater.py choices`), `pick`, and narrate.
+
+**Off:** write `theater: off`. Choices still stored are left unrolled. The user plays their PCs from the next turn; ask once whether they roll their own dice again (`roll_mode: players`) or keep `auto`.
+
+With the display and autorun, a submission from the display is "next" unless it starts with `play:`; the wait loop runs as usual.
+
+---
+
 ## `/dne autorun on` / `/dne autorun off`
 
 Toggle autorun (taxi) mode — Antigravity drives the turn loop automatically when players submit via the display companion (`http://localhost:5001` or ngrok).
@@ -1088,6 +1103,8 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/turn_snapshot.py -c <campaign> list
 python3 ${CLAUDE_SKILL_DIR}/scripts/turn_snapshot.py -c <campaign> undo [--to N]
 python3 ${CLAUDE_SKILL_DIR}/scripts/turn_snapshot.py -c <campaign> redo
 ```
+
+Theater mode: the undo also drops the undone beat's dice and puts its choices back unrolled. Say in one line what was taken back, then wait for the viewer's next message and `pick` again.
 
 ## `/dne shop <buy|sell|gold>`
 

@@ -219,6 +219,7 @@ Only conveniences differ between agents: without a question tool you get numbere
 | `/dne display start \| stop \| status` | The TV display and phone controllers |
 | `/dne autorun on \| off` | Players act from their phones; the Game Master answers automatically |
 | `/dne tutor on \| off` | Gentle rules hints for new players |
+| `/dne theater on \| off` | Watch instead of play: dice choose what your characters do, one beat per message; `play: …` takes a beat back |
 | `/dne path [<dir> \| reset]` · `/dne update [--check]` | Move your data · update the skill |
 </details>
 

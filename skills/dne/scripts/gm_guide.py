@@ -141,10 +141,22 @@ def session_start(campaign: str) -> list[str]:
                         "Before the opening scene, tell the players and ask what happened in it (fights won, levels, "
                         "items, pacts, people met); also use characters/*.md, xp-ledger.jsonl and session_tail.json. "
                         "Write the entry, and pin its lasting facts to state.md → ## Pinned Facts.")
+    if paths.session_flag(campaign, "theater", "off") == "on":
+        steps.append(f"Theater mode is on: the user watches and dice play the PCs ({section_lines('SKILL-gm.md', 'Theater Mode')}). "
+                     f"First beat: `{_py('theater.py')} -c {campaign} choices` for each PC, then `pick`.")
     engine = paths.session_flag(campaign, "world_engine", "off") == "on"
     if engine:
         steps.append(f"{_py('turn.py')} -c {campaign} status   (world engine: if a turn is open, run `resume` and finish it "
                      "before anything new; faction weeks and queued events run by themselves as time passes)")
+        try:                                   # last session's people are still "present" until a new `scene` says otherwise
+            import world_db
+            with world_db.reader(campaign) as db:
+                scene = world_db.get(db, "scene", "current") if db is not None else None
+            if scene and scene.get("present"):
+                steps.append(f"The engine's scene is last session's: {scene.get('place') or 'no place'}, present: "
+                             f"{', '.join(scene['present'])}. Send `scene` with who is there now before the first turn.")
+        except Exception:
+            pass
     if (camp / "factions.json").exists() and not engine:
         steps.append(f"{_py('faction.py')} -c {campaign} turn   (write its lines to state.md, section ## Faction Moves)")
     if (camp / "calendar.json").exists():
@@ -330,7 +342,7 @@ def _braid_rules(campaign: str, full: bool) -> list:
                             f"in `{_py('sheet.py')} -c {campaign} xp|advance`."))
     parts.append((RULE, "Time passes only through the world engine: rest and downtime are `wait`, then recovery as "
                         "SKILL-core.md says (`track` marks down, `pool` refill); a journey is `travel`. An interrupted rest "
-                        "or journey waits for the players' choice; do not finish it for them."))
+                        "or journey waits for the players' choice; do not finish it for them (Theater: `theater.py pick --ask`)."))
     return parts
 
 
@@ -398,6 +410,11 @@ def turn_parts(campaign: str, count: bool = True, text: str = "", turn: "dict | 
     full = paths.session_flag(campaign, "engine", "full") != "light"
     braid = _system(campaign) != "d20"
     parts = _engine_parts(campaign, turn)
+    if paths.session_flag(campaign, "theater", "off") == "on":
+        parts.append((DUE, f"Theater: nobody plays the PCs. Unless this message starts with `play:`, it means the next "
+                           f"beat: `{_py('theater.py')} -c {campaign} pick --pc <PC>` prints the PC's action (a question "
+                           "the rules would put to a player: `pick --ask`). Resolve it as a player's own. After your "
+                           "narration store the next `choices`; never show them, never ask the audience what to do."))
     if braid:
         parts += _braid_rules(campaign, full)
     elif paths.session_flag(campaign, "world_engine", "off") == "on":
@@ -408,7 +425,7 @@ def turn_parts(campaign: str, count: bool = True, text: str = "", turn: "dict | 
         parts.append((RULE, "Time passes only through the world engine: a rest is the action `rest`, a journey is "
                             "`travel`, waiting is `wait` (never calendar.py rest, economy.py rest or world_map.py travel: "
                             "they would move time or the party a second time). An interrupted rest or journey waits "
-                            "for the players' choice; do not finish it for them."))
+                            "for the players' choice; do not finish it for them (Theater: `theater.py pick --ask`)."))
     if full and not braid:
         parts.append((RULE,
         "Fights and rests run on the engine, never on narration alone. Before the first blow run "
