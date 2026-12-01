@@ -89,18 +89,20 @@ _BEFORE_NAME = ("พี่", "น้อง", "ลุง", "ป้า", "น้�
                 "หมอ", "ครู", "จ่า", "หมวด", "ผู้กอง", "เจ้า", "แม่", "พ่อ", "เฒ่า", "หลวง", "กับ", "ของ", "ให้", "หา", "ถึง", "จาก",
                 "แก่", "ต่อ", "มอง", "ถาม", "บอก", "เรียก", "ตาม", "เห็น", "พบ", "เจอ", "ช่วย", "และ", "หรือ", "ส่วน", "ทั้ง", "แต่",
                 "ว่า", "โดย", "คือ", "เป็น", "ชื่อ", "ที่", "ถูก", "แล้ว", "ก็", "จน", "เมื่อ", "พอ", "ตอน", "ขณะ", "เพราะ", "ถ้า",
-                "ซึ่ง", "เลย", "จึง")
+                "ซึ่ง", "เลย", "จึง", "ผลัก", "ดึง", "จับ", "พา", "ส่ง", "รอ", "ตี", "แทง", "ยิง", "ฆ่า", "กอด", "ไล่", "นัง", "อ้าย")
 #: and what commonly comes right after one: what a person does next.
 _AFTER_NAME = ("ก็", "จะ", "ไม่", "ยัง", "จึง", "เลย", "ได้", "พูด", "บอก", "ถาม", "ตอบ", "มอง", "เดิน", "ยืน", "นั่ง", "หัน", "ยิ้ม",
                "หัวเราะ", "ตะโกน", "กระซิบ", "เอ่ย", "กล่าว", "พยัก", "ส่าย", "ยก", "วาง", "ถือ", "คว้า", "ชี้", "ว่า", "ที่", "กับ",
-               "และ", "เป็น", "คือ", "อยู่", "ไป", "มา", "เข้า", "ออก", "ขึ้น", "ลง", "รู้", "เห็น", "ทำ", "เอา", "ให้")
+               "และ", "เป็น", "คือ", "อยู่", "ไป", "มา", "เข้า", "ออก", "ขึ้น", "ลง", "รู้", "เห็น", "ทำ", "เอา", "ให้", "ล่ะ", "นะ",
+               "ครับ", "ค่ะ", "คะ", "เอง", "ด้วย", "คน", "นั้น", "นี่", "หรือ", "เหรอ", "สิ", "เถอะ", "แล้ว", "ก่อน", "อีก", "ล้ม",
+               "ร้อง", "วิ่ง", "หยุด", "รีบ", "ค่อย", "กำลัง", "ต้อง", "อยาก", "คง", "ถึง", "ของ")
 SHORT_THAI = 5     # code points: a Thai name this short needs a boundary or one of the words above next to it
 
 
 def name_at(low: str, alias: str, longer: "tuple | list" = ()) -> int:
     """Where `alias` is last named in `low` (already casefolded), or -1. Not a plain substring test: a Latin name needs
     word boundaries (Mira is not in Miranda); a name inside a longer known name is that other thing (เจ้าท่า in
-    หอเจ้าท่า); a short Thai name counts only at a boundary, or next to a word that leads to or follows a person. A heuristic."""
+    หอเจ้าท่า); a short Thai name counts only with a boundary or a fitting word on each side (one that leads to a person, one that follows). A heuristic."""
     a = alias.casefold()
     if not a:
         return -1
@@ -115,8 +117,10 @@ def name_at(low: str, alias: str, longer: "tuple | list" = ()) -> int:
         elif not thai:
             ok = not (left.isalnum() and left.isascii()) and not (right.isalnum() and right.isascii())
         elif len(a) <= SHORT_THAI:
-            ok = (not _THAI.match(left) or not _THAI.match(right) or low[:i].endswith(_BEFORE_NAME)
-                  or low.startswith(_AFTER_NAME, end))
+            # both sides must fit: ดำรง at the start of ดำรงชีวิต, ครืน at the end of ฟ้าร้องครืน, and the question
+            # particle ไหม after a verb all passed when one side was enough
+            ok = ((not _THAI.match(left) or low[:i].endswith(_BEFORE_NAME))
+                  and (not _THAI.match(right) or low.startswith(_AFTER_NAME, end)))
         else:
             ok = True
         if ok:
@@ -144,7 +148,7 @@ def mentioned(campaign: str, text: str, pool: "list | None" = None) -> list[dict
 
 
 SPEECH = re.compile(r'["“”「」]|\b(?:says?|said|asks?|asked|whispers?|shouts?|repl(?:y|ies|ied))\b'
-                    r"|พูด|บอก|ตอบ|ถาม|กระซิบ|ตะโกน|เอ่ย|กล่าว", re.IGNORECASE)
+                    r"|(?<!คำ)(?:พูด|บอก|ตอบ|ถาม|กล่าว)|กระซิบ|ตะโกน|เอ่ย", re.IGNORECASE)
 
 
 def absent_speakers(campaign: str, narration: str) -> list[str]:

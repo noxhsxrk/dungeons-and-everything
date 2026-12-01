@@ -143,6 +143,12 @@ class SkirmishTests(EngineCase):
         self.assertEqual(self.data(out)["cleared_tracks"], ["bald thug"])
         self.assertIsNone(self.thing("track", "bald thug/harm"))
         self.assertEqual(self.thing("track", "bren/harm")["value"], 1)
+        # a track left by an older version is gone when the next fight opens, and an open fight is on the turn's note
+        self.do("left over", {"action": "track", "owner": "dock thug", "id": "harm", "max": 3, "mark": 2})
+        out = self.do("again", {"action": "fight", "objective": "hold the stairs"})
+        self.assertEqual(self.data(out)["cleared_stale_tracks"], ["dock thug"])
+        import gm_guide
+        self.assertIn("A fight is still running: hold the stairs", "\n".join(l for _p, l in gm_guide.turn_parts("oldworld", False, "")))
 
     def test_a_fight_told_in_words_uses_zones(self):
         self.do("a stairwell fight, no grid",

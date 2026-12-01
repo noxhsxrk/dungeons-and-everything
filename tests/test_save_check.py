@@ -34,6 +34,7 @@ class SaveCheckTests(unittest.TestCase):
             p = self.camp / name
             p.write_text(body, encoding="utf-8")
             os.utime(p, (old, old))
+        os.utime(self.camp / "session_tail.json", None)        # this session's tail (an older one is last session's)
         self.env = {**os.environ, "DNE_CAMPAIGN_ROOT": str(self.root), "DNE_RUNTIME_DIR": str(self.root / "rt")}
         self.since = time.strftime("%Y-%m-%d %H:%M", time.localtime(time.time() - 600))
 
@@ -115,8 +116,23 @@ class SaveCheckTests(unittest.TestCase):
         snap.mkdir(parents=True)
         (snap / "graph.json").write_text("{}", encoding="utf-8")       # the first turn's snapshot has the same bytes
         self.assertIn("☐ graph.json", self.run_check())
+        (self.camp / "graph.json").write_text('{"nodes": [{"id": "npc_new"}]}', encoding="utf-8")
+        self.assertIn("☐ graph.json", self.run_check())                # a node `npc.py add` made is not an edge
         (self.camp / "graph.json").write_text('{"edges": [1]}', encoding="utf-8")
         self.assertIn("✓ graph.json", self.run_check())
+
+    def test_last_sessions_tail_is_not_this_sessions_narration_nor_a_done_tail(self):
+        # 5e playtest, no display: the row was built from last session's tail, and a fresh session-tail.md ticked
+        # the tail row while verify_tail.sh said STALE
+        old = time.time() - 3600
+        os.utime(self.camp / "session_tail.json", (old, old))
+        (self.camp / "session-tail.md").write_text("tail\n", encoding="utf-8")
+        out = self.run_check()
+        self.assertIn("☐ NPCs (no narration on record this session", out)
+        self.assertNotIn("Add `- **Aliases:**", out)
+        self.assertIn("☐ session tail", out)
+        os.utime(self.camp / "session_tail.json", None)
+        self.assertIn("✓ session tail", self.run_check())
 
     def test_bad_since_is_an_error(self):
         r = subprocess.run([sys.executable, str(SCRIPTS / "save_check.py"), "-c", "glitch", "--since", "yesterday"],

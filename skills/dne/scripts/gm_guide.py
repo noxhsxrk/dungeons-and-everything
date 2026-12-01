@@ -445,6 +445,14 @@ def turn_parts(campaign: str, count: bool = True, text: str = "", turn: "dict | 
                                    "approach (Theater: `theater.py pick --ask`)."))
     except Exception:
         pass
+    try:
+        with world_db_reader(campaign) as db:
+            fight = (wdb_all(db, "fight") if db is not None else {}).get("current") or {}
+        if fight.get("status") == "running":
+            parts.append((RULE, f"A fight is still running: {fight.get('objective') or 'no objective named'}. When what it was for is "
+                                "settled, close it: {\"action\": \"fight\", \"end\": \"<what settled it>\"}."))
+    except Exception:
+        pass
     if paths.session_flag(campaign, "theater", "off") == "on":
         parts.append((DUE, f"Theater: nobody plays the PCs. Unless this message is `play: …` (from the display: `[Name]: play: …`), it means the next "
                            f"beat: `{_py('theater.py')} -c {campaign} pick --pc <PC>` prints the PC's action (a question "

@@ -313,9 +313,13 @@ class EdgesOnEveryCheck(EngineCase):
         import gm_guide
         self.assertIn("OWED: Mira", "\n".join(l for _p, l in gm_guide.turn_parts("oldworld", False, "", r)))
         self.turn.finish("oldworld", "ok")
-        self.do("the scar", {"action": "condition", "owner": "Mira", "name": "Scar: flinches at fire", "mod": -1,
-                             "approaches": ["grit"], "clears": "milestone"})
+        self.assertIn("Mira: a scar", self.turn.begin("oldworld", "[Mira]: next")["owed"][0])   # with no display too
+        self.turn.resolve("oldworld", [{"action": "condition", "owner": "Mira", "name": "แผลใจ: มือสั่น", "mod": -1,
+                                        "approaches": ["grit"], "clears": "milestone"}])        # the table's own word
         self.assertIsNone(self.thing("owed", "mira/scar"))
+        read = self.data(self.turn.resolve("oldworld", [{"action": "track", "owner": "nobody at all", "id": "harm"}]))
+        self.assertEqual(read["exists"], False)                      # a read made a 0/4 track with a PC's thresholds
+        self.assertIsNone(self.thing("track", "nobody at all/harm"))
 
     def test_in_theater_a_judged_7_to_9_pays_its_cost_and_asks_nobody(self):
         # Theater playtest: `judge` sent "Accept the price?" to a party nobody plays
@@ -326,6 +330,14 @@ class EdgesOnEveryCheck(EngineCase):
         r = self.answer_all(r, "8")                                 # the roll only: no cost question follows
         self.assertEqual((self.data(r)["outcome"], self.data(r)["cost"]), ("success_at_a_cost", "c"))
         self.assertFalse(r.get("next_input"))
+        self.turn.finish("oldworld", "ok")
+        # a `play:` beat hands Mira to the viewer: the cost is theirs to accept, so the engine asks again
+        (self.camp / "theater.json").write_text(json.dumps({"beat": 1, "pending": {}, "asked": {}, "log": [
+            {"type": "play", "beat": 1, "pc": "Mira", "text": "x"}]}), encoding="utf-8")
+        r = self.do("judge", {"action": "judge", "actor": "Mira", "plan": "q", "risk": "r", "if_fails": "f", "cost": "c",
+                              "roll": {"spec": "2d6+0"}})
+        r = self.answer_all(r, "8")
+        self.assertIn("Accept the price?", r["next_input"]["question"])
 
     def test_bargain_stacks_with_push_and_flashback_takes_help(self):
         self.do("setup", {"action": "bond", "a": "Mira", "b": "Theo", "set": 1},

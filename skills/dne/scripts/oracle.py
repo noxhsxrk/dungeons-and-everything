@@ -285,23 +285,30 @@ def cmd_ask(args) -> int:
     chaos = _chaos_for(args)
     verdict, roll = yes_no(args.likelihood, chaos, rng=rng)
     print(f"{verdict.upper()}  (d100={roll}, likelihood={args.likelihood}, chaos={chaos})")
-    if args.question and args.campaign:           # Theater: an answer that became canon is on record, not only in the chat
-        try:
-            import theater
-            if theater.is_on(args.campaign):
-                data = theater.load(args.campaign)
-                data["log"].append({"type": "oracle", "beat": data["beat"], "question": args.question,
-                                    "text": verdict.upper(), "likelihood": args.likelihood, "d100": roll})
-                theater.save(args.campaign, data)
-        except Exception:
-            pass
+    _record(args, verdict.upper(), likelihood=args.likelihood, d100=roll)
     return 0
+
+
+def _record(args, text: str, **extra) -> None:
+    """Theater: a draw that became canon goes on the campaign's record (theater.json), not only into the chat."""
+    campaign, question = getattr(args, "campaign", None), getattr(args, "question", None)
+    if not (campaign and question):
+        return
+    try:
+        import theater
+        if theater.is_on(campaign):
+            data = theater.load(campaign)
+            data["log"].append({"type": "oracle", "beat": data["beat"], "question": question, "text": text, **extra})
+            theater.save(campaign, data)
+    except Exception:
+        pass
 
 
 def cmd_event(args) -> int:
     rng = random.Random(args.seed) if args.seed is not None else random.Random()
     roll, label = random_event_focus(rng=rng)
     print(f"event focus: {label}  (d100={roll})")
+    _record(args, f"event focus: {label}", d100=roll)
     return 0
 
 
@@ -309,6 +316,7 @@ def cmd_scene(args) -> int:
     rng = random.Random(args.seed) if args.seed is not None else random.Random()
     action, subject = scene_meaning(rng=rng)
     print(f"scene meaning: {action} / {subject}")
+    _record(args, f"scene meaning: {action} / {subject}")
     return 0
 
 
@@ -338,10 +346,14 @@ def main() -> int:
 
     sp = sub.add_parser("event", help="event focus: where the unexpected lands (d100)")
     sp.add_argument("--seed", type=int)
+    sp.add_argument("--campaign", help="with --question: log the draw in theater.json when Theater mode is on")
+    sp.add_argument("--question", help="what the draw was for")
     sp.set_defaults(func=cmd_event)
 
     sp = sub.add_parser("scene", help="random scene-meaning word pair")
     sp.add_argument("--seed", type=int)
+    sp.add_argument("--campaign", help="with --question: log the draw in theater.json when Theater mode is on")
+    sp.add_argument("--question", help="what the draw was for")
     sp.set_defaults(func=cmd_scene)
 
     args = p.parse_args()

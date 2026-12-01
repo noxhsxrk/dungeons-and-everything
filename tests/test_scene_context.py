@@ -91,6 +91,12 @@ class SceneContextTests(unittest.TestCase):
         self.assertTrue(named("แล้วฮาเลก็บอกว่า", "ฮาเล"))
         self.assertFalse(named("เธอเดินผ่านหอเจ้าท่าไป", "เจ้าท่า", ("หอเจ้าท่า",)))
         self.assertTrue(named("เจ้าท่าดำรงมองลงมา", "เจ้าท่า", ("หอเจ้าท่า",)))
+        self.assertFalse(named("เขาต้องดำรงชีวิตต่อไป", "ดำรง"))          # a verb, not the harbourmaster
+        self.assertFalse(named("ฟ้าร้องครืน ไกลออกไป", "ครืน"))           # thunder, not the bosun
+        self.assertFalse(named("ยังจะรับไหม", "ไหม"))                    # the question particle, not the PC
+        self.assertTrue(named("ไหมหันกลับมา", "ไหม"))
+        self.assertFalse(self.sc.SPEECH.search("เธอมีคำถามมากมาย"))      # คำถาม is a noun: nobody is speaking
+        self.assertTrue(self.sc.SPEECH.search("เขาถามเธอ"))
         self.assertFalse(named("Miranda waves", "Mira"))
         self.assertTrue(named("Mira waves.", "Mira"))
 

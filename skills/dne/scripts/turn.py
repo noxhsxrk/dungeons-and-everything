@@ -162,7 +162,20 @@ COST_THEATER = "Theater: name the cost; the character pays it and the beat goes 
 
 def cost_choice(campaign: str) -> str:
     """Who settles a 7-9's cost: the player, or in Theater mode (nobody plays) the rule in SKILL-gm.md."""
-    return COST_THEATER if paths.session_flag(campaign, "theater", "off") == "on" else COST_CHOICE
+    return COST_THEATER if theater_pays(campaign) else COST_CHOICE
+
+
+def theater_pays(campaign: str, actor: "str | None" = None) -> bool:
+    """Theater is on and nobody plays this PC this beat (a `play:` beat hands that PC to the viewer)."""
+    if paths.session_flag(campaign, "theater", "off") != "on":
+        return False
+    try:
+        import theater
+        data = theater.load(campaign)
+        return not any(e["type"] == "play" and e["beat"] == data["beat"]
+                       and (actor is None or e.get("pc", "").casefold() == actor.casefold()) for e in data["log"])
+    except Exception:
+        return True
 
 
 def is_pc(campaign: str, name: str) -> bool:
@@ -261,6 +274,10 @@ def _turn_view(db, turn, **extra) -> dict:
            "next_input": ({"kind": waiting[0]["kind"], "request_id": waiting[0]["request_id"],
                            "expected": waiting[0]["expected"], "question": waiting[0]["question"]} if waiting else None),
            "waiting": waiting}
+    owed = [f"{r['owner']}: a {r['what']} (breaking point; send it as a condition that clears at \"milestone\")"
+            for r in wdb.all_of(db, "owed").values()]
+    if owed:
+        out["owed"] = owed                       # with no display nothing else carried it from turn to turn
     out.update(extra)
     return out
 

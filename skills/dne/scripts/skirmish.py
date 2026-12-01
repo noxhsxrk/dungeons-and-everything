@@ -246,12 +246,13 @@ def _fight_action(ctx, intent: dict) -> dict:
         cleared = clear_nameless(world)
         return {"status": "done", "elapsed_minutes": 0, "data": {**fight, "cleared_tracks": cleared}, "refresh": "clocks",
                 "visible_events": [{"type": "fight_over", "recipient": "party", "text": f"The fight is over: {fight['outcome']}."}]}
+    stale = clear_nameless(world)                  # "brotherhood thug 2/3" from an earlier fight was reused for new ones
     fight = {"objective": str(intent.get("objective", "")), "end_when": intent.get("end_when") or [{"all_down": "enemy"}],
              "zones": intent.get("zones") or {}, "props": [{**p, "used": False} for p in intent.get("props") or []],
              "round_triggers": {str(k): v for k, v in (intent.get("round_triggers") or {}).items()},
              "round": 1, "status": "running", "outcome": ""}
     world.put("fight", "current", fight)
-    return {"status": "done", "elapsed_minutes": 0, "data": fight}
+    return {"status": "done", "elapsed_minutes": 0, "data": {**fight, **({"cleared_stale_tracks": stale} if stale else {})}}
 
 
 @turn.handler("combatant")

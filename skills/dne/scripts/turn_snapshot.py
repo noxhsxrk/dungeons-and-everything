@@ -500,6 +500,17 @@ def main() -> None:
                 print(f"  Display refresh: {'sent' if res['display_notified'] else 'offline/skipped'}")
                 print(f"  Timeline {res['timeline']}: player actions and dice requests queued before this were dropped; "
                       "a roll or message still arriving for them is refused. Ask again for anything you still need.")
+                try:                          # Theater: say what the undo means for the dice
+                    import theater
+                    if theater.is_on(args.campaign):
+                        data = theater.load(args.campaign)
+                        waiting = ", ".join(data["pending"]) or "nobody"
+                        print(f"  Theater: back at beat {data['beat']}; choices waiting, unrolled, for {waiting}. "
+                              + ("Rolls and oracle answers of the undone beat no longer hold: `pick` again on the "
+                                 "viewer's next message." if args.cmd == "undo" else
+                                 "The redone beat keeps the rolls it had: nothing is rolled again."))
+                except Exception:
+                    pass
                 if res["companions"]:
                     how = ("restored with this turn" if res["companions_tracked"]
                            else "left as they are: this snapshot predates companion tracking")

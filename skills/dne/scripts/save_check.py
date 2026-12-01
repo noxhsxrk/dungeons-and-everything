@@ -89,8 +89,11 @@ def _file_unchanged_since(camp: Path, name: str, since: float) -> bool:
     (a faction turn, a calendar read), not by the save. No snapshot this session → False; the file time decides."""
     for d in sorted(d for d in (camp / ".snapshots").glob("turn_*") if d.is_dir() and (_mtime(d) or 0) >= since):
         try:
-            return (d / "campaign" / name).read_bytes() == (camp / name).read_bytes()
-        except OSError:
+            then, now = (d / "campaign" / name).read_bytes(), (camp / name).read_bytes()
+            if name == "graph.json":              # the row asks for edges: a node `npc.py add` made is not one
+                return json.loads(then).get("edges") == json.loads(now).get("edges")
+            return then == now
+        except (OSError, ValueError):
             continue
     return False
 
@@ -175,6 +178,8 @@ def session_text(camp: Path, since: float = 0.0) -> str:
         tail = json.loads((camp / "session_tail.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         tail = []
+    if (_mtime(camp / "session_tail.json") or 0) < since:
+        tail = []                                  # written before this session: those are last session's people
     parts = [str(e.get("text", "")) for e in tail if isinstance(e, dict)]
     if (camp / "world.db").is_file():
         try:
@@ -233,7 +238,8 @@ def checklist(campaign: str, since: float) -> list[tuple[bool, str]]:
     braid = bool(re.search(r"\*\*System:\*\*\s*(core|story)\b", state.split("\n## ", 1)[0]))
     situation = _section(state, "Current Situation")
     items.append((done("state.md") and not _unwritten(situation)
-                  and not _unchanged_since(camp, "state.md", "Current Situation", since, state),
+                  and not _unchanged_since(camp, "state.md", "Current Situation", since, state)
+                  and not _unchanged_since(camp, "state.md", "Recent Events", since, state),   # ticked on the situation alone
                   "state.md: Current Situation (location, time, "
                   + ("harm, stress, tokens and other tracks" if braid else "party HP/resources, Inspiration")
                   + "), Recent Events, Active Quests, Open Threads"))
@@ -257,7 +263,10 @@ def checklist(campaign: str, since: float) -> list[tuple[bool, str]]:
            "here in your save summary with its change, or 'no change'")
     if seen:
         items.append((False, "Relationships for NPCs in this session's narration: " + now(seen) + how))
-    if others:
+    if others and not text.strip():               # no display tail and no engine turns this session: nothing to match
+        items.append((False, "NPCs (no narration on record this session, so go through all of them; who took part?): "
+                      + now(others) + how))
+    elif others:
         items.append((False, "Other NPCs (didn't match the narration by name; check if they took part): "
                       + now(others) + how
                       + ". Add `- **Aliases:** <names used in play>` to their npcs-full.md entry so this check finds them"))
@@ -295,7 +304,9 @@ def checklist(campaign: str, since: float) -> list[tuple[bool, str]]:
                        ("world.md", "threat stage, faction attitudes, settlement facts that changed")):
         if (camp / name).exists():
             items.append((done(name) and not _file_unchanged_since(camp, name, since), f"{name}: {what}"))
-    items.append((done("session-tail.md") or done("session_tail.json"),
+    # as verify_tail.sh judges it: session_tail.json itself, written this session (a fresh session-tail.md ticked
+    # the row while the json was still last session's and verify_tail.sh said STALE)
+    items.append((done("session_tail.json"),
                   "session tail: `verify_tail.sh` / `write_canonical_tail.py` (SKILL-commands → /dne save)"))
     return items
 

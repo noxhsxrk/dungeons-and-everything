@@ -95,7 +95,7 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/xp.py award \
 **Monster count:** omit for 1 (e.g. `"dragon:10"`); explicit for groups (e.g. `"goblin:1/4:3"`)
 **Monster multiplier** (applied automatically): ×1 (1), ×1.5 (2), ×2 (3–6), ×2.5 (7–10), ×3 (11–14), ×4 (15+) — rates difficulty only (each PC is awarded raw monster XP ÷ party size). Parties of fewer than 3 use the next step up, 6+ the next step down (DMG). **2024 has no multiplier** — the per-character budget is a ceiling.
 
-`award` updates the character file XP field, flags LEVEL UP PENDING if a threshold is crossed, and pushes XP to the display via `push_stats.py`. The `--note` label prints to terminal only — not stored.
+`award` updates the character file XP field, flags LEVEL UP PENDING if a threshold is crossed, and pushes XP to the display via `push_stats.py`. The `--note` label is printed and kept with the award in `xp-ledger.jsonl`.
 
 ---
 

@@ -246,6 +246,10 @@ class BuiltWorld(unittest.TestCase):
         self.assertIn("☐ state.md: Current Situation", out)            # the engine wrote state.md, the GM did not
         state.write_text(state.read_text(encoding="utf-8").replace("the pier, at dusk", "the shrine, at night"),
                          encoding="utf-8")
+        # the row also names Recent Events: the situation alone used to tick it
+        self.assertIn("☐ state.md: Current Situation", self.py("save_check.py", "-c", "monsoon")[1])
+        state.write_text(state.read_text(encoding="utf-8").replace("## Recent Events\n", "## Recent Events\n- Ploy reached the shrine.\n", 1),
+                         encoding="utf-8")
         self.assertIn("✓ state.md: Current Situation", self.py("save_check.py", "-c", "monsoon")[1])
 
     def test_combat_with_a_named_campaign_is_not_gated_on_the_active_one(self):

@@ -170,7 +170,7 @@ def change_track(ctx, owner: str, tid: str, *, mark: int = 0, set_to=None, why: 
             rec["value"] = rec["min"]
             wdb.put(ctx.db, "owed", key_of(owner, "scar"), {"owner": owner, "what": "scar", "turn": ctx.turn_id})
             hit["note"] = ("Breaking point: stress is back to 0. A lasting scar is owed: send {\"action\": \"condition\", "
-                           f"\"owner\": \"{owner}\", \"name\": \"Scar: <what it left>\", \"mod\": -1, \"approaches\": "
+                           f"\"owner\": \"{owner}\", \"name\": \"Scar: <what it left, in the table's language>\", \"mod\": -1, \"approaches\": "
                            "[\"<one approach, the player's choice>\"], \"clears\": \"milestone\"}")
             hit["owed"] = "scar"
     _sync_conditions(ctx, rec)
@@ -201,6 +201,9 @@ def _track(ctx, intent: dict) -> dict:
     if intent.get("remove"):
         wdb.delete(ctx.db, "track", key_of(owner, tid))
         return done({"removed": f"{owner} {tid}"}, refresh="clocks")
+    reading = not any(k in intent for k in ("mark", "set", "min", "max", "thresholds"))
+    if reading and wdb.get(ctx.db, "track", key_of(owner, tid)) is None:
+        return done({"owner": owner, "id": tid, "exists": False})    # a read made a 0/4 track with a PC's thresholds
     try:
         rec = change_track(ctx, owner, tid, mark=int(intent.get("mark", 0)), set_to=intent.get("set"),
                            why=str(intent.get("why", "")), define=intent)
@@ -391,8 +394,8 @@ def _condition(ctx, intent: dict) -> dict:
     except (TypeError, ValueError) as exc:
         return error(f"condition: {exc}")
     wdb.put(ctx.db, "condition", key, rec)
-    if name.casefold().startswith("scar"):
-        wdb.delete(ctx.db, "owed", key_of(owner, "scar"))          # the breaking point's scar is given
+    if name.casefold().startswith(("scar", "แผลใจ")) or rec.get("clears", "").casefold() == "milestone":
+        wdb.delete(ctx.db, "owed", key_of(owner, "scar"))          # the breaking point's scar is given (any language)
     return done(rec, visible_events=[{"type": "condition", "recipient": "party", "text": f"{owner} is {name}"}])
 
 

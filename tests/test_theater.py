@@ -98,7 +98,7 @@ class TheaterTests(unittest.TestCase):
         data = self.log()
         self.assertEqual((data["pending"], data["log"][-1]["type"], data["log"][-1]["dropped"]), ({}, "play", 4))
         self.assertIn("rolls on record: 0", self.run_py("status"))
-        self.assertIn("nothing stored", self.run_py("pick", "--pc", "Mira", code=2))
+        self.assertIn("the viewer played Mira this beat", self.run_py("pick", "--pc", "Mira", code=2))
 
     def test_a_strained_character_leans_on_their_flaw(self):
         # Braid: stress at half or more gives the flaw a second ticket; nothing the GM passes can do that
@@ -173,6 +173,33 @@ class TheaterTests(unittest.TestCase):
         entry = self.log()["log"][-1]
         self.assertEqual((entry["type"], entry["question"]), ("oracle", "is the guard awake"))
         self.assertIn(entry["text"], r.stdout)
+
+    def test_choices_stored_by_an_older_script_still_get_their_undo_point(self):
+        # 5e playtest: with no `stored_at` on the record and a snapshot already there, the pick took none
+        sys.path.insert(0, str(SCRIPTS))
+        os.environ.update(DNE_CAMPAIGN_ROOT=self.env["DNE_CAMPAIGN_ROOT"], DNE_RUNTIME_DIR=self.env["DNE_RUNTIME_DIR"])
+        try:
+            import turn_snapshot
+            turn_snapshot.save_snapshot("stage", "an older turn")
+            self.run_py(*CHOICES)
+            data = self.log()
+            del data["stored_at"]
+            (self.camp / "theater.json").write_text(json.dumps(data), encoding="utf-8")
+            self.run_py("pick", "--pc", "Mira")
+            self.assertEqual(len(turn_snapshot._list_snapshots("stage")), 2)
+        finally:
+            for k in ("DNE_CAMPAIGN_ROOT", "DNE_RUNTIME_DIR"):
+                os.environ.pop(k, None)
+
+    def test_event_and_scene_draws_go_on_the_record_too(self):
+        for cmd in ("event", "scene"):
+            r = subprocess.run([sys.executable, str(SCRIPTS / "oracle.py"), cmd, "--campaign", "stage", "--seed", "2",
+                                "--question", "what the world does while she waits"], capture_output=True, encoding="utf-8",
+                               env=self.env, timeout=60)
+            self.assertEqual(r.returncode, 0, r.stderr)
+        kinds = [e["text"].split(":")[0] for e in self.log()["log"] if e["type"] == "oracle"]
+        self.assertEqual(kinds, ["event focus", "scene meaning"])
+        self.assertIn("oracle answers: 2", self.run_py("status"))
 
 
 if __name__ == "__main__":

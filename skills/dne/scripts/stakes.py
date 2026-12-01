@@ -210,7 +210,7 @@ def _judge(ctx, intent: dict) -> dict:
     rolled = {"dice": raw, "total": total, **({"dc": dc} if system == "d20" else {}), "degree": degree,
               **({"edges": edge["notes"]} if edge["notes"] else {})}
     against = {"d20": f"{total} against {dc}", "core": f"{total} on 2d6"}.get(system, "the oracle says yes, but")
-    if degree == "success at a cost" and ctx.flag("theater", "off") == "on":
+    if degree == "success at a cost" and turn.theater_pays(ctx.campaign, actor):
         # nobody plays the PC: the character pays the named cost (SKILL-gm.md → Theater Mode), no question goes out
         return close("success_at_a_cost", **rolled, cost=intent.get("cost", ""), theater="the cost is paid: send it as its own action")
     if degree == "success at a cost":

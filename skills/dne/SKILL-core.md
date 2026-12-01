@@ -100,7 +100,8 @@ does; you ask for the roll that matters; enemies never roll — they act through
 - **Stress** (track `stress`, 0–6): fear, strain, exhaustion, pushing. At 6 the character hits a breaking point: no
   more pushes; they take a lasting **scar** (a condition, −1 on one approach, cleared at a milestone) and stress goes
   back to 0. The engine does the reset and keeps the scar owed, on every turn's note, until you send it as a
-  condition named `Scar: <what it left>`; the player picks the approach. Modules that bring fear or composure use this same track unless they say otherwise.
+  condition that clears at `"milestone"`, named for what it left in the table's language (`Scar: …`, `แผลใจ: …`); the
+  player picks the approach. Modules that bring fear or composure use this same track unless they say otherwise.
 - **How much:** an enemy deals the harm of its threat (section 4): 1 from a nuisance, up to 3 from something
   overwhelming. Armour or cover that fits takes 1 off. Stress follows the same 1 / 2 / 3 for an unsettling, a
   distressing or a horrifying moment.

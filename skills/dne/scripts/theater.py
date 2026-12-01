@@ -82,7 +82,8 @@ def _undo_point(campaign: str, data: dict) -> None:
         import turn_snapshot
         snaps = turn_snapshot._list_snapshots(campaign)
         newest = max((Path(s["dir"]).stat().st_mtime for s in snaps), default=0)
-        if newest < float(data.get("stored_at") or 0) or not snaps:
+        stored = data.get("stored_at")              # absent: choices stored by an older script
+        if not snaps or stored is None or newest < float(stored):
             turn_snapshot.save_snapshot(campaign, f"theater beat {data['beat']}")
     except Exception:
         pass
@@ -115,6 +116,8 @@ def pick(campaign: str, pc: str, rng: random.Random) -> dict:
         last = next((e for e in reversed(data["log"]) if e.get("pc") == pc and e.get("type") in ("pick", "play")), None)
         if last and last["type"] == "pick" and last["beat"] == data["beat"]:   # asked twice: the same answer, no second roll
             return {**last, "again": True}
+        if last and last["type"] == "play" and last["beat"] == data["beat"]:
+            raise ValueError(f"the viewer played {pc} this beat (`play:`): no pick. Store the next `choices` after the narration")
         raise ValueError(f"nothing stored for {pc}: run `choices` after the narration, then `pick`")
     _undo_point(campaign, data)
     tickets = [c for c in choices for _ in range(2 if c["kind"] == "flaw" and stressed(campaign, pc) else 1)]
@@ -240,7 +243,8 @@ def main(argv=None) -> int:
             data = load(a.campaign)
             waiting = ", ".join(f"{pc} ({len(ch)})" for pc, ch in data["pending"].items()) or "none"
             rolls = sum(e["type"] in ("pick", "ask") for e in data["log"])
-            print(f"beat {data['beat']}; choices waiting: {waiting}; rolls on record: {rolls}")
+            oracle = sum(e["type"] == "oracle" for e in data["log"])
+            print(f"beat {data['beat']}; choices waiting: {waiting}; rolls on record: {rolls}; oracle answers: {oracle}")
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
         return 2
