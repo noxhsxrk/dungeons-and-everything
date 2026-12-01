@@ -66,6 +66,47 @@ class TheaterTests(unittest.TestCase):
         again = self.run_py("pick", "--ask", "what does the 7-9 cost her", "take the worse position", "pay the guard")
         self.assertIn("Asked earlier this beat with the same options: the price of the 7-9", again)   # reworded: said so
 
+    def test_a_second_beat_in_the_same_reply_is_refused(self):
+        # playtest: eight beats began within 23-41 seconds of the one before; nobody read them in between
+        self.run_py(*CHOICES)
+        r = subprocess.run([sys.executable, str(SCRIPTS / "theater.py"), "-c", "stage", "pick", "--pc", "Mira"],
+                           capture_output=True, encoding="utf-8", env=self.env, timeout=60)
+        self.assertEqual(r.returncode, 2, r.stdout)
+        self.assertIn("One beat per message", r.stderr)
+        self.assertEqual(self.log()["pending"]["Mira"][0]["text"], "follow the ledger")    # still unrolled
+        data = self.log()
+        data["stored_at"] -= 60                                         # the viewer read it and said to go on
+        (self.camp / "theater.json").write_text(json.dumps(data), encoding="utf-8")
+        r = subprocess.run([sys.executable, str(SCRIPTS / "theater.py"), "-c", "stage", "pick", "--pc", "Mira"],
+                           capture_output=True, encoding="utf-8", env=self.env, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("stop on arrival", r.stdout)
+
+    def test_yes_and_no_questions_are_not_taken_for_each_other(self):
+        # playtest: "token? -> yes" came with "push? -> no ... that answer stands", and the token was never spent
+        self.run_py("pick", "--ask", "push?", "yes", "no")
+        out = self.run_py("pick", "--ask", "spend a token to step up?", "yes", "no", seed="1")
+        self.assertNotIn("Asked earlier", out)
+        answer = self.log()["log"][-1]["text"]
+        self.assertEqual('"step_up": true' in out, answer == "yes", out)
+        # and the other answer, on a new question
+        for seed in range(2, 40):
+            out = self.run_py("pick", "--ask", f"use a token {seed}?", "yes", "no", seed=str(seed))
+            if self.log()["log"][-1]["text"] != answer:
+                break
+        self.assertEqual('"step_up": true' in out, self.log()["log"][-1]["text"] == "yes", out)
+
+    def test_pick_says_when_the_oracle_has_been_quiet(self):
+        for beat in (1, 2, 3):
+            self.run_py(*CHOICES)
+            out = self.run_py("pick", "--pc", "Mira")
+            self.assertEqual("No oracle question for" in out, beat == 3, out)
+        data = self.log()
+        data["log"].append({"type": "oracle", "beat": 3, "question": "is the guard awake", "text": "NO"})
+        (self.camp / "theater.json").write_text(json.dumps(data), encoding="utf-8")
+        self.run_py(*CHOICES)
+        self.assertNotIn("No oracle question for", self.run_py("pick", "--pc", "Mira"))
+
     def test_undo_puts_the_beats_choices_back_unrolled(self):
         # playtest: /dne undo left the pick and its asks in the record, and the next "next" replayed a stale action
         sys.path.insert(0, str(SCRIPTS))

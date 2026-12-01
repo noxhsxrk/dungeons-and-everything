@@ -8,6 +8,23 @@ The installed version is in the `VERSION` file at the repo root. Run `/dne updat
 
 ## [Unreleased]
 
+## [2.1.4-alpha] — 2026-12-02 — Theater pacing
+
+Found by the first Theater session a person watched (24 beats, Braid, engine on): the story ran too fast to follow.
+
+### Changed
+- Theater pacing: a stored choice is one thing the PC does here, in the next minutes of the scene, not a plan ("goes to X and does Y"); a beat stays in one place and one stretch of time and opens on the PC deciding; going elsewhere, resting or waiting is a beat of its own that stops on arrival; nothing important happens off stage; one new thing a beat. `choices`, `pick` and the per-turn guide line say so each beat.
+- `/dne theater on` shows the scene and stores choices, then stops: the first beat is the viewer's first "next" (it ran inside the opening reply).
+
+### Added
+- `{"action": "wait", "until": "19:00"}`: time passes up to the next time the clock reads that. With only hours to give, the GM guessed and the engine clock ran 7 to 12 hours off the narrated one.
+
+### Fixed
+- Theater: `pick` refuses choices stored less than ten seconds ago. Eight beats had begun within 23 to 41 seconds of the one before, in replies the viewer had not read.
+- Theater: two yes/no questions in one beat (`push?`, then a token) were reported as the same question asked twice, next to "that answer stands"; the token the dice chose to spend was never spent. Yes/no questions are no longer compared, and a token question answered yes prints the `step_up` action.
+- Theater: `pick` says when no oracle question has been asked for three beats (the oracle was used in beats 3 to 5 and never again, and `oracle.py event` not at all).
+- `world_map.py connect` docs: rooms of one building need `--miles 0.05`; at a mile each, every walk down a corridor cost an hour of clock.
+
 ## [2.1.3-alpha] — 2026-12-01 — Third Theater playtest round
 
 Found by two Theater playtests of 2.1.2 (Braid with the world engine on; 5e with two PCs and the engine off).

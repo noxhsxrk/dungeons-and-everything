@@ -204,7 +204,7 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP clear [--pc "Mira"]     
 python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP status
 ```
 
-`choices` needs three or more, one of them `--flaw`, and waits until every PC with stored choices has acted this beat. `choices`, `pick` and `play` refuse while `theater` is off. `oracle.py ask … --question "…"` adds its answer to the same record. With the world engine off, the first `pick` of a beat takes the undo point. Each list and each roll is logged in the campaign's `theater.json`, and a roll is made once (asking again in the same beat returns the same answer). `/dne undo` drops the undone beat's rolls and puts its choices back unrolled. Odds are even; a flaw counts twice while that PC's Braid `stress` track is at half or more.
+`choices` needs three or more, one of them `--flaw`, and waits until every PC with stored choices has acted this beat. `choices`, `pick` and `play` refuse while `theater` is off. `oracle.py ask … --question "…"` adds its answer to the same record. With the world engine off, the first `pick` of a beat takes the undo point. Each list and each roll is logged in the campaign's `theater.json`, and a roll is made once (asking again in the same beat returns the same answer). `/dne undo` drops the undone beat's rolls and puts its choices back unrolled. Odds are even; a flaw counts twice while that PC's Braid `stress` track is at half or more. `pick` refuses choices stored less than ten seconds ago (a second beat in a reply the viewer has not read), says when no oracle question has been asked for three beats, and after a token question answered yes prints the `step_up` action to send.
 
 ---
 
@@ -824,7 +824,7 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/scheduler.py -c <campaign> list
 python3 ${CLAUDE_SKILL_DIR}/scripts/scheduler.py -c <campaign> advance --minutes N | --days N [--batch 200]
 python3 ${CLAUDE_SKILL_DIR}/scripts/scheduler.py -c <campaign> correct --minutes ±N
 ```
-Engine campaigns only. In play use the actions `{"action": "wait", "hours": 6}` and `{"action": "schedule", "in_minutes": 240, "text": "…", "cause": "…", "event_id": "…"}` (`turn.py help schedule`). The module docstring states the ordering, batching and randomness rules.
+Engine campaigns only. In play use the actions `{"action": "wait", "hours": 6}` (or `"until": "19:00"`: up to the next time the clock reads that) and `{"action": "schedule", "in_minutes": 240, "text": "…", "cause": "…", "event_id": "…"}` (`turn.py help schedule`). The module docstring states the ordering, batching and randomness rules.
 
 ### Scene Context — `scripts/scene_context.py`
 ```bash
@@ -973,7 +973,7 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/entropy.py -c <camp> reset
 ### World Geography & Travel Calculator — `scripts/world_map.py`
 ```bash
 python3 ${CLAUDE_SKILL_DIR}/scripts/world_map.py -c <camp> add-place --name "Oakhaven" --x 0 --y 0 --biome forest --kind town
-python3 ${CLAUDE_SKILL_DIR}/scripts/world_map.py -c <camp> connect --a "Oakhaven" --b "Iron Mine"
+python3 ${CLAUDE_SKILL_DIR}/scripts/world_map.py -c <camp> connect --a "Oakhaven" --b "Iron Mine"   # --miles 0.05 for rooms of one building: a mile on foot is an hour of clock
 python3 ${CLAUDE_SKILL_DIR}/scripts/world_map.py -c <camp> near --radius 60
 python3 ${CLAUDE_SKILL_DIR}/scripts/world_map.py -c <camp> route --to "Iron Mine" --mode horse
 python3 ${CLAUDE_SKILL_DIR}/scripts/world_map.py -c <camp> travel --to "Iron Mine" --mode horse

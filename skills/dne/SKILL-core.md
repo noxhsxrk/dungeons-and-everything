@@ -51,7 +51,7 @@ prints each action's manual). Python keeps every number; you decide what it mean
 - **Language:** the engine's own words to the players (a search's "Only you notice…", "You reach…", the dice
   request) are English. At a table playing in another language, re-voice them in your narration.
 - **Time:** a roll or a clock takes no in-world time (a `search` takes its `minutes`). Move the clock yourself (`{"action": "wait",
-  "minutes": …}` or `travel`) when the fiction spends hours: before a job's engagement roll, after a night's watch.
+  "minutes": …}`, `{"action": "wait", "until": "19:00"}` or `travel`) when the fiction spends hours: before a job's engagement roll, after a night's watch.
 
 ## 2. Characters (the sheet)
 

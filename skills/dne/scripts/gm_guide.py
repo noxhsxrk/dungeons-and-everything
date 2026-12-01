@@ -458,8 +458,9 @@ def turn_parts(campaign: str, count: bool = True, text: str = "", turn: "dict | 
     if paths.session_flag(campaign, "theater", "off") == "on":
         parts.append((DUE, f"Theater: nobody plays the PCs. Unless this message is `play: …` (from the display: `[Name]: play: …`), it means the next "
                            f"beat: `{_py('theater.py')} -c {campaign} pick --pc <PC>` prints the PC's action (a question "
-                           "the rules would put to a player: `pick --ask`). Resolve it as a player's own. After your "
-                           "narration store the next `choices`; never show them, never ask the audience what to do."))
+                           "the rules would put to a player: `pick --ask`). Resolve it as a player's own, in this scene: one place, "
+                           "one stretch of time, opening on the PC deciding; a move or a skip of hours is the whole beat. After your "
+                           "narration store the next `choices` and end the reply; never show them, never ask the audience what to do."))
     if braid:
         parts += _braid_rules(campaign, full)
     elif paths.session_flag(campaign, "world_engine", "off") == "on":

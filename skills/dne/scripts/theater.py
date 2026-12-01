@@ -20,7 +20,8 @@ both the problem and the answer, the GM only lists what the character might do; 
 Every list and every roll is written to theater.json in the campaign folder, and a roll is made once: asking
 again in the same beat returns the same answer. `/dne undo` takes a beat's rolls back and puts its choices back
 unrolled (turn_snapshot.py calls after_undo), so the next "next" rolls afresh. A flaw gets a second ticket while
-the character's Braid stress track is at half or more; nothing the GM passes changes the odds.
+the character's Braid stress track is at half or more; nothing the GM passes changes the odds. `pick` refuses
+choices stored a few seconds ago: that is the GM playing a second beat in the reply the viewer has not read yet.
 """
 from __future__ import annotations
 
@@ -37,7 +38,15 @@ import paths  # noqa: E402
 KINDS = ("drive", "flaw", "bond", "careful", "other")
 AFTER_PICK = ("This is {pc}'s declared action this beat: adjudicate it by the normal rules (world engine: "
               "`turn.py begin` with \"[{pc}]: <it>\"), let it fail if the dice say so. Do not show the choices. "
+              "Open where the last beat stopped, on {pc} deciding this, so the viewer sees why. Going somewhere "
+              "else or letting hours pass is the whole beat: show it and stop on arrival. "
               "After your narration, store the next ones with `choices`.")
+AFTER_CHOICES = ("Each is one thing they do here, in the next few minutes of this scene; a choice to leave says "
+                 "where to, never what they do there.")
+PAUSE = 10            # seconds; a viewer cannot read a beat and answer faster than this
+QUIET = 3             # beats with no oracle question before `pick` says so
+NO = ("no", "n", "ไม่", "ไม่ใช้")
+YES_NO = {*NO, "yes", "y", "ใช่", "ใช้"}
 
 
 def _file(campaign: str) -> Path:
@@ -138,7 +147,8 @@ def ask(campaign: str, question: str, options: list, rng: random.Random) -> dict
     key = question.strip().casefold()
     if key in data["asked"]:
         return {**data["asked"][key], "again": True}
-    twin = next((e for e in data["asked"].values() if sorted(e["of"]) == sorted(options)), None)
+    twin = None if {o.strip().casefold() for o in options} <= YES_NO else next(    # push? and token? are both yes/no: different questions
+        (e for e in data["asked"].values() if sorted(e["of"]) == sorted(options)), None)
     entry = {"type": "ask", "beat": data["beat"], "question": question, "text": rng.choice(options), "of": options,
              **({"like": f"{twin['question']} → {twin['text']}"} if twin else {})}
     data["asked"][key] = entry
@@ -217,7 +227,8 @@ def main(argv=None) -> int:
         if a.cmd == "choices":
             out = store(a.campaign, a.pc, [{"kind": k, "text": t} for k in KINDS for t in getattr(a, k)])
             print(f"Stored {out['stored']} choices for {a.pc} (beat {out['beat']}). Keep them out of the narration and "
-                  "off the display. End the turn; when the viewer says to go on, run `pick`.")
+                  "off the display. End your reply here; when the viewer says to go on, run `pick`.")
+            print(AFTER_CHOICES)
         elif a.cmd == "pick" and a.ask:
             out = ask(a.campaign, a.ask[0], a.ask[1:], rng)
             print(f"{a.ask[0]} → {out['text']}" + ("  (already rolled this beat: the same answer)" if out.get("again") else ""))
@@ -225,12 +236,25 @@ def main(argv=None) -> int:
                 print(f"Asked earlier this beat with the same options: {out['like']}. If this was that question in other "
                       "words, that answer stands and this roll does not count.")
             print("The dice answered for the character: play it. Do not ask the viewer.")
+            if "token" in a.ask[0].casefold() and out["text"].strip().casefold() not in NO:
+                print('Spend it now, before you narrate: {"action": "pool", "owner": "<PC>", "id": "tokens", '
+                      '"step_up": true}. The check moves one step up and that result is the one you play.')
         elif a.cmd == "pick":
             if not a.pc:
                 raise ValueError("pick needs --pc <name> (or --ask <question> <options…>)")
+            data = load(a.campaign)
+            age = time.time() - data.get("stored_at", 0)
+            if a.seed is None and a.pc in data["pending"] and 0 <= age < PAUSE:
+                raise ValueError(f"{a.pc}'s choices were stored {age:.0f} seconds ago: the viewer has not read that beat "
+                                 "yet. One beat per message: end your reply now, and `pick` when they say to go on.")
             out = pick(a.campaign, a.pc, rng)
             print(f"{a.pc} ({out['kind']}): {out['text']}" + ("  (already rolled this beat: the same answer. A new beat? Store its `choices` first)" if out.get("again") else ""))
             print(AFTER_PICK.format(pc=a.pc))
+            asked = [e["beat"] for e in data["log"] if e["type"] == "oracle"]
+            if out["beat"] - (asked[-1] if asked else 0) >= QUIET:
+                print(f"No oracle question for {out['beat'] - (asked[-1] if asked else 0)} beats. A fact nobody has "
+                      "settled goes to `oracle.py ask --question`; if this action is to wait, rest or watch, the "
+                      "world's move comes from `oracle.py event`.")
         elif a.cmd == "play":
             out = played(a.campaign, a.pc, a.text)
             print(f"The viewer plays this beat: adjudicate \"[{a.pc}]: {a.text}\" as a player's own action "

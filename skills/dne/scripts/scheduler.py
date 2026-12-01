@@ -382,12 +382,23 @@ def _register() -> None:
 
     @turn.handler("wait")
     def _wait(ctx, intent: dict) -> dict:
-        """wait — let in-world time pass: {"action": "wait", "minutes": 90} (or "hours" / "days").
+        """wait — let in-world time pass: {"action": "wait", "minutes": 90} (or "hours" / "days"),
+        or up to a time of day: {"action": "wait", "until": "19:00"} (the next time the clock reads that).
 
         Whatever comes due on the way happens, in order. If something needs the party to decide, time stops
         there and the result says how much really passed."""
         minutes = int(intent.get("minutes", 0)) + 60 * int(intent.get("hours", 0)) + 1440 * int(intent.get("days", 0))
         world = World(ctx.campaign, ctx.db)
+        if intent.get("until") is not None:
+            try:
+                hh, _, mm = str(intent["until"]).partition(":")
+                at = int(hh) * 60 + int(mm or 0)
+                if not (0 <= int(hh) < 24 and 0 <= int(mm or 0) < 60):
+                    raise ValueError
+            except ValueError:
+                return {"status": "done", "elapsed_minutes": 0,
+                        "data": {"error": f"until: a time of day as \"HH:MM\" (00:00 to 23:59), not {intent['until']!r}"}}
+            minutes += (at - ((world.minute or 0) + minutes)) % 1440
         out = advance(world, (world.minute or 0) + minutes, int(intent.get("batch", 200)))
         data = {k: out[k] for k in ("from", "to", "applied", "remaining", "interrupted")}
         if out["remaining"] and not out["interrupted"]:   # a busy world: the clock stopped at the batch, say so plainly

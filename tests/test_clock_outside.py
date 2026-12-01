@@ -59,3 +59,18 @@ class ClockOutsideTests(EngineCase):
         turn_snapshot.undo_snapshot("oldworld", notify_display=False)     # back a turn: clock and store go back together
         self.no_alarm("[Mira]: again")
 
+    def test_wait_until_stops_at_that_time_of_day(self):
+        # Theater playtest: with only hours to give, the GM guessed and the clock ran 7-12 hours off the story
+        def clock():
+            cal = json.loads((self.camp / "calendar.json").read_text(encoding="utf-8"))
+            return cal.get("hour", 0), cal.get("minute", 0)
+        self.turn.begin("oldworld", "[Mira]: until evening")
+        self.turn.resolve("oldworld", [{"action": "wait", "until": "19:00"}])
+        self.assertEqual(clock(), (19, 0))
+        out = self.turn.resolve("oldworld", [{"action": "wait", "until": "6:30"}])     # earlier than now: tomorrow's
+        self.assertEqual(clock(), (6, 30))
+        self.assertEqual(out["results"][-1]["elapsed_minutes"], 690)
+        bad = self.turn.resolve("oldworld", [{"action": "wait", "until": "dusk"}])
+        self.assertIn("HH:MM", bad["results"][-1]["data"]["error"])
+        self.assertEqual(clock(), (6, 30))
+
