@@ -8,6 +8,18 @@ The installed version is in the `VERSION` file at the repo root. Run `/dne updat
 
 ## [Unreleased]
 
+## [2.1.0-alpha] — 2026-12-01 — Theater mode
+
+### Added
+- **Theater mode** (`/dne theater on|off`, `theater: on` in Session Flags): the user watches. The GM runs the game as usual, one beat per message (*"next"*, *"ต่อ"*); after each beat it lists what each PC might do from their own sheet (what they want, their flaw, a bond, the careful move) and `scripts/theater.py` rolls which one happens. The choices are never shown in the narration or on the display. Questions the rules would put to a player go to the same dice, unsettled facts to `oracle.py`, and the GM voices the PCs but decides nothing for them. `play: <what the character does>` lets the viewer play one beat. Every list and roll is logged in the campaign's `theater.json`; a roll is made once, and `/dne undo` drops the undone beat's rolls and puts its choices back unrolled.
+
+### Fixed
+- `save_check.py`: `graph.json`, `factions.json`, `calendar.json` and `world.md` were ticked by a write made at load (a faction turn). A row now ticks only when the file differs from the session's first snapshot.
+- `sheet.py show` printed a usage die as `0/3`; it prints the die (`Sand d6`), or `gone`.
+- `calendar.py`: 01:00–01:59 read "midnight"; it is "early morning".
+- `campaign_graph.py add-node` refuses a second node for a name that already has one of that type (`npc.py add` had made `npc_<name>`, and a second id split the NPC's edges); `npc.py add` now prints the id it made.
+- Session start says so when the engine's scene still lists last session's place and people.
+
 ## [2.0.6-alpha] — 2026-12-01 — Playtest fixes
 
 ### Changed
