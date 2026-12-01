@@ -155,6 +155,12 @@ Braid หยิบไอเดียจากหลายเกม (ผลห้
 - โต๊ะกำหนดขอบเขตเองได้ ระดับเนื้อหา `standard`, `18` หรือ `20` ฉากรัก `off`, `fade` (ตัดฉาก) หรือ `open` (เฉพาะตัวละครผู้ใหญ่) ตั้ง lines กับ veils ได้ ใครจะพิมพ์ `x` เพื่อข้ามฉากก็ได้ทุกเมื่อ และหน้า Table Settings (`setup.html`) ให้ติ๊กตั้งค่าแทนการพิมพ์
 - ภาษาไทยใช้ได้เต็มที่ ทั้งชื่อในโลก การเล่าเรื่อง ปฏิทินและเวลา และหน้าจอทีวีกับมือถือ (ฟอนต์ไทย สระไม่ลอยไม่จม)
 
+## หรือจะนั่งดูเฉย ๆ ก็ได้ (โหมด Theater)
+
+วันไหนไม่อยากเล่นเอง พิมพ์ `/dne theater on` แล้ว GM จะเดินเรื่องแคมเปญของคุณให้ดูเหมือนดูซีรีส์ เกมยังเล่นตามกฎเดิมทุกอย่าง ทีละจังหวะต่อหนึ่งข้อความ พิมพ์อะไรก็ได้ เช่น "ต่อ" เพื่อดูจังหวะถัดไป ตัวละครของคุณยังตัดสินใจเอง แต่ไม่ได้ผ่านคุณและไม่ได้ผ่าน GM: จบทุกจังหวะ GM จะเขียนทางเลือกของตัวละครแต่ละคนจากชีตของเขาเอง (สิ่งที่อยากได้ จุดอ่อน คนที่ผูกพัน และทางระวังตัว) แล้วให้เต๋าสุ่มหนึ่งทาง คุณจะไม่เห็นรายการทางเลือก เห็นแค่สิ่งที่เกิดขึ้น การทอย ราคาที่ต้องจ่าย และความล้มเหลวเป็นของจริง และทุกอย่างที่เกิดนับเป็นเรื่องจริงของแคมเปญ
+
+อยากลงมือเองสักตา? พิมพ์ `play: <สิ่งที่อยากให้ตัวละครทำ>` เพื่อเล่นเองหนึ่งจังหวะ หรือ `/dne theater off` เพื่อรับตัวละครกลับมาเล่นเอง
+
 ## เล่นด้วยกันหลายคน
 
 <img src="docs/images/table.jpg" alt="เพื่อน ๆ นั่งบนโซฟาถือมือถือ ขณะที่ทีวีแสดงเนื้อเรื่องพร้อมช่องพิมพ์แบบแชต" width="100%">
@@ -231,7 +237,7 @@ python3 -m venv .venv && .venv/bin/pip install pytest flask flask-cors pyyaml
 .venv/bin/python -m pytest tests/ -q
 ```
 
-ตัว GM คือ [`SKILL.md`](skills/dne/SKILL.md) (กฎหลักและ GM ของ 5e) [`SKILL-core.md`](skills/dne/SKILL-core.md) (Braid) [`SKILL-commands.md`](skills/dne/SKILL-commands.md) (ขั้นตอนของทุกคำสั่ง `/dne`) และ [`SKILL-scripts.md`](skills/dne/SKILL-scripts.md) (คู่มือสคริปต์) ส่วนเอนจินอยู่ใน [`skills/dne/scripts/`](skills/dne/scripts/) และหน้าจอแสดงผลอยู่ใน [`skills/dne/display/`](skills/dne/display/) ก่อนส่ง pull request อ่าน [CONTRIBUTING.md](CONTRIBUTING.md) ก่อน และดูว่าแต่ละรุ่นเปลี่ยนอะไรได้ที่ [CHANGELOG.md](CHANGELOG.md)
+ตัว GM คือ [`SKILL.md`](skills/dne/SKILL.md) (ไฟล์เปิด: กฎประจำ session และบอกว่าต้องอ่านไฟล์ไหนต่อ) [`SKILL-gm.md`](skills/dne/SKILL-gm.md) (กฎของ GM และ 5e) [`SKILL-core.md`](skills/dne/SKILL-core.md) (Braid) [`SKILL-commands.md`](skills/dne/SKILL-commands.md) (ขั้นตอนของทุกคำสั่ง `/dne`) และ [`SKILL-scripts.md`](skills/dne/SKILL-scripts.md) (คู่มือสคริปต์) ส่วนเอนจินอยู่ใน [`skills/dne/scripts/`](skills/dne/scripts/) และหน้าจอแสดงผลอยู่ใน [`skills/dne/display/`](skills/dne/display/) ก่อนส่ง pull request อ่าน [CONTRIBUTING.md](CONTRIBUTING.md) ก่อน และดูว่าแต่ละรุ่นเปลี่ยนอะไรได้ที่ [CHANGELOG.md](CHANGELOG.md)
 
 ## ติดต่อและแจ้งปัญหา
 

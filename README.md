@@ -154,6 +154,12 @@ A 5e table can still mix in rules from other games: success at a cost and degree
 - **A style guard** catches repeated phrases, feelings narrated for the players and talking past the moment to stop; a **spark** every few turns offers an idea the GM may drop.
 - **Your table's limits.** Content `standard`, `18` or `20`; romance `off`, `fade` or `open` (adults only); lines and veils; anyone can type `x` to skip a moment. The Table Settings page (`setup.html`) sets the dials with ticks instead of typing.
 
+## Or just watch (Theater mode)
+
+Not in the mood to play? `/dne theater on` and the Game Master runs your campaign as a show. It plays the game by the same rules, one beat per message: type anything (*"next"*) to see the next one. Your characters still decide for themselves, but not through you and not through the Game Master: after every beat it writes down what each character might do from their own sheet (what they want, their flaw, someone they care about, the careful move), and the dice pick one. You never see the list, only what happens. Rolls, costs and failures are real, and what happens is your campaign's canon.
+
+Want a hand in it? `play: <what your character does>` gives you that one beat, and `/dne theater off` gives the characters back.
+
 ## Play together
 
 <img src="docs/images/table.jpg" alt="Friends on a couch holding phones while a TV shows the story with a chat-style input bar at the bottom" width="100%">
@@ -230,7 +236,7 @@ python3 -m venv .venv && .venv/bin/pip install pytest flask flask-cors pyyaml
 .venv/bin/python -m pytest tests/ -q
 ```
 
-The Game Master is [`SKILL.md`](skills/dne/SKILL.md) (core rules and the 5e Game Master), [`SKILL-core.md`](skills/dne/SKILL-core.md) (Braid), [`SKILL-commands.md`](skills/dne/SKILL-commands.md) (every `/dne` procedure) and [`SKILL-scripts.md`](skills/dne/SKILL-scripts.md) (script reference); the engine is in [`skills/dne/scripts/`](skills/dne/scripts/), the display in [`skills/dne/display/`](skills/dne/display/). Read [CONTRIBUTING.md](CONTRIBUTING.md) before a pull request, and [CHANGELOG.md](CHANGELOG.md) for what changed.
+The Game Master is [`SKILL.md`](skills/dne/SKILL.md) (the entry: the session rules and which file to read), [`SKILL-gm.md`](skills/dne/SKILL-gm.md) (the Game Master's rules, and 5e), [`SKILL-core.md`](skills/dne/SKILL-core.md) (Braid), [`SKILL-commands.md`](skills/dne/SKILL-commands.md) (every `/dne` procedure) and [`SKILL-scripts.md`](skills/dne/SKILL-scripts.md) (script reference); the engine is in [`skills/dne/scripts/`](skills/dne/scripts/), the display in [`skills/dne/display/`](skills/dne/display/). Read [CONTRIBUTING.md](CONTRIBUTING.md) before a pull request, and [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ## Support
 
