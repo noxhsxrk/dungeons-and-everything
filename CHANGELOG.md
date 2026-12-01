@@ -8,6 +8,19 @@ The installed version is in the `VERSION` file at the repo root. Run `/dne updat
 
 ## [Unreleased]
 
+## [2.1.2-alpha] — 2026-12-01 — Open bugs from the playtests
+
+### Fixed
+- A name was found by bare substring: ทอง "spoke" from ทองเหลือง, and เจ้าท่า was listed at every save because of a place called หอเจ้าท่า. Names are now matched with boundaries (a Latin name needs word edges; a name inside a longer known name is skipped; a short Thai name needs a boundary or a word that leads to or follows a person). A heuristic: `turn.py finish`'s speaker check, the turn context and `save_check.py` use it.
+- Braid breaking point: the engine printed it and left stress at 6/6. It now sets stress back to 0 and keeps a scar owed, on every turn's note, until a condition named `Scar: …` is sent.
+- `where` said "nowhere known" for an NPC with no structured day: it now returns the Schedule and Location lines written in their record.
+- A fight's end (`end_when` or `fight` `end`) drops the harm tracks and conditions of enemies with no record; a named NPC's wound stays.
+- `campaign_graph.py merge-node --keep --drop` joins two ids for one person (old campaigns).
+- `theater.py pick --ask` says so when the same options were already asked this beat under other words.
+- Session start: a turn played since the last mark makes it a new session, however soon (a new chat a few minutes later counted as the old one). Where the host names its conversation (Claude Code), the same conversation within 12 hours stays one session even after a save, so a start run again no longer resets it and un-ticks the save.
+- `save_check.py`: before the header bump, the session-log row asked for last session's number.
+- Tutor Mode: what to teach in a Braid campaign, where the note goes with no display, and that a note holds only what the character could know.
+
 ## [2.1.1-alpha] — 2026-12-01 — Theater mode, second playtest round
 
 Found by two more Theater playtests: a 5e campaign with two PCs and the world engine off, and a Braid replay with undo, redo, Theater off and on, and `/dne end`.
