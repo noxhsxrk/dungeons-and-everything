@@ -44,7 +44,7 @@ COIN_TO_CP = {"pp": 1000, "gp": 100, "ep": 50, "sp": 10, "cp": 1}
 
 
 #: World Kit currency unit (abbr) for the campaign being worked on; None = classic gp/sp/cp.
-#: 1 world coin = 1 gp mechanically (SKILL.md → World Kit).
+#: 1 world coin = 1 gp mechanically (SKILL-gm.md → World Kit).
 _WORLD_UNIT = None
 
 

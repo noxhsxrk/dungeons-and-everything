@@ -11,7 +11,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from _engine_case import EngineCase  # noqa: E402
 
 FIRE = {"action": "fact", "id": "mill-fire", "text": "The mill burned; Mira was seen leaving.", "place": "Millbridge",
-        "witnesses": ["npc:Bren", "faction:Millers' Guild"]}
+        "witnesses": ["npc:Bren", "faction:Millers' Guild"], "public": True}
 RIDER = {"action": "news", "fact": "mill-fire", "from": "Millbridge", "to": "place:Market", "channel": "messenger",
          "carrier": "a Tollmen rider"}
 
@@ -26,6 +26,18 @@ class KnowledgeTests(EngineCase):
         self.assertEqual(self.knows("place:Millbridge"), ["mill-fire"])     # common knowledge where it happened
         self.assertEqual(self.knows("place:Market"), [])                    # a day's ride away: nothing
         self.assertEqual(self.knows("faction:Tollmen"), [])
+
+    def test_an_unseen_act_stays_secret_and_a_bystander_knows_the_common_talk(self):
+        # playtest: a pickpocketing with `witnesses: []` became the whole inn's news; a present NPC's `knows` was empty
+        self.do("Mira lifts a purse unseen", {"action": "fact", "id": "purse", "text": "Mira lifted Bren's purse.",
+                                              "place": "Millbridge", "witnesses": []})
+        self.assertEqual(self.knows("place:Millbridge"), [])
+        self.do("the mill burns", FIRE)
+        self.do("the scene", {"action": "scene", "place": "Millbridge", "present": ["Old Hesk"]})
+        out = self.data(self.do("who knows?", {"action": "knows", "holder": "Old Hesk"}))
+        self.assertEqual(out["beliefs"], [])
+        self.assertEqual([b["fact"] for b in out["common_here"]], ["mill-fire"])
+        self.assertNotIn("common_here", self.data(self.do("?", {"action": "knows", "holder": "faction:Tollmen"})))
 
     def test_the_next_town_learns_when_the_rider_arrives_and_not_before(self):
         sent = self.data(self.do("the mill burns, a rider leaves", FIRE, RIDER))

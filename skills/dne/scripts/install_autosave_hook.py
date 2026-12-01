@@ -7,7 +7,7 @@ Claude Code **Stop hook** invokes it. This installer registers that hook in the
 user settings file (`~/.claude/settings.json` by default), idempotently.
 
 It is **opt-in and off by default** — the skill never edits your settings
-without you running this. The in-model micro-save cadence (see SKILL.md) works
+without you running this. The in-model micro-save cadence (see SKILL-gm.md) works
 without it; this hook is the deterministic backstop on top.
 
 Usage:

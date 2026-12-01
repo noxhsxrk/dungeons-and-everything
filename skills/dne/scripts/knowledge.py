@@ -110,15 +110,18 @@ def _fact(ctx, intent: dict) -> dict:
     """fact — record something that happened and who was there to perceive it.
 
     {"action": "fact", "id": "mill-fire", "text": "The mill burned; Mira was seen leaving.", "place": "Millbridge",
-     "witnesses": ["npc:Bren", "faction:Tollmen"]}
+     "witnesses": ["npc:Bren", "faction:Tollmen"], "public": true}
     Witnesses (and the place itself, as common knowledge there) know it at once. Nobody else does until
-    news of it reaches them (`news`)."""
+    news of it reaches them (`news`). The place learns it as common knowledge only when no witnesses are named (a
+    rumour, a notice on the wall) or with `"public": true` (a fire, a brawl in the square): a theft one lookout saw
+    is that lookout's, and `"witnesses": []` means nobody saw it."""
     world = _world(ctx)
     fid = str(intent.get("id") or f"fact-{ctx.action_id}")
     place = journey.place_key(world.json("world-map.json", {"places": {}}), str(intent.get("place") or "")) or \
         world.json("world-map.json", {}).get("party_location")
     witnesses = [holder_id(w, world) for w in intent.get("witnesses") or []]
-    if place and intent.get("public", True):
+    # named witnesses keep it among themselves unless it was public: defaulting to the whole place leaked secrets
+    if place and intent.get("public", "witnesses" not in intent):
         witnesses.append(f"place:{place}")
     record = {"text": str(intent.get("text", "")), "place": place, "minute": world.minute, "witnesses": sorted(set(witnesses))}
     world.put("fact", fid, record)
@@ -198,10 +201,29 @@ def _belief(ctx, intent: dict) -> dict:
 def _knows(ctx, intent: dict) -> dict:
     """knows — what a holder actually knows: {"action": "knows", "holder": "faction:Tollmen"}.
 
-    Play that NPC or faction from this list and nothing else: it is everything they have seen or been told."""
+    Play that NPC or faction from this list and nothing else: it is everything they have seen or been told. An NPC
+    present in the current `scene` also gets `common_here`: what everyone at that place has heard."""
     world = _world(ctx)
     holder = holder_id(intent.get("holder", ""), world)
-    return {"status": "done", "elapsed_minutes": 0, "data": {"holder": holder, "beliefs": known_to(world, holder)}}
+    data = {"holder": holder, "beliefs": known_to(world, holder)}
+    here = _scene_place(world, holder)
+    if here:                                      # an NPC in the scene also knows what is common knowledge there
+        mine = {b["fact"] for b in data["beliefs"]}
+        data["common_here"] = [{**b, "source": f"common knowledge at {here}"}
+                               for b in known_to(world, f"place:{here}") if b["fact"] not in mine]
+    return {"status": "done", "elapsed_minutes": 0, "data": data}
+
+
+def _scene_place(world, holder: str) -> "str | None":
+    """The map key of the scene's place when this NPC is listed present in it.
+    shortcut: only the current scene places an NPC; an NPC off screen gets their place's news by `news`."""
+    if not holder.startswith("npc:"):
+        return None
+    scene = world.get("scene", "current") or {}
+    if holder[4:].casefold() not in {str(p).casefold() for p in scene.get("present") or []}:
+        return None
+    data = world.json("world-map.json", {"places": {}})
+    return journey.place_key(data, str(scene.get("place") or "")) or data.get("party_location")
 
 
 @turn.handler("heat")

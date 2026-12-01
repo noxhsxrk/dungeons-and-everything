@@ -66,7 +66,7 @@ class RestProcedureTests(unittest.TestCase):
 class NarrationGuidanceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        cls.skill = (SKILL / "SKILL.md").read_text(encoding="utf-8") + (SKILL / "SKILL-gm.md").read_text(encoding="utf-8")
         cls.state = (SKILL / "templates" / "state.md").read_text(encoding="utf-8")
 
     def test_each_rule_is_present(self):
@@ -90,6 +90,27 @@ class NarrationGuidanceTests(unittest.TestCase):
         load = (SKILL / "SKILL-commands.md").read_text(encoding="utf-8")
         self.assertIn("state.md contains `## Glossary`", load)
 
+
+class TokenBudgetTests(unittest.TestCase):
+    """The big references are read by section, and the entry stays small."""
+
+    def test_no_file_tells_the_gm_to_load_the_references_whole(self):
+        for name in ("SKILL.md", "SKILL-commands.md", "SKILL-scripts.md"):
+            text = (SKILL / name).read_text(encoding="utf-8")
+            for phrase in ("(load at session start)", "Load both", "Read SKILL-scripts.md (for", "Load this file"):
+                self.assertNotIn(phrase, text, f"{name}: {phrase}")
+
+    def test_section_lists_reach_subsections(self):
+        for name in ("SKILL.md", "SKILL-commands.md"):
+            self.assertNotIn("grep -n '^## ' ${CLAUDE_SKILL_DIR}/SKILL-scripts.md",
+                             (SKILL / name).read_text(encoding="utf-8"), name)
+
+    def test_the_entry_is_small_and_sends_every_agent_to_the_rules(self):
+        entry = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertLess(len(entry.encode()), 12_000)          # hosts that load SKILL.md whole pay only this
+        for phrase in ("SKILL-gm.md", "Three rules", "**Which rules file:**"):
+            self.assertIn(phrase, entry, phrase)
+        self.assertNotIn("## Table Dials", entry)
 
 if __name__ == "__main__":
     unittest.main()

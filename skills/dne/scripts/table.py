@@ -124,6 +124,19 @@ def _group(ctx, intent: dict) -> dict:
 
 # ── cases ─────────────────────────────────────────────────────────────────────
 
+def case_id(world, intent: dict) -> str:
+    """The case an intent means: its `case`, else the only case on record (the GM had no way to look the id up)."""
+    if intent.get("case"):
+        return str(intent["case"])
+    ids = list(world.all("case"))
+    return ids[0] if len(ids) == 1 else ""
+
+
+def no_case(world, intent: dict) -> str:
+    ids = sorted(world.all("case"))
+    return (f"no case {intent.get('case')!r}; cases: {', '.join(ids)}" if ids else "no case recorded yet: run `case` first")
+
+
 @turn.handler("case")
 def _case(ctx, intent: dict) -> dict:
     """case — a mystery: what is true, and the evidence that exists.
@@ -227,9 +240,10 @@ def _search(ctx, intent: dict) -> dict:
     import resolve as checks
     world = _world(ctx)
     actor, where = str(intent.get("actor") or "Party"), str(intent.get("where", "")).casefold()
-    case = world.get("case", str(intent.get("case", "")))
+    intent = {**intent, "case": case_id(world, intent)}
+    case = world.get("case", intent["case"])
     if not case:
-        return {"status": "done", "elapsed_minutes": 0, "data": {"error": f"no case {intent.get('case')!r}"}}
+        return {"status": "done", "elapsed_minutes": 0, "data": {"error": no_case(world, intent)}}
     roll, good, check, hidden_cap = intent.get("roll"), None, None, None
     if roll:
         system = paths.campaign_system(ctx.campaign)
@@ -309,9 +323,10 @@ def _accuse(ctx, intent: dict) -> dict:
     It is written down as what they said. It does not change what is true, and the reply to the players never says
     whether it is right: the world answers through what happens next."""
     world = _world(ctx)
-    case = world.get("case", str(intent.get("case", "")))
+    intent = {**intent, "case": case_id(world, intent)}
+    case = world.get("case", intent["case"])
     if not case:
-        return {"status": "done", "elapsed_minutes": 0, "data": {"error": f"no case {intent.get('case')!r}"}}
+        return {"status": "done", "elapsed_minutes": 0, "data": {"error": no_case(world, intent)}}
     entry = {"by": str(intent.get("actor", "Party")), "claim": str(intent.get("claim", "")), "minute": world.minute}
     case["accusations" if intent.get("public", True) else "hypotheses"].append(entry)
     world.put("case", str(intent["case"]), case)

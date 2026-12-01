@@ -1,6 +1,6 @@
 # Dungeons & Everything — Scripts Reference
 
-Full syntax for all Python helper scripts. Load this file once at `/dne load`, then it stays in context for the session.
+Full syntax for all Python helper scripts. Read it by section, never whole: before a script's first use this session, read its section (`grep -n '^## '` lists them).
 
 > **Path note:** All helper scripts are located in `${CLAUDE_SKILL_DIR}/scripts/` and can be invoked directly with the absolute commands shown below.
 
@@ -657,7 +657,7 @@ open https://localhost:5001                                  # open browser befo
 /dne load <campaign-name>   # skill auto-detects running display, pushes party stats
 ```
 
-The DM skill sends each narration block, dice result, and stat update via `send.py` calls (see Active DM Mode in SKILL.md for full send sequence and stat flag reference).
+The DM skill sends each narration block, dice result, and stat update via `send.py` calls (see Active DM Mode in SKILL-gm.md for full send sequence and stat flag reference).
 
 Open the browser tab and Chromecast it *before* running `/dne load` so the browser is connected when the opening narration streams in. The display buffers the last 60 chunks and replays them to reconnecting browsers.
 
@@ -669,11 +669,11 @@ Open the browser tab and Chromecast it *before* running `/dne load` so the brows
 
 ## Continuity Autosave — `scripts/autosave_checkpoint.py`, `scripts/install_autosave_hook.py`
 
-Behind-the-scenes continuity checkpoint for long sessions, so a context compaction never loses the player's place. Two layers; see the *Continuity micro-save* rule in SKILL.md and the `/dne autosave` command.
+Behind-the-scenes continuity checkpoint for long sessions, so a context compaction never loses the player's place. Two layers; see the *Continuity micro-save* rule in SKILL-gm.md and the `/dne autosave` command.
 
 ```bash
 # Opt-in, Claude Code only: register the Stop hook (writes ~/.claude/settings.json, idempotent).
-# Other hosts: autosave still runs at scene boundaries per SKILL.md; there is no per-turn hook.
+# Other hosts: autosave still runs at scene boundaries per SKILL-gm.md; there is no per-turn hook.
 python3 ${CLAUDE_SKILL_DIR}/scripts/install_autosave_hook.py
 python3 ${CLAUDE_SKILL_DIR}/scripts/install_autosave_hook.py --uninstall
 python3 ${CLAUDE_SKILL_DIR}/scripts/install_autosave_hook.py --status

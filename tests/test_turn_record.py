@@ -70,6 +70,35 @@ class TurnRecordTests(EngineCase):
         self.assertIsNone(out["committed"])
         self.assertEqual(self.state(), before)
 
+    def test_a_malformed_intent_is_refused_and_the_turn_goes_on(self):
+        # a `set` with no `thing` raised KeyError, stayed pending, and every resolve/resume crashed on it again
+        out = self.do("[Mira]: the miller is caught", {"action": "set", "data": {"status": "caught"}}, RIDER)
+        self.assertIn("bad intent", out["refused"][0]["error"])
+        self.assertEqual(out["results"][-1]["status"], "done")              # the next action still ran
+        self.turn.resume("oldworld")                                        # no longer raises
+        self.assertTrue(self.turn.finish("oldworld", "The rider sets out.")["committed"])
+
+    def test_search_and_accuse_find_the_only_case_without_its_id(self):
+        # `case skeleton` makes the id; nothing returned it later, so the GM could not name it in `search`
+        import table  # noqa: F401  registers case/search/accuse
+        self.do("a case", {"action": "case", "id": "ledger", "truth": "The clerk hid it.",
+                           "clues": [{"id": "ash", "text": "Fresh ash.", "where": "office", "obvious": True}]})
+        found = self.data(self.do("[Mira]: search the office", {"action": "search", "actor": "Mira", "where": "office"}))
+        self.assertNotIn("error", found)
+        said = self.data(self.do("[Mira]: the clerk!", {"action": "accuse", "actor": "Mira", "claim": "The clerk."}))
+        self.assertNotIn("error", said)
+        self.do("a second case", {"action": "case", "id": "fire", "truth": "Arson."})
+        self.assertIn("cases: fire, ledger", self.data(self.do("?", {"action": "search", "where": "office"}))["error"])
+
+    def test_an_intent_sent_again_in_the_turn_gets_its_answer_back(self):
+        # playtest: a second `where` in the same turn returned nothing (6 intents sent, 5 results)
+        ask = {"action": "knows", "holder": "npc:Bren"}
+        self.do("[Mira]: what does Bren know?", ask)
+        out = self.turn.resolve("oldworld", [ask, RIDER])
+        self.assertEqual(len(out["results"]), 2)
+        self.assertTrue(out["results"][0]["repeat"])
+        self.assertEqual(out["results"][0]["data"]["holder"], "npc:Bren")
+
     def test_finishing_twice_changes_nothing_more(self):
         self.do("[Mira]: shut it", CLOSE)
         done = self.turn.finish("oldworld", "Shut.")

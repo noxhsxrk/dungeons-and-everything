@@ -36,10 +36,11 @@ def _make_the_case(ctx, intent: dict) -> dict:
     odds from explained − complexity. Settled at once: no token steps it up afterwards."""
     import scheduler
     world = scheduler.World(ctx.campaign, ctx.db)
-    cid = str(intent.get("case", ""))
+    import table
+    cid = table.case_id(world, intent)
     case = world.get("case", cid)
     if not case:
-        return mechanics.error(f"no case {cid!r}")
+        return mechanics.error(table.no_case(world, intent))
     if not case.get("open"):
         return mechanics.error(f"case {cid} has a fixed answer: make_the_case is for open cases (`case` with open: true)")
     if case.get("truth"):

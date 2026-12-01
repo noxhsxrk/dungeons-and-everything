@@ -213,8 +213,18 @@ def _fight_action(ctx, intent: dict) -> dict:
      "round_triggers": {"2": "the fire reaches the exit", "3": "a second squad comes up the stairs"}}
     `end_when` conditions: {"token": T, "at": [[x, y]]} | {"token": T, "zone": Z} | {"token": T, "down": true} |
     {"token": T, "gone": true} | {"all_down": "<side>"} | {"round": N}. The first that is true ends the fight, with
-    whatever HP is left. Use `zones` instead of the grid for a fight told in words."""
+    whatever HP is left. Use `zones` instead of the grid for a fight told in words.
+    {"action": "fight", "end": "the smugglers flee into the fog"}   the GM closes it: what settled it (Braid has no
+    HP, so a Braid fight ends this way)."""
     world = _world(ctx)
+    if intent.get("end"):
+        fight = _fight(world)
+        if not fight or fight.get("status") != "running":
+            return {"status": "done", "elapsed_minutes": 0, "data": {"error": "no fight is running"}}
+        fight.update(status="ended", outcome=str(intent["end"]), ended_round=fight.get("round", 1))
+        world.put("fight", "current", fight)
+        return {"status": "done", "elapsed_minutes": 0, "data": fight,
+                "visible_events": [{"type": "fight_over", "recipient": "party", "text": f"The fight is over: {fight['outcome']}."}]}
     fight = {"objective": str(intent.get("objective", "")), "end_when": intent.get("end_when") or [{"all_down": "enemy"}],
              "zones": intent.get("zones") or {}, "props": [{**p, "used": False} for p in intent.get("props") or []],
              "round_triggers": {str(k): v for k, v in (intent.get("round_triggers") or {}).items()},

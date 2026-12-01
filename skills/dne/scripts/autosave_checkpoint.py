@@ -170,7 +170,7 @@ def autorun_stall_reason(stdin_obj: dict, campaign: str, wait_s: float = 2.0) ->
     return ("Autorun is on but nothing is waiting for the players' next action, so the game has stopped. "
             "Before ending this turn: if you declined or redirected a request, send one short line to the "
             "display with send.py --tutor (the players can't see this chat), continue the scene, and then "
-            f"relaunch `python3 \"{waiter}\"` as a background task (SKILL.md → Autorun, step 3). "
+            f"relaunch `python3 \"{waiter}\"` as a background task (SKILL-gm.md → Autorun, step 3). "
             "An autorun turn never ends without the wait loop running.")
 
 

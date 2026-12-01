@@ -154,6 +154,25 @@ def _roll(ctx: Ctx, intent: dict) -> dict:
                                 "text": f"{actor} rolls {data['label'] or intent.get('spec', '')}: {total}"}]}
 
 
+# SKILL-core §1: on a 7-9 the player picks; a plain roll has no question of its own, so the turn's narration asks it
+COST_CHOICE = ("name the cost and end your narration on the choice: accept it, or a worse position. "
+               "Wait for the player; do not pick for them")
+
+
+def is_pc(campaign: str, name: str) -> bool:
+    """A character with a sheet in characters/: a faction's or an NPC's roll has no player to choose for it."""
+    sheets, want = paths.find_campaign(campaign) / "characters", name.strip().casefold()
+    for p in sheets.glob("*.md") if sheets.is_dir() else []:
+        try:
+            title = p.read_text(encoding="utf-8").lstrip().splitlines()[0].lstrip("# ").strip()
+        except (OSError, IndexError):
+            title = ""
+        full = {p.stem.replace("-", " "), title}            # mira-vale.md, "# Mira Vale": "Mira" is her too
+        if want in {n.casefold() for n in full | {n.split()[0] for n in full if n.split()}}:
+            return True
+    return False
+
+
 def _check(ctx: Ctx, intent: dict, system: str) -> dict:
     """A Braid check through `roll`: 2d6 + modifier (core) or the oracle (story), graded by resolve.py."""
     import resolve as checks
@@ -180,6 +199,8 @@ def _check(ctx: Ctx, intent: dict, system: str) -> dict:
     if system == "story":
         import oracle
         data.update(likelihood=likelihood, chaos=chaos, answer=oracle.verdict(rolled[0], likelihood, chaos))
+    if system == "core" and graded["degree"] == "success at a cost" and is_pc(ctx.campaign, actor):
+        data["player_chooses"] = COST_CHOICE
     if edge["notes"]:
         data["edges"] = edge["notes"]
     if edge["push"]:
@@ -383,6 +404,7 @@ def resolve(campaign: str, intents: list, turn_id: "str | None" = None) -> dict:
         turn_id = turn["turn_id"]
         base = db.execute("SELECT COUNT(*) AS n FROM actions WHERE turn_id=?", (turn_id,)).fetchone()["n"]
         repeats: dict = {}
+        ids = []
         for i, intent in enumerate(intents, base + 1):
             if intent.get("action") not in HANDLERS:
                 raise ValueError(f"unknown action {intent.get('action')!r}; `turn.py help` lists them")
@@ -393,7 +415,17 @@ def resolve(campaign: str, intents: list, turn_id: "str | None" = None) -> dict:
             action_id = intent.get("action_id") or f"{turn_id}-{hashlib.sha256(body.encode()).hexdigest()[:6]}-{nth}"
             db.execute("INSERT OR IGNORE INTO actions VALUES (?,?,?,?,?,?)",
                        (action_id, turn_id, i, body, "pending", ""))
-    return _run(campaign, turn_id)
+            ids.append(action_id)
+    view = _run(campaign, turn_id)
+    # an intent sent again this turn (a second `where`) is the same action: give its answer back instead of nothing
+    got = {r.get("action_id") for r in view.get("results") or []}
+    again = [a for a in _done_actions(campaign, turn_id) if a["action_id"] in ids and a["action_id"] not in got]
+    if again and not view.get("next_input"):
+        view["results"] = [{"action_id": a["action_id"], **json.loads(a["result"]),
+                            "repeat": "the same intent earlier this turn: this is that answer, from before anything "
+                                      "since. To ask again now, send it with its own `action_id`"}
+                           for a in again] + view["results"]
+    return view
 
 
 def _run(campaign: str, turn_id: str) -> dict:
@@ -410,7 +442,16 @@ def _run(campaign: str, turn_id: str) -> dict:
                 break
             intent = json.loads(act["intent"])
             ctx = Ctx(campaign, db, turn_id, act["action_id"])
-            out = HANDLERS[intent["action"]](ctx, intent) or {}
+            db.execute("SAVEPOINT handler")
+            try:
+                out = HANDLERS[intent["action"]](ctx, intent) or {}
+            except (KeyError, TypeError, ValueError, IndexError, AttributeError) as exc:
+                # a malformed intent is refused and closed; crashing here left it pending and stuck the turn for good
+                db.execute("ROLLBACK TO handler")
+                out = {"status": "refused", "elapsed_minutes": 0, "data": {"error": (
+                    f"{intent['action']}: bad intent ({type(exc).__name__}: {exc}); "
+                    f"`turn.py help {intent['action']}` shows its fields. Send a corrected intent with `resolve`.")}}
+            db.execute("RELEASE handler")
             if braid and out.get("status", "done") == "done" and isinstance(out.get("data"), dict) and out["data"].get("error"):
                 out["status"] = "refused"         # Braid: a refusal must not read as done (the action is still closed)
             status = out.get("status", "done")

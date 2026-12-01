@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -72,16 +73,33 @@ def session_start(campaign: str) -> list[str]:
                 xp0[sheet.stem] = xp._read_char_state(sheet)[0]
     except Exception:
         pass
+    try:                                       # the header's count as the session opens: save_check ticks on its bump
+        count = int(re.search(r"\*\*Session count:\*\*\s*(\d+)", (camp / "state.md").read_text(encoding="utf-8")).group(1))
+    except (OSError, AttributeError, ValueError):
+        count = None
     marker = {"name": campaign, "since": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-              "xp": xp0}   # XP on each sheet as the session opens: everything above it must come from xp.py
+              "xp": xp0,   # XP on each sheet as the session opens: everything above it must come from xp.py
+              "session_count": count}
+    # One /dne load marks twice (step 1 and step 5): a mark under 30 minutes old for this campaign is this session's.
+    # Keep it, or the second mark resets the session start, the XP and count baselines, and a tutor mode just chosen.
+    # shortcut: a re-run later in the session still re-marks; key the session on an id if that bites.
+    marker_file = paths.runtime_dir() / "active-campaign.json"
     try:
-        (paths.runtime_dir() / "active-campaign.json").write_text(json.dumps(marker), encoding="utf-8")
-    except OSError:
-        pass
+        old = json.loads(marker_file.read_text(encoding="utf-8"))
+        same_session = old.get("name") == campaign and time.time() - marker_file.stat().st_mtime < 1800
+    except (OSError, ValueError, AttributeError):
+        same_session = False
+    if not same_session:
+        try:
+            marker_file.write_text(json.dumps(marker), encoding="utf-8")
+        except OSError:
+            pass
     steps = [
-        f"Read {section_lines('SKILL.md', 'Four rules')} (the rules for the whole session) and "
+        f"Read {section_lines('SKILL.md', 'Three rules')} (the rules for the whole session), "
+        f"{SKILL / 'SKILL-gm.md'} to its last line and "
         f"{section_lines('SKILL-commands.md', '/dne load')} (/dne load, all of it). "
-        "A skill you read earlier in this conversation may be out of date: read them again.",
+        "Already read them for this /dne load? Do not read them twice. Read before it (an earlier session "
+        "in this conversation)? They may be out of date: read them again.",
         f"Read from disk now, not from memory: state.md, world.md, npcs.md and characters/*.md in {camp}. "
         "Fill the sidebar from those files.",
         f"{_py('migrate_system.py')} {campaign} --check   (exit 1: an old 5e save; run it with --system d20 --yes)",
@@ -104,6 +122,13 @@ def session_start(campaign: str) -> list[str]:
                               "--system d20 --yes)")] = f"{_py('migrate_system.py')} {campaign} --check"
     except ValueError as exc:
         steps.insert(0, f"FIX state.md before play: {exc}")
+    try:                                       # tutor mode is session-scoped (SKILL-commands), but the flag stayed on disk
+        if not same_session and paths.session_flag(campaign, "tutor_mode", "false") == "true":
+            import world_migrate
+            world_migrate.set_flag(campaign, "tutor_mode", "false")
+            steps.append("tutor_mode was left on by the last session: reset to false (`/dne tutor on` turns it back on)")
+    except Exception:
+        pass
     try:
         import save_check
         gaps = save_check.missing_sessions(camp)

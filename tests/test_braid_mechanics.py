@@ -146,6 +146,18 @@ class Mechanics(EngineCase):
         self.assertIsNone(self.thing("condition", "mira/winded"))
         self.assertIsNotNone(self.thing("condition", "mira/cursed"))
 
+    def test_a_session_brings_tokens_back_to_one_not_to_max(self):
+        # SKILL-core: tokens are back up to 1 each session; the refill had filled them to 3
+        state = self.camp / "state.md"
+        text = state.read_text(encoding="utf-8")
+        state.write_text(text.replace("**System:** d20", "**System:** core") if "**System:**" in text
+                         else text.replace("\n", "\n**System:** core\n", 1), encoding="utf-8")
+        self.do("setup", {"action": "pool", "owner": "Mira", "id": "tokens", "max": 3, "set": 0, "cadence": "session"},
+                {"action": "pool", "owner": "Theo", "id": "tokens", "max": 3, "set": 2, "cadence": "session"})
+        self.turn.resolve("oldworld", [{"action": "pool", "refill": "session"}])
+        self.assertEqual(self.thing("pool", "mira/tokens")["value"], 1)
+        self.assertEqual(self.thing("pool", "theo/tokens")["value"], 2)          # carried tokens stay
+
     def test_the_display_board_and_state_line(self):
         import mechanics
         self.assertEqual(mechanics.board("oldworld"), [])               # nothing made, nothing shown

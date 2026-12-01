@@ -126,6 +126,14 @@ class SkirmishTests(EngineCase):
         self.assertEqual(roar["inside"], [])
         self.assertEqual(sorted(roar["sheltered"]), ["Mira", "Witness"])  # in the cone, behind the wall; the Sniper is off to the side
 
+    def test_the_gm_ends_a_fight_with_no_hp_to_count(self):
+        # Braid has no HP: `all_down` never came true and nothing closed the fight
+        self.do("smugglers", {"action": "fight", "objective": "hold the pier"})
+        out = self.do("they run", {"action": "fight", "end": "the smugglers flee into the fog"})
+        self.assertEqual(self.data(out)["status"], "ended")
+        self.assertIn("flee into the fog", out["visible_events"][0]["text"])
+        self.assertIn("no fight", self.data(self.do("again", {"action": "fight", "end": "x"}))["error"])
+
     def test_a_fight_told_in_words_uses_zones(self):
         self.do("a stairwell fight, no grid",
                 {"action": "fight", "objective": "reach the street",

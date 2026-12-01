@@ -350,5 +350,8 @@ def _travel(ctx, intent: dict) -> dict:
     st["status"] = "arrived"
     world.put("journey", ctx.action_id, st)
     here = data["places"].get(data.get("party_location") or "", {}).get("name")
+    # the old scene's place and people stayed behind: later turns read the scene, so it moves with the party
+    world.put("scene", "current", {"place": here, "present": []})
     return {"status": "done", "elapsed_minutes": elapsed, "writes": world.writes(), "visible_events": visible,
-            "data": {"journey": "arrived", "at": here, "start_minute": st["start_minute"], "stops": st["log"]}}
+            "data": {"journey": "arrived", "at": here, "start_minute": st["start_minute"], "stops": st["log"],
+                     "next": f"the scene is now {here} with nobody recorded present: send `scene` with who is here"}}

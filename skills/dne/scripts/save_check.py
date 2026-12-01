@@ -33,6 +33,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paths import find_campaign, runtime_dir  # noqa: E402
 
 
+def _marker(campaign: str | None) -> dict:
+    """This campaign's active-campaign marker (written at session start), or {}."""
+    try:
+        m = json.loads((runtime_dir() / "active-campaign.json").read_text(encoding="utf-8"))
+        return m if isinstance(m, dict) and (not campaign or m.get("name") == campaign) else {}
+    except (OSError, ValueError):
+        return {}
+
+
 def session_start(since: str | None, campaign: str | None = None) -> float:
     if since:
         # no strptime: it imports the stdlib calendar, which scripts/calendar.py shadows
@@ -148,12 +157,24 @@ def npc_index(camp: Path) -> list[dict]:
     return npcs
 
 
-def session_text(camp: Path) -> str:
+def session_text(camp: Path, since: float = 0.0) -> str:
+    """This session's narration: the display's tail and, with the world engine, every turn finished since `since`
+    (with no display the tail is the last session's, and the NPCs met today were missed)."""
     try:
         tail = json.loads((camp / "session_tail.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         tail = []
-    return "\n".join(str(e.get("text", "")) for e in tail if isinstance(e, dict))
+    parts = [str(e.get("text", "")) for e in tail if isinstance(e, dict)]
+    if (camp / "world.db").is_file():
+        try:
+            import world_db
+            with world_db.reader(camp.name) as db:
+                if db is not None:
+                    parts += [r["narration"] or "" for r in db.execute(
+                        "SELECT narration FROM turns WHERE wall >= ? ORDER BY seq", (since,)).fetchall()]
+        except Exception:
+            pass
+    return "\n".join(parts)
 
 
 def appeared(npc: dict, text: str) -> bool:
@@ -173,6 +194,9 @@ def checklist(campaign: str, since: float) -> list[tuple[bool, str]]:
         header_today = f"**Last session:** {today}" in (camp / "state.md").read_text(encoding="utf-8")
     except OSError:
         header_today = False
+    opened_at = _marker(campaign).get("session_count")
+    if header_today and isinstance(opened_at, int):   # a second session on the same day: today's date is not the bump
+        header_today = (count or 0) > opened_at
     items.append((header_today, f"state.md header: on the first save of a session, `**Session count:**` +1 and "
                                 f"`**Last session:** {today}`"))
     if count:
@@ -197,7 +221,7 @@ def checklist(campaign: str, since: float) -> list[tuple[bool, str]]:
                   + ("harm, stress, tokens and other tracks" if braid else "party HP/resources, Inspiration")
                   + "), Recent Events, Active Quests, Open Threads"))
     flags = _section(state, "Live State Flags")
-    text = session_text(camp)
+    text = session_text(camp, since)
     npcs = npc_index(camp)
     seen = [n for n in npcs if text and appeared(n, text)]
     others = [n for n in npcs if n not in seen]
@@ -227,6 +251,12 @@ def checklist(campaign: str, since: float) -> list[tuple[bool, str]]:
         items.append((not open_records and not growing, label))
     except Exception:
         pass
+    moves = _section(state, "Faction Moves")
+    lines = [l for l in _bare(moves).splitlines() if l.strip() and not re.fullmatch(r"\*[^*].*\*", l.strip())]
+    items.append((done("state.md") and bool(lines)                # the template's italic lines are not moves
+                  and not _unchanged_since(camp, "state.md", "Faction Moves", since, state),
+                  "state.md → Faction Moves: one line per active faction, what they did while the party was busy "
+                  "(`faction.py turn` lines from the load, plus what the party's acts this session set moving)"))
     items.append((("Faction stances" in flags or "NPC dispositions" in flags)
                   and flags.count("*(none established)*") < 3
                   and not _unchanged_since(camp, "state.md", "Live State Flags", since, state),

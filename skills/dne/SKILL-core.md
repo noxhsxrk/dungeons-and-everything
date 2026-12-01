@@ -29,10 +29,10 @@ prints each action's manual). Python keeps every number; you decide what it mean
   common, so most rolls leave something to play.
 - **Push:** before rolling, the player may push: +1, and they mark 1 stress. Not when stress is full.
 - **Help:** a character with a bond (1 or more) to the roller adds +1 and shares whatever goes wrong.
-- **Tokens:** each PC has a `tokens` pool, 1 at the start of each session, at most 3 *(default)*. Gain 1 when the
+- **Tokens:** each PC has a `tokens` pool, back up to 1 at the start of each session (more carried over stay), at most 3 *(default)*. Gain 1 when the
   character's flaw makes real trouble or they accept a hard bargain. Spend 1 right after a `roll` check (or a progress
   roll) to move it one step up the ladder; a `judge`, `flashback` or `bargain` settles its outcome at once, so push
-  or get help before those instead. Engine: `{"action": "pool", "owner": "Mira", "id": "tokens", "max": 3, "set": 1, "cadence": "session"}`
+  or get help before those instead. Engine: `{"action": "pool", "owner": "Mira", "id": "tokens", "max": 3, "set": 1, "cadence": "session", "refill_to": 1}`
   once, `{"action": "pool", "refill": "session"}` at each session start, `{"action": "pool", "owner": "Mira", "id":
   "tokens", "step_up": true}` to spend.
 - **Engine:** `{"action": "roll", "actor": "Mira", "approach": "wits", "label": "pick the lock"}` rolls 2d6 + Mira's
@@ -105,7 +105,9 @@ does; you ask for the roll that matters; enemies never roll — they act through
   distressing or a horrifying moment.
 - **Engine:** `{"action": "track", "owner": "Mira", "id": "harm", "mark": 2, "why": "the guard's club"}`. The reply
   says what was crossed (Wounded, Badly hurt, Taken out); the conditions come and go with the track by themselves.
-  `fight` may hold the objective and the zones; there is no HP and no `damage` in Braid. The `when_down: choices`
+  `fight` may hold the objective and the zones; there is no HP and no `damage` in Braid. A fight ends when what it
+  was for is settled (taken, escaped, given up), not when everyone is down: close it with `{"action": "fight",
+  "end": "<what settled it>"}`, then send the scene refill below. The `when_down: choices`
   dial a genre preset writes means exactly the harm 4 row above: there are no death saves.
 - **Recovery** *(default)*: a night's rest (`wait`) clears 2 stress and 1 harm if the harm is below 2. Wounded or
   worse needs care: someone treats it (a roll, usually Wits or Heart with a fitting label) and each day of rest then
@@ -152,7 +154,7 @@ when a roll against it misses. Named enemies also get a motive and a weakness.
 ## 6. GM procedure
 
 1. Describe the situation and ask "what do you do?". Follow the fiction; roll only by section 1.
-2. Before a roll, name the stakes and the possible cost; on 7–9 make the player choose (`judge` asks them).
+2. Before a roll, name the stakes and the possible cost; on 7–9 make the player choose (`judge` asks them; after a `roll`, end the turn on that choice and wait for their answer).
 3. On a failure, make a move that follows from what is happening. Never "nothing happens"; the situation always
    changes. Moves:
    - inflict harm or stress, as established

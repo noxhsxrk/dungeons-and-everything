@@ -1,6 +1,6 @@
 # Dungeons & Everything — Command Procedures
 
-Full step-by-step procedures for all `/dne` slash commands. Load this file at `/dne load` or before executing any slash command.
+Full step-by-step procedures for all `/dne` slash commands. Read only the section of the command you are about to run, from its heading to the next (`grep -n '^## .*/dne'` lists them); never the whole file.
 
 > **Path note:** All helper scripts and templates are located in `${CLAUDE_SKILL_DIR}/` and can be invoked directly with the absolute commands shown below.
 
@@ -17,7 +17,7 @@ Full step-by-step procedures for all `/dne` slash commands. Load this file at `/
 
    Record the choice as `display: ngrok|lan|local|none` in `state.md → ## Session Flags` (written in step 4). If the question is dismissed, use `Display + autorun (ngrok)`; an explicit `No display` always wins over that default.
 
-   **Q2 *"Dice rolls?"*** — set how PC rolls are handled (see SKILL.md "Dice convention"; 5e: the d20, Braid: two d6 added together; a story-mode Braid world rolls no dice, so the answer only matters if it changes system later):
+   **Q2 *"Dice rolls?"*** — set how PC rolls are handled (see SKILL-gm.md "Dice convention"; 5e: the d20, Braid: two d6 added together; a story-mode Braid world rolls no dice, so the answer only matters if it changes system later):
    - `Players roll their own` (default) → write `roll_mode: players` to `state.md → ## Session Flags`. You will call for each PC roll and wait — never auto-roll a PC.
    - `DM rolls everything openly` → write `roll_mode: auto`. You resolve PC rolls yourself with full math shown.
 
@@ -43,7 +43,7 @@ Full step-by-step procedures for all `/dne` slash commands. Load this file at `/
    - **Genre tags:** free-form, 1–4 (e.g. `sci-fi · post-apocalyptic · survival · mystery`)
    - **Tone:** `grimdark / dark / heroic / horror / political / swashbuckling / cosmic / noir / hopeful` (or the player's own word) — random: d10, 1–9 in that order, 10 = re-roll
    - **Power level:** how common and strong the world's supernatural or advanced powers are (magic, tech, psionics, mutation) — `none / low / medium / high` (random: d4 in that order). It shapes the kit in step 7: `none` → no casting chassis at all; `low` → at most 2 casting classes, spells to level 3; `medium` → up to half the classes cast; `high` → most classes may cast. Braid: skip it (no casting chassis); the world's powers are labels, moves and modules (a `realm` track for cultivation, for example).
-   - **Danger level:** `lethal / gritty / standard / heroic` (random: d4 in that order). Also set the matching Table Dial `difficulty` in Session Flags: lethal → `deadly`, gritty → `hard`, standard → `standard`, heroic → `easy`. Then ask about **content** in the same message: *"How hard should it hit? `standard`, `18` (everyone at the table is 18+) or `20` (everyone is 20+). Anything that must never appear (lines), or that should happen only off-screen (veils)?"* Choosing 18 or 20 is the players confirming their age; if anyone at the table is younger, use `standard`. Ask about **romance** in the same breath: *"Romance and sex in the story: `off`, `fade` (it happens, the scene cuts away) or `open` (intimate scenes on screen, 18+ only)?"*. Write `content:`, `romance:`, `lines:` and `veils:` to Session Flags (SKILL.md → Table Dials). Ask about **pacing** too: *"How often should trouble come: `adventure` (constant pressure), `mixed` (default) or `slow` (slow burn, quiet turns, you drive the story)?"* Mention the other Table Dials (`spotlight`, `companions`, `rolls`, `turn_end`, `claims`; 5e only: `show_dc` and the table rules `success_at_cost`, `degrees`, `hero_points`, `when_down`; Braid: `modules`, from the genre preset of step 1b, and `when_down: choices` from the preset, which only says the player picks how their character falls at harm 4 — SKILL.md, SKILL-table-rules.md, SKILL-core.md §3) in the same message; leave them at their defaults unless the player picks. Offer the Table Settings page too, so they can tick everything at once instead of typing: `<display URL>/setup` when the display runs, otherwise the file `${CLAUDE_SKILL_DIR}/display/setup.html` (it takes the current values as a query string, e.g. `setup.html?pacing=slow&content=18`).
+   - **Danger level:** `lethal / gritty / standard / heroic` (random: d4 in that order). Also set the matching Table Dial `difficulty` in Session Flags: lethal → `deadly`, gritty → `hard`, standard → `standard`, heroic → `easy`. Then ask about **content** in the same message: *"How hard should it hit? `standard`, `18` (everyone at the table is 18+) or `20` (everyone is 20+). Anything that must never appear (lines), or that should happen only off-screen (veils)?"* Choosing 18 or 20 is the players confirming their age; if anyone at the table is younger, use `standard`. Ask about **romance** in the same breath: *"Romance and sex in the story: `off`, `fade` (it happens, the scene cuts away) or `open` (intimate scenes on screen, 18+ only)?"*. Write `content:`, `romance:`, `lines:` and `veils:` to Session Flags (SKILL-gm.md → Table Dials). Ask about **pacing** too: *"How often should trouble come: `adventure` (constant pressure), `mixed` (default) or `slow` (slow burn, quiet turns, you drive the story)?"* Mention the other Table Dials (`spotlight`, `companions`, `rolls`, `turn_end`, `claims`; 5e only: `show_dc` and the table rules `success_at_cost`, `degrees`, `hero_points`, `when_down`; Braid: `modules`, from the genre preset of step 1b, and `when_down: choices` from the preset, which only says the player picks how their character falls at harm 4 — SKILL-gm.md, SKILL-table-rules.md, SKILL-core.md §3) in the same message; leave them at their defaults unless the player picks. Offer the Table Settings page too, so they can tick everything at once instead of typing: `<display URL>/setup` when the display runs, otherwise the file `${CLAUDE_SKILL_DIR}/display/setup.html` (it takes the current values as a query string, e.g. `setup.html?pacing=slow&content=18`).
 
    **Classic fantasy** → skip step 7; the bundled SRD is the world's content (no `worldkit.json`). Continue at step 7b.
 
@@ -55,7 +55,7 @@ Full step-by-step procedures for all `/dne` slash commands. Load this file at `/
    - optional `narrative_dna`, `lexicon`, `climate` (seasons), `communication` as for 5e.
    Example: `{"_meta": {"name": "Ban Lom Mor", "genre": "mystery, horror", "premise": "A fishing village in the monsoon"}, "labels": [{"name": "Journalist", "description": "gets people talking, knows a story"}], "equipment": [{"name": "film camera"}], "threats": [{"name": "Ice-factory thugs", "threat": 2, "moves": ["corner you in the dark", "break what you carry"]}]}`. `worldkit.py validate <campaign>` (or `campaign_init.py --check`) checks it; 5e parts (races, classes, spells, monsters) are reported as errors.
 
-7. **World Kit — build the world's infrastructure (Strongest tier).** Everything a 5e table normally takes from the Player's Handbook and Monster Manual is re-imagined for *this* world and written to `<campaign>/worldkit.json` (schema: SKILL.md → *World Kit*; full example: `${CLAUDE_SKILL_DIR}/templates/worldkit.example.json`). Derive every entry from the player's description — reuse their names, factions, enemies and roles verbatim where they gave them.
+7. **World Kit — build the world's infrastructure (Strongest tier).** Everything a 5e table normally takes from the Player's Handbook and Monster Manual is re-imagined for *this* world and written to `<campaign>/worldkit.json` (schema: SKILL-gm.md → *World Kit*; full example: `${CLAUDE_SKILL_DIR}/templates/worldkit.example.json`). Derive every entry from the player's description — reuse their names, factions, enemies and roles verbatim where they gave them.
    - **`_meta`** — `name`, `genre`, one-line `premise`, `power` (the step-6 power level: none/low/medium/high), `base_ruleset` (the step-2 ruleset), `srd_fallback: false`.
    - **`lexicon`** — 8–15 renames of 5e terms that would break immersion here (spell, spell slot, cantrip, magic, gold, long/short rest, temple, tavern, dungeon…). **`currency`** — the world's money.
    - **`skills`** — rename only the SRD skills whose names don't fit (Arcana, Religion, Nature, Animal Handling usually; keep the governing ability).
@@ -135,7 +135,7 @@ Then `python3 ${CLAUDE_SKILL_DIR}/scripts/campaign_init.py --seed - --check` wit
 
    *(Standing rule: Default to `Display + autorun (ngrok)` so players can immediately play via phone over internet).*
 
-   **Q2 *"Dice rolls?"*** — confirm how PC rolls are handled this session (5e: the d20; Braid: two d6 added together; see SKILL.md "Dice convention"). Pre-fill the recommended option from the existing `roll_mode` in `state.md` if present, else `players`:
+   **Q2 *"Dice rolls?"*** — confirm how PC rolls are handled this session (5e: the d20; Braid: two d6 added together; see SKILL-gm.md "Dice convention"). Pre-fill the recommended option from the existing `roll_mode` in `state.md` if present, else `players`:
    - `Players roll their own` → write `roll_mode: players`. Call for each PC roll and wait — never auto-roll a PC.
    - `DM rolls everything openly` → write `roll_mode: auto`. Resolve PC rolls yourself with full math shown.
 
@@ -195,7 +195,7 @@ Then `python3 ${CLAUDE_SKILL_DIR}/scripts/campaign_init.py --seed - --check` wit
 
 3. **Read campaign ruleset** for this session: `python3 ${CLAUDE_SKILL_DIR}/scripts/paths.py campaign-ruleset <name>` (or import `campaign_ruleset` directly). Stash the result; pass `--ruleset <value>` to `lookup.py`, `build_supplemental.py`, and `combat.py` mastery calls so they route to the correct dataset. The display companion picks up the same value automatically via `push_stats.py --set-campaign`. Braid campaign (`paths.py campaign-system <name>` prints `core` or `story`; `campaign-ruleset` then prints `not-applicable (system: core)`): there is no ruleset; read `SKILL-core.md` instead, check the sheets with `sheet.py -c <name> check`, and skip these 5e-only steps: step 3's `--ruleset` routing; in step 5 the `hero_points` reset (`character.py hero`) and the kit's `races`/`classes`/`monsters` with `lookup.py`, `character.py` and `encounter_gen.py` (read its `labels`, `equipment` and `threats` instead; `worldkit.py show <name>`); in step 6 the 5e player JSON: push `{"players": [{"name": "<PC>", "class": "<concept>", "conditions": []}]}` with the world time, factions and quests (harm, stress, tokens and clocks reach the display by themselves from the engine's clocks panel). Run `modules.py -c <name> rules` when the start checklist lists it, and read `SKILL-storygen.md` → While playing if the campaign has a `story-skeleton.json`.
 
-4. Read SKILL-scripts.md (for script syntax this session)
+4. **Do not read SKILL-scripts.md whole.** Before a script's first use this session, read its section (`grep -n '^##' ${CLAUDE_SKILL_DIR}/SKILL-scripts.md`).
 5. **Mark this campaign active.** `push_stats.py --set-campaign <campaign-name>` (step 1) already did it and printed a `SESSION START` checklist: do every line of it. With `display: none`, run `python3 ${CLAUDE_SKILL_DIR}/scripts/gm_guide.py -c <campaign-name> start` instead. The marker (`active-campaign.json` in the runtime dir) names the campaign for the autosave hook and the autorun watchdog, dates the session for `save_check.py`, and records each sheet's XP as the session opens. Then read state.md, world.md, npcs.md (index only), and all characters/*.md
    - **state.md contains `## DM Style Notes`** — read and internalize before narrating anything. These are table-specific calibration patterns that override default DM instincts.
    - **state.md contains `## Glossary`** (tables playing in a language other than English) — use exactly these translations for game terms all session; add a line the first time a new term comes up.
@@ -611,12 +611,12 @@ Pull the latest skill changes from `origin/main`.
 - No args → `python3 ${CLAUDE_SKILL_DIR}/scripts/update_skill.py` and stream output (script prompts before pulling).
 - `--check` → `python3 ${CLAUDE_SKILL_DIR}/scripts/update_skill.py --check` — report status without pulling.
 - The script refuses to update if the working tree is dirty and uses `--ff-only` so it never silently merges divergent history.
-- After a successful pull, remind the user to restart their agent session so the new `SKILL.md` and `SKILL-commands.md` are reloaded. Each campaign is offered **Update a world to the engine version** the next time it is loaded.
+- After a successful pull, remind the user to restart their agent session so the new `SKILL.md`, `SKILL-gm.md` and `SKILL-commands.md` are reloaded. Each campaign is offered **Update a world to the engine version** the next time it is loaded.
 
 ---
 
 ## `/dne display [start|stop|status]`
-- `start` → ask LAN mode [y/n]; run `bash ${CLAUDE_SKILL_DIR}/display/start-display.sh [--lan]`; print URL(s)
+- `start` → ask LAN mode [y/n]; run `bash ${CLAUDE_SKILL_DIR}/display/start-display.sh [--lan]`; print URL(s).
 - `stop` → `kill $(cat ${CLAUDE_SKILL_DIR}/display/app.pid) 2>/dev/null && rm -f ${CLAUDE_SKILL_DIR}/display/app.pid`
 - `status` → `curl -sk $(cat ${CLAUDE_SKILL_DIR}/display/.scheme 2>/dev/null || echo http)://localhost:5001/ping` — reachable or unreachable
 - No argument → print quick-start instructions
@@ -1019,7 +1019,7 @@ Diff the prior snapshot against the current state and print a one-paragraph plai
 ---
 
 ## `/dne tutor on` / `/dne tutor off`
-Toggle tutor/learning mode. Write `tutor_mode: true/false` to `state.md` under `## Session Flags`. Session-scoped — does not persist to next `/dne load` unless explicitly set again. (Full tutor mode behavior is in SKILL.md.)
+Toggle tutor/learning mode. Write `tutor_mode: true/false` to `state.md` under `## Session Flags`. Session-scoped — does not persist to next `/dne load` unless explicitly set again. (Full tutor mode behavior is in SKILL-gm.md.)
 
 ---
 
@@ -1061,7 +1061,7 @@ The display shows a pie-clock countdown draining from full to empty over the int
 Toggle the behind-the-scenes continuity checkpoint. Writes `autosave: on|off` to `state.md → ## Session Flags`. **Default is on.** Applies to every campaign type (structured, dynamic, sandbox) — it only ever writes the same continuity anchors a normal save writes, just more often, and never changes narration.
 
 **What autosave does when on:**
-1. **In-model micro-saves** (always available, no setup): the DM silently flushes continuity at scene boundaries and on a turn cadence — see the *Continuity micro-save* rule in SKILL.md. This keeps unsaved state near zero so a context compaction costs nothing.
+1. **In-model micro-saves** (always available, no setup): the DM silently flushes continuity at scene boundaries and on a turn cadence — see the *Continuity micro-save* rule in SKILL-gm.md. This keeps unsaved state near zero so a context compaction costs nothing.
 2. **Deterministic Stop-hook checkpoint** (optional, opt-in): if the user has installed the hook, `autosave_checkpoint.py` snapshots `state.md` every turn and prompts a micro-save every N turns. Install once with:
    ```bash
    python3 ${CLAUDE_SKILL_DIR}/scripts/install_autosave_hook.py        # enable

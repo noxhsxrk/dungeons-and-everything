@@ -158,6 +158,16 @@ class JourneyTests(unittest.TestCase):
         self.assertTrue(m["places"]["ford"]["visited"] and m["places"]["market"]["visited"])
         self.assertNotIn("party_en_route", m)
 
+    def test_arriving_moves_the_scene_with_the_party(self):
+        # the scene stayed at the old place with its people, so later turns' context described where they had been
+        self.act("the scene", {"action": "scene", "place": "Millbridge", "present": ["Bren"]})
+        out = self.act("[Mira]: we go to the market", {"action": "travel", "to": "Market"})
+        self.assertIn("send `scene`", out["results"][-1]["data"]["next"])
+        import world_db
+        with world_db.reader("oldworld") as db:
+            scene = world_db.get(db, "scene", "current")
+        self.assertEqual((scene["place"], scene["present"]), (out["results"][-1]["data"]["at"], []))
+
     def test_stopped_on_the_road_the_destination_is_neither_reached_nor_revealed(self):
         self.later(300, "a rider waves you down", "rider")
         out = self.act("[Mira]: we go to the market", {"action": "travel", "to": "Market"})

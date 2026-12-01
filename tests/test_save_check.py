@@ -77,6 +77,36 @@ class SaveCheckTests(unittest.TestCase):
         self.assertIn("✓ session-log.md: a `## Session 3` entry", out)
         self.assertNotIn("Earlier sessions", out)
 
+    def test_the_header_waits_for_the_bump_and_faction_moves_are_listed(self):
+        # playtest: a second session on the same day ticked the header before the count went up; Faction Moves had no row
+        today = time.strftime("%Y-%m-%d")
+        head = f"# C\n**Last session:** {today}  **Session count:** 3\n## Faction Moves\n*Updated at the end.*\n"
+        (self.camp / "state.md").write_text(head, encoding="utf-8")
+        (self.root / "rt").mkdir()
+        (self.root / "rt" / "active-campaign.json").write_text(json.dumps({"name": "glitch", "session_count": 3}), encoding="utf-8")
+        out = self.run_check()
+        self.assertIn("☐ state.md header", out)
+        self.assertIn("☐ state.md → Faction Moves", out)
+        (self.camp / "state.md").write_text(head.replace("count:** 3", "count:** 4") + "- The Tollmen shut the ford.\n",
+                                            encoding="utf-8")
+        out = self.run_check()
+        self.assertIn("✓ state.md header", out)
+        self.assertIn("✓ state.md → Faction Moves", out)
+
+    def test_with_no_display_the_engine_narration_names_who_was_met(self):
+        # playtest: with display none the tail was last session's, and today's NPCs fell under "didn't match"
+        sys.path.insert(0, str(SCRIPTS))
+        os.environ.update(DNE_CAMPAIGN_ROOT=self.env["DNE_CAMPAIGN_ROOT"], DNE_RUNTIME_DIR=self.env["DNE_RUNTIME_DIR"])
+        try:
+            import world_db
+            with world_db.writer("glitch") as db:
+                db.execute("INSERT INTO turns VALUES (?,?,?,?,?,?,?)",
+                           ("turn-1", 1, "closed", 0, 0, "Kavin blocks the door.", time.time()))
+        finally:
+            for k in ("DNE_CAMPAIGN_ROOT", "DNE_RUNTIME_DIR"):
+                os.environ.pop(k, None)
+        self.assertIn("this session's narration: Rina Saelim (now: friendly); Kavin Techaporn", self.run_check())
+
     def test_bad_since_is_an_error(self):
         r = subprocess.run([sys.executable, str(SCRIPTS / "save_check.py"), "-c", "glitch", "--since", "yesterday"],
                            capture_output=True, encoding="utf-8", env=self.env)

@@ -259,6 +259,7 @@ class ScriptedScene(BraidCampaign):
             self.assertIn("Wounded -1", d["edges"])
             r = self.turn_with("[Mira]: I spend a token", {"action": "pool", "owner": "Mira", "id": "tokens", "step_up": True})
             self.assertEqual(self.data(r)["degree"], "success at a cost")
+            self.assertIn("do not pick for them", self.data(r)["player_chooses"])   # a 7-9 waits for the player
             r = self.turn_with("[Mira]: a token on the gate too?", {"action": "pool", "owner": "Mira", "id": "tokens",
                                                                      "step_up": True, "why": "again"})
             self.assertIn("error", self.data(r))                                # no tokens left

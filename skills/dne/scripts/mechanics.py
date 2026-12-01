@@ -243,7 +243,9 @@ def _step_up(ctx, rec: dict, intent: dict) -> dict:
     wdb.put(ctx.db, "pool", key_of(rec["owner"], rec["id"]), rec)
     wdb.put(ctx.db, "step_up", aid, {"steps": steps, "degree": graded["degree"]})
     return done({"owner": rec["owner"], "id": rec["id"], "value": rec["value"], "check": aid, "actor": actor,
-                  "was": data["degree"], "degree": graded["degree"], "passed": graded["passed"]},
+                  "was": data["degree"], "degree": graded["degree"], "passed": graded["passed"],
+                  **({"player_chooses": turn.COST_CHOICE}
+                     if graded["degree"] == "success at a cost" and turn.is_pc(ctx.campaign, actor) else {})},
                  refresh="clocks", visible_events=[{"type": "roll", "recipient": "party",
                                                     "text": f"{actor} spends {cost} {rec['id'].removesuffix('s') if cost == 1 else rec['id']}: {graded['degree']}"}])
 
@@ -252,8 +254,11 @@ def _cadence(ctx, cadence: str) -> dict:
     """A new scene / session / rest / day: refill the pools and clear the conditions that run on it."""
     refilled, cleared = [], []
     for key, rec in wdb.all_of(ctx.db, "pool").items():
-        if rec.get("cadence") == cadence and rec["value"] != rec["max"]:
-            rec["value"] = rec["max"]
+        # Braid tokens come back to 1 a session, not to max (SKILL-core §1); a refill never takes points away
+        braid_token = (rec["id"], cadence) == ("tokens", "session") and paths.campaign_system(ctx.campaign) == "core"
+        to = int(rec.get("refill_to") or (1 if braid_token else rec["max"]))
+        if rec.get("cadence") == cadence and rec["value"] < to:
+            rec["value"] = to
             log_entry(rec, {"refill": cadence, "turn": ctx.turn_id})
             wdb.put(ctx.db, "pool", key, rec)
             refilled.append(f"{rec['owner']} {rec['id']}")
@@ -268,12 +273,13 @@ def _cadence(ctx, cadence: str) -> dict:
 def _pool(ctx, intent: dict) -> dict:
     """pool — points to spend that come back on a rhythm (tokens, luck, focus), or a usage die (torches, ammo, fuel).
 
-    {"action": "pool", "owner": "Mira", "id": "tokens", "max": 3, "set": 3, "cadence": "session"}   define
+    {"action": "pool", "owner": "Mira", "id": "tokens", "max": 3, "set": 1, "cadence": "session", "refill_to": 1}   define
     {"action": "pool", "owner": "Mira", "id": "tokens", "gain": 1}     {"spend": 1, "why": "…"}   (refused if short)
     {"action": "pool", "owner": "Mira", "id": "tokens", "step_up": true}   spend 1 (or `spend`) to move Mira's last
         check one step up the ladder (failure → success at a cost …), through resolve(); `of: <action_id>` names it
     {"action": "pool", "refill": "scene"}       a new scene|session|rest|day: refills every pool with that cadence
-        and clears every condition that `clears` on it
+        (up to its `refill_to`, default its max, 1 for Braid session `tokens`; never lowers it) and clears every condition that
+        `clears` on it
     {"action": "pool", "owner": "party", "id": "torches", "die": "d8"}   a usage die (d12 d10 d8 d6 d4)
     {"action": "pool", "owner": "party", "id": "torches", "use": true}   the script rolls it: 1-2 steps it down one
         size; a 1-2 on a d4 and it is gone (set a new `die` to restock)
@@ -295,9 +301,9 @@ def _pool(ctx, intent: dict) -> dict:
         return error(f"cadence: one of {', '.join(CADENCES)}")
     if intent.get("die") is not None and intent["die"] not in DIE_STEPS:
         return error(f"die: one of {', '.join(DIE_STEPS)}")
-    for field in ("max", "cadence", "die"):
+    for field in ("max", "cadence", "die", "refill_to"):
         if field in intent:
-            rec[field] = int(intent[field]) if field == "max" else intent[field]
+            rec[field] = int(intent[field]) if field in ("max", "refill_to") else intent[field]
     if intent.get("die"):
         rec["gone"] = False
     if intent.get("step_up"):

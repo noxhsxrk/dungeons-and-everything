@@ -114,6 +114,16 @@ class GuideTests(unittest.TestCase):
             self.assertIn(script, out)
         self.assertNotIn("calendar.py", out)                            # no calendar.json in this campaign
 
+    def test_session_start_turns_off_a_tutor_mode_left_on(self):
+        # playtest: `tutor_mode` is session-scoped but stayed true on disk into the next load
+        self.state.write_text("# Campaign: eden\n## Session Flags\n- tutor_mode: true\n", encoding="utf-8")
+        self.assertIn("tutor_mode was left on", self.run_py(DISPLAY / "push_stats.py", "--set-campaign", "eden"))
+        self.assertIn("- tutor_mode: false", self.state.read_text(encoding="utf-8"))
+        # the same load marks again (step 5): a tutor mode chosen at step 1 stays on
+        self.state.write_text("# Campaign: eden\n## Session Flags\n- tutor_mode: true\n", encoding="utf-8")
+        self.assertNotIn("tutor_mode was left on", self.run_py(DISPLAY / "push_stats.py", "--set-campaign", "eden"))
+        self.assertIn("- tutor_mode: true", self.state.read_text(encoding="utf-8"))
+
     def test_session_start_flags_a_session_the_header_counts_but_the_log_lacks(self):
         # A GM bumped Session count to 2 at /dne end and wrote no log: the session's wins were lost.
         self.state.write_text("# Campaign: eden\n**Session count:** 2\n## Session Flags\n", encoding="utf-8")
@@ -127,7 +137,7 @@ class GuideTests(unittest.TestCase):
     def test_the_line_ranges_point_at_the_right_sections(self):
         sys.path.insert(0, str(SCRIPTS))
         import gm_guide
-        for doc, heading, first in (("SKILL.md", "Four rules", "Four rules"),
+        for doc, heading, first in (("SKILL.md", "Three rules", "Three rules"),
                                     ("SKILL-commands.md", "/dne load", "## `/dne load"),
                                     ("SKILL-commands.md", "/dne combat start", "## `/dne combat start`"),
                                     ("SKILL-commands.md", "/dne rest", "## `/dne rest")):
