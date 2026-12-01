@@ -89,8 +89,8 @@ class TheaterTests(unittest.TestCase):
 
     def test_play_takes_the_beat_and_drops_the_stored_choices_unrolled(self):
         self.run_py(*CHOICES)
-        out = self.run_py("play", "--pc", "Mira", "ไหมเดินออกทางประตูหน้า")
-        self.assertIn("[Mira]: ไหมเดินออกทางประตูหน้า", out)
+        out = self.run_py("play", "--pc", "Mira", "walks out the front door")
+        self.assertIn("[Mira]: walks out the front door", out)
         data = self.log()
         self.assertEqual((data["pending"], data["log"][-1]["type"], data["log"][-1]["dropped"]), ({}, "play", 4))
         self.assertIn("rolls on record: 0", self.run_py("status"))

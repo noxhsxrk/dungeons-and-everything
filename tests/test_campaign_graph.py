@@ -85,11 +85,11 @@ class GraphSubcommandTests(unittest.TestCase):
         """Playtest: `npc.py add` made npc_<name>, the GM added the same NPC under a romanised id, and every
         turn's context warned about the split."""
         (self.camp_dir / "graph.json").write_text(json.dumps({"version": 1, "nodes": [
-            {"id": "npc_เทิ่ง", "type": "npc", "name": "เทิ่ง"}], "edges": []}, ensure_ascii=False), encoding="utf-8")
-        rc, out, err = _run(["add-node", "--campaign", self.campaign, "--type", "npc", "--name", "เทิ่ง",
-                             "--id", "npc_toeng"], env_overrides=self.env)
+            {"id": "npc_old_tueng", "type": "npc", "name": "Tueng"}], "edges": []}), encoding="utf-8")
+        rc, out, err = _run(["add-node", "--campaign", self.campaign, "--type", "npc", "--name", "tueng",
+                             "--id", "npc_toeng"], env_overrides=self.env)        # ASCII argv: CI has a C-locale job
         self.assertEqual(rc, 1)
-        self.assertIn("already node 'npc_เทิ่ง'", err)
+        self.assertIn("already node 'npc_old_tueng'", err)
         self.assertEqual(len(self._graph_json()["nodes"]), 1)
 
     def test_corrupt_graph_backed_up_before_continue(self):
