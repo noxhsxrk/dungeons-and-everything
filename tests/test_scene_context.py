@@ -82,6 +82,18 @@ class SceneContextTests(unittest.TestCase):
         self.assertEqual([e["id"] for e in by_nickname], [e["id"] for e in by_name])
         self.assertEqual(by_nickname[0]["source"], "npcs-full.md")       # points back at the record
 
+    def test_a_name_inside_a_longer_word_is_not_that_person(self):
+        # playtests: ทอง "spoke" from ทองเหลือง (brass), and เจ้าท่า was listed at every save because of หอเจ้าท่า
+        named = lambda text, alias, longer=(): self.sc.name_at(text.casefold(), alias, longer) != -1   # noqa: E731
+        self.assertFalse(named("กระดิ่งทองเหลืองดังขึ้น", "ทอง"))
+        self.assertTrue(named("ทองเดินเข้ามาในร้าน", "ทอง"))
+        self.assertTrue(named("ไหมหันไปบอกทองว่าให้รอ", "ทอง"))
+        self.assertTrue(named("แล้วฮาเลก็บอกว่า", "ฮาเล"))
+        self.assertFalse(named("เธอเดินผ่านหอเจ้าท่าไป", "เจ้าท่า", ("หอเจ้าท่า",)))
+        self.assertTrue(named("เจ้าท่าดำรงมองลงมา", "เจ้าท่า", ("หอเจ้าท่า",)))
+        self.assertFalse(named("Miranda waves", "Mira"))
+        self.assertTrue(named("Mira waves.", "Mira"))
+
     def test_him_again_means_the_one_just_named_and_asks_when_it_is_not_clear(self):
         self.turn.begin("oldworld", "[Mira]: I ask Bren about the toll")
         self.turn.finish("oldworld", "Bren shrugs.")

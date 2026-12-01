@@ -82,6 +82,54 @@ def entities(campaign: str) -> list[dict]:
     return found
 
 
+_THAI = re.compile(r"[\u0E00-\u0E7F]")
+#: Thai is written without spaces, so a short name also sits inside longer words (ทอง in ทองเหลือง). What commonly
+#: comes right before a person's name: a title or kin word, or a verb or preposition that takes a person.
+_BEFORE_NAME = ("พี่", "น้อง", "ลุง", "ป้า", "น้า", "อา", "ตา", "ยาย", "ปู่", "ย่า", "นาย", "นาง", "คุณ", "ท่าน", "ไอ้", "อี", "เจ๊", "เฮีย",
+                "หมอ", "ครู", "จ่า", "หมวด", "ผู้กอง", "เจ้า", "แม่", "พ่อ", "เฒ่า", "หลวง", "กับ", "ของ", "ให้", "หา", "ถึง", "จาก",
+                "แก่", "ต่อ", "มอง", "ถาม", "บอก", "เรียก", "ตาม", "เห็น", "พบ", "เจอ", "ช่วย", "และ", "หรือ", "ส่วน", "ทั้ง", "แต่",
+                "ว่า", "โดย", "คือ", "เป็น", "ชื่อ", "ที่", "ถูก", "แล้ว", "ก็", "จน", "เมื่อ", "พอ", "ตอน", "ขณะ", "เพราะ", "ถ้า",
+                "ซึ่ง", "เลย", "จึง")
+#: and what commonly comes right after one: what a person does next.
+_AFTER_NAME = ("ก็", "จะ", "ไม่", "ยัง", "จึง", "เลย", "ได้", "พูด", "บอก", "ถาม", "ตอบ", "มอง", "เดิน", "ยืน", "นั่ง", "หัน", "ยิ้ม",
+               "หัวเราะ", "ตะโกน", "กระซิบ", "เอ่ย", "กล่าว", "พยัก", "ส่าย", "ยก", "วาง", "ถือ", "คว้า", "ชี้", "ว่า", "ที่", "กับ",
+               "และ", "เป็น", "คือ", "อยู่", "ไป", "มา", "เข้า", "ออก", "ขึ้น", "ลง", "รู้", "เห็น", "ทำ", "เอา", "ให้")
+SHORT_THAI = 5     # code points: a Thai name this short needs a boundary or one of the words above next to it
+
+
+def name_at(low: str, alias: str, longer: "tuple | list" = ()) -> int:
+    """Where `alias` is last named in `low` (already casefolded), or -1. Not a plain substring test: a Latin name needs
+    word boundaries (Mira is not in Miranda); a name inside a longer known name is that other thing (เจ้าท่า in
+    หอเจ้าท่า); a short Thai name counts only at a boundary, or next to a word that leads to or follows a person. A heuristic."""
+    a = alias.casefold()
+    if not a:
+        return -1
+    covered = [(m.start(), m.end()) for term in longer if a in term and term != a for m in re.finditer(re.escape(term), low)]
+    thai = bool(_THAI.search(a))
+    best, i = -1, low.find(a)
+    while i != -1:
+        end = i + len(a)
+        left, right = low[i - 1] if i else " ", low[end] if end < len(low) else " "
+        if any(s <= i and end <= e for s, e in covered):
+            ok = False
+        elif not thai:
+            ok = not (left.isalnum() and left.isascii()) and not (right.isalnum() and right.isascii())
+        elif len(a) <= SHORT_THAI:
+            ok = (not _THAI.match(left) or not _THAI.match(right) or low[:i].endswith(_BEFORE_NAME)
+                  or low.startswith(_AFTER_NAME, end))
+        else:
+            ok = True
+        if ok:
+            best = i
+        i = low.find(a, i + 1)
+    return best
+
+
+def _longer(pool: list) -> tuple:
+    """Every known name, casefolded: what a shorter name may be sitting inside."""
+    return tuple({a.casefold() for e in pool for a in e.get("aliases") or []})
+
+
 def _said(text: str) -> str:
     """The input without its speaker tags: in "[Mira]: ask him again", Mira is talking, she is not being talked about."""
     return "\n".join(re.sub(r"^\s*\[[^\]]+\]\s*:", "", line) for line in text.splitlines())
@@ -90,8 +138,9 @@ def _said(text: str) -> str:
 def mentioned(campaign: str, text: str, pool: "list | None" = None) -> list[dict]:
     """Entities the text names, by full name or any alias (a Thai nickname finds the same record as the full name)."""
     low = _said(text).casefold()
-    return [e for e in (pool if pool is not None else entities(campaign))
-            if any(a.casefold() in low for a in e["aliases"])]
+    pool = pool if pool is not None else entities(campaign)
+    longer = _longer(pool)
+    return [e for e in pool if any(name_at(low, a, longer) != -1 for a in e["aliases"])]
 
 
 SPEECH = re.compile(r'["“”「」]|\b(?:says?|said|asks?|asked|whispers?|shouts?|repl(?:y|ies|ied))\b'
@@ -104,12 +153,13 @@ def absent_speakers(campaign: str, narration: str) -> list[str]:
     present = {p.casefold() for p in scene(campaign).get("present") or []}
     if not present:                                   # nobody recorded here: nothing to check against
         return []
-    pool = [e for e in entities(campaign) if e["kind"] == "npc"]
+    everyone = entities(campaign)
+    pool, longer = [e for e in everyone if e["kind"] == "npc"], _longer(everyone)
     out = []
     for chunk in re.split(r'\n|(?<=[”」"])\s+', narration):
         m = SPEECH.search(chunk)
         before = chunk[:m.start()].casefold() if m else ""
-        spots = [(max(before.rfind(a.casefold()) for a in e["aliases"]), e) for e in pool if e["aliases"]]
+        spots = [(max(name_at(before, a, longer) for a in e["aliases"]), e) for e in pool if e["aliases"]]
         pos, who = max(spots, key=lambda s: s[0], default=(-1, None))
         if pos >= 0 and not {a.casefold() for a in who["aliases"]} & present:
             out.append(who["name"])

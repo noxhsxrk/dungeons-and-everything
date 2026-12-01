@@ -164,7 +164,8 @@ def _resolve_node(data: dict, ref: str) -> Optional[str]:
         return exact[0]["id"]
     if len(exact) > 1:
         ids = ", ".join(n["id"] for n in exact)
-        raise ValueError(f"name '{ref}' matches multiple nodes: {ids}. use id directly.")
+        raise ValueError(f"name '{ref}' matches multiple nodes: {ids}. use id directly "
+                         "(one person twice? `merge-node --keep <id> --drop <id>`).")
     prefix = [n for n in data["nodes"] if n.get("name", "").lower().startswith(ref_low)]
     if len(prefix) == 1:
         return prefix[0]["id"]
@@ -219,6 +220,36 @@ def _edge_active_at(edge: dict, session: Optional[int]) -> bool:
 
 
 # -------- subcommands --------
+
+def cmd_merge_node(args) -> int:
+    """Two ids for one person: move every edge of --drop onto --keep, then remove --drop."""
+    data = _load(args.campaign)
+    keep, drop = _node_by_id(data, args.keep), _node_by_id(data, args.drop)
+    if not keep or not drop or keep is drop:
+        print(f"error: need two different existing node ids (--keep {args.keep}, --drop {args.drop}).", file=sys.stderr)
+        return 1
+    moved = 0
+    for e in data.get("edges", []):
+        for end in ("from", "to", "source", "target"):
+            if e.get(end) == drop["id"]:
+                e[end] = keep["id"]
+                moved += 1
+    seen, edges = set(), []
+    for e in data.get("edges", []):                    # the same edge may now be there twice
+        key = json.dumps(e, sort_keys=True, ensure_ascii=False)
+        if key not in seen:
+            seen.add(key)
+            edges.append(e)
+    data["edges"] = edges
+    for field in ("tags",):
+        keep[field] = list(dict.fromkeys((keep.get(field) or []) + (drop.get(field) or []))) or keep.get(field, [])
+    if not keep.get("summary") and drop.get("summary"):
+        keep["summary"] = drop["summary"]
+    data["nodes"] = [n for n in data["nodes"] if n is not drop]
+    _save(args.campaign, data)
+    print(f"merged {drop['id']} into {keep['id']}: {moved} edge end(s) moved")
+    return 0
+
 
 def cmd_add_node(args) -> int:
     data = _load(args.campaign)
@@ -1005,6 +1036,12 @@ def main() -> int:
     sp.add_argument("--tags", help="comma-separated")
     sp.add_argument("--summary", help="one-line summary")
     sp.set_defaults(func=cmd_add_node)
+
+    sp = sub.add_parser("merge-node", help="two ids for one person: move --drop's edges onto --keep")
+    add_camp(sp)
+    sp.add_argument("--keep", required=True, help="node id that stays")
+    sp.add_argument("--drop", required=True, help="node id whose edges move and which is removed")
+    sp.set_defaults(func=cmd_merge_node)
 
     sp = sub.add_parser("add-edge")
     add_camp(sp)

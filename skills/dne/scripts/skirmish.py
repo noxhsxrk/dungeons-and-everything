@@ -39,6 +39,7 @@ import journey  # noqa: E402
 import paths  # noqa: E402
 import scheduler  # noqa: E402
 import turn  # noqa: E402
+import world_db as wdb  # noqa: E402
 
 MAP = "battlemap.json"
 SIGHT_LIMITS: list = []   # fn(world) -> feet or None: fog, darkness … how far anyone can see at all
@@ -180,6 +181,24 @@ def _met(world, cond: dict) -> bool:
     return False
 
 
+def clear_nameless(world) -> list:
+    """The fight is over: drop the harm tracks (and their conditions) of everyone in it who has no record. A thug
+    made up for one fight stayed in the engine's block of state.md for good; a named NPC's wound is kept."""
+    import scene_context
+    known = {a.casefold() for e in scene_context.entities(world.campaign) if e["kind"] in ("npc", "pc", "companion")
+             for a in [e["name"], *e["aliases"]]}
+    gone = []
+    for key, rec in list(world.all("track").items()):
+        owner = str(rec.get("owner", ""))
+        if rec.get("id") == "harm" and owner.casefold() not in known and owner.casefold() != "party":
+            wdb.delete(world.db, "track", key)
+            for ckey, cond in list(world.all("condition").items()):
+                if str(cond.get("owner", "")).casefold() == owner.casefold():
+                    wdb.delete(world.db, "condition", ckey)
+            gone.append(owner)
+    return gone
+
+
 def check_end(world) -> list:
     """Close the fight if what it was for is settled. Returns the notice, or nothing."""
     fight = _fight(world)
@@ -189,6 +208,7 @@ def check_end(world) -> list:
         if _met(world, cond):
             fight.update(status="ended", outcome=cond.get("outcome", "objective settled"), ended_round=fight.get("round", 1))
             world.put("fight", "current", fight)
+            clear_nameless(world)
             standing = [t["name"] for t in _map(world).get("tokens", [])
                         if _side(world, t["name"]) == "enemy" and (_hp(t) or (1, 1))[0] > 0]
             return [{"type": "fight_over", "recipient": "party",
@@ -223,7 +243,8 @@ def _fight_action(ctx, intent: dict) -> dict:
             return {"status": "done", "elapsed_minutes": 0, "data": {"error": "no fight is running"}}
         fight.update(status="ended", outcome=str(intent["end"]), ended_round=fight.get("round", 1))
         world.put("fight", "current", fight)
-        return {"status": "done", "elapsed_minutes": 0, "data": fight,
+        cleared = clear_nameless(world)
+        return {"status": "done", "elapsed_minutes": 0, "data": {**fight, "cleared_tracks": cleared}, "refresh": "clocks",
                 "visible_events": [{"type": "fight_over", "recipient": "party", "text": f"The fight is over: {fight['outcome']}."}]}
     fight = {"objective": str(intent.get("objective", "")), "end_when": intent.get("end_when") or [{"all_down": "enemy"}],
              "zones": intent.get("zones") or {}, "props": [{**p, "used": False} for p in intent.get("props") or []],

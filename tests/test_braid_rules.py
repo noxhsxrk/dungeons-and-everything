@@ -307,7 +307,15 @@ class EdgesOnEveryCheck(EngineCase):
         self.assertIn("2d6+1", r["next_input"]["question"])
         r = self.answer_all(r, "7", "accept")                       # 7 + 1 = 8: success at a cost, accepted
         self.assertEqual(self.data(r)["outcome"], "success_at_a_cost")
-        self.assertEqual(self.thing("track", "mira/stress")["value"], 6)
+        # the push crossed the breaking point once: stress is back to 0 and a scar is owed until it is given
+        self.assertEqual(self.thing("track", "mira/stress")["value"], 0)
+        self.assertEqual(self.thing("owed", "mira/scar")["what"], "scar")
+        import gm_guide
+        self.assertIn("OWED: Mira", "\n".join(l for _p, l in gm_guide.turn_parts("oldworld", False, "", r)))
+        self.turn.finish("oldworld", "ok")
+        self.do("the scar", {"action": "condition", "owner": "Mira", "name": "Scar: flinches at fire", "mod": -1,
+                             "approaches": ["grit"], "clears": "milestone"})
+        self.assertIsNone(self.thing("owed", "mira/scar"))
 
     def test_in_theater_a_judged_7_to_9_pays_its_cost_and_asks_nobody(self):
         # Theater playtest: `judge` sent "Accept the price?" to a party nobody plays

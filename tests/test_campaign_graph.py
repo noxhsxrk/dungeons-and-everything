@@ -92,6 +92,19 @@ class GraphSubcommandTests(unittest.TestCase):
         self.assertIn("already node 'npc_old_tueng'", err)
         self.assertEqual(len(self._graph_json()["nodes"]), 1)
 
+    def test_merge_node_moves_the_edges_and_drops_the_twin(self):
+        """Old campaigns still hold one NPC under two ids; `merge-node` joins them."""
+        (self.camp_dir / "graph.json").write_text(json.dumps({"version": 1, "nodes": [
+            {"id": "npc_old_tueng", "type": "npc", "name": "Tueng"}, {"id": "npc_toeng", "type": "npc", "name": "Tueng"},
+            {"id": "pc_mai", "type": "pc", "name": "Mai"}],
+            "edges": [{"id": "e1", "from": "pc_mai", "to": "npc_toeng", "type": "owes"}]}), encoding="utf-8")
+        rc, out, err = _run(["merge-node", "--campaign", self.campaign, "--keep", "npc_old_tueng", "--drop", "npc_toeng"],
+                            env_overrides=self.env)
+        self.assertEqual(rc, 0, msg=err)
+        data = self._graph_json()
+        self.assertEqual(sorted(n["id"] for n in data["nodes"]), ["npc_old_tueng", "pc_mai"])
+        self.assertEqual(data["edges"][0]["to"], "npc_old_tueng")
+
     def test_corrupt_graph_backed_up_before_continue(self):
         """An undecodable graph.json is copied aside BEFORE the flow continues,
         so the next save can't silently flatten the original bytes."""

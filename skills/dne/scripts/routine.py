@@ -26,6 +26,7 @@ reasons are stored, and a replay reuses them.
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -82,7 +83,27 @@ def where(world, npc: str, minute: "int | None" = None) -> dict:
         if inside:
             return {"place": block.get("place"), "activity": block.get("activity", ""), "why": "schedule"}
     pos = world.get("npcpos", npc)
-    return {"place": (pos or {}).get("place"), "activity": "", "why": "last known place" if pos else "unknown"}
+    if pos:
+        return {"place": pos.get("place"), "activity": "", "why": "last known place"}
+    return {"place": None, "activity": "", **_from_record(world, npc)}
+
+
+def _from_record(world, name: str) -> dict:
+    """No structured day and no known position: what the NPC's own entry in npcs-full.md says in words, so the GM
+    is not told "nowhere known" about someone whose schedule is written down."""
+    try:
+        import npc as records
+        full = records.entries(world.camp)
+        low = name.casefold()
+        entry = next((text for n, text in full.items() if low in {a.casefold() for a in records.aliases(n, text)}), None)
+        found = {key.lower(): m.group(1).strip() for key in ("Schedule", "Location")
+                 for m in [re.search(rf"\*\*{key}:\*\*\s*([^|\n]+)", entry or "")] if m and not m.group(1).strip().startswith("<")}
+    except Exception:
+        found = {}
+    if not found:
+        return {"why": "unknown"}
+    return {"why": "no structured day: from their record (set one with `npc_schedule` to have the engine place them)",
+            "record": found}
 
 
 def _knows_closed(world, npc: str, here: "str | None") -> set:
@@ -284,7 +305,9 @@ def _npc_schedule(ctx, intent: dict) -> dict:
 
 @turn.handler("where")
 def _where(ctx, intent: dict) -> dict:
-    """where — where an NPC is: {"action": "where", "npc": "Bren"} (add "in_minutes" or "at_minute" for another time)."""
+    """where — where an NPC is: {"action": "where", "npc": "Bren"} (add "in_minutes" or "at_minute" for another time).
+    With no structured day (`npc_schedule`) and no known position, `record` carries the Schedule and Location lines
+    written in the NPC's npcs-full.md entry."""
     world = _world(ctx)
     minute = int(intent["at_minute"]) if "at_minute" in intent else world.minute + int(intent.get("in_minutes", 0))
     found = where(world, str(intent.get("npc", "")), minute)

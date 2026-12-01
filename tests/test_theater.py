@@ -63,6 +63,8 @@ class TheaterTests(unittest.TestCase):
         self.assertIn("Do not ask the viewer", first)
         self.assertEqual(first.splitlines()[0], self.run_py(*ask, seed="1").splitlines()[0].split("  (")[0])
         self.assertEqual(len(self.log()["log"]), 1)
+        again = self.run_py("pick", "--ask", "what does the 7-9 cost her", "take the worse position", "pay the guard")
+        self.assertIn("Asked earlier this beat with the same options: the price of the 7-9", again)   # reworded: said so
 
     def test_undo_puts_the_beats_choices_back_unrolled(self):
         # playtest: /dne undo left the pick and its asks in the record, and the next "next" replayed a stale action

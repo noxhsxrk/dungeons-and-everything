@@ -135,7 +135,9 @@ def ask(campaign: str, question: str, options: list, rng: random.Random) -> dict
     key = question.strip().casefold()
     if key in data["asked"]:
         return {**data["asked"][key], "again": True}
-    entry = {"type": "ask", "beat": data["beat"], "question": question, "text": rng.choice(options), "of": options}
+    twin = next((e for e in data["asked"].values() if sorted(e["of"]) == sorted(options)), None)
+    entry = {"type": "ask", "beat": data["beat"], "question": question, "text": rng.choice(options), "of": options,
+             **({"like": f"{twin['question']} → {twin['text']}"} if twin else {})}
     data["asked"][key] = entry
     data["log"].append(entry)
     save(campaign, data)
@@ -216,6 +218,9 @@ def main(argv=None) -> int:
         elif a.cmd == "pick" and a.ask:
             out = ask(a.campaign, a.ask[0], a.ask[1:], rng)
             print(f"{a.ask[0]} → {out['text']}" + ("  (already rolled this beat: the same answer)" if out.get("again") else ""))
+            if out.get("like") and not out.get("again"):
+                print(f"Asked earlier this beat with the same options: {out['like']}. If this was that question in other "
+                      "words, that answer stands and this roll does not count.")
             print("The dice answered for the character: play it. Do not ask the viewer.")
         elif a.cmd == "pick":
             if not a.pc:

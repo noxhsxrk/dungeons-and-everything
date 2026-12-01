@@ -163,6 +163,16 @@ def change_track(ctx, owner: str, tid: str, *, mark: int = 0, set_to=None, why: 
     rec["value"] = max(rec["min"], min(rec["max"], rec["value"] + int(mark)))
     # a track's starting value (set or defined when it is created) crosses nothing; a first mark from the minimum does
     crossed = [] if new and (shaped or set_to is not None) else _crossed(ctx, rec, before)
+    for hit in crossed:
+        if tid.casefold() == "stress" and hit["note"].startswith("Breaking point"):
+            # SKILL-core §3: stress goes back to 0 and a scar is taken. The reset was left to the GM and stayed at 6/6;
+            # the scar's approach is the player's choice, so it is owed until a `Scar: …` condition is sent.
+            rec["value"] = rec["min"]
+            wdb.put(ctx.db, "owed", key_of(owner, "scar"), {"owner": owner, "what": "scar", "turn": ctx.turn_id})
+            hit["note"] = ("Breaking point: stress is back to 0. A lasting scar is owed: send {\"action\": \"condition\", "
+                           f"\"owner\": \"{owner}\", \"name\": \"Scar: <what it left>\", \"mod\": -1, \"approaches\": "
+                           "[\"<one approach, the player's choice>\"], \"clears\": \"milestone\"}")
+            hit["owed"] = "scar"
     _sync_conditions(ctx, rec)
     if rec["value"] != before or crossed:
         log_entry(rec, {"from": before, "to": rec["value"], "why": why, "turn": ctx.turn_id,
@@ -381,6 +391,8 @@ def _condition(ctx, intent: dict) -> dict:
     except (TypeError, ValueError) as exc:
         return error(f"condition: {exc}")
     wdb.put(ctx.db, "condition", key, rec)
+    if name.casefold().startswith("scar"):
+        wdb.delete(ctx.db, "owed", key_of(owner, "scar"))          # the breaking point's scar is given
     return done(rec, visible_events=[{"type": "condition", "recipient": "party", "text": f"{owner} is {name}"}])
 
 

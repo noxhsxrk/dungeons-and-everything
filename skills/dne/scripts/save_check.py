@@ -188,9 +188,13 @@ def session_text(camp: Path, since: float = 0.0) -> str:
     return "\n".join(parts)
 
 
-def appeared(npc: dict, text: str) -> bool:
+def appeared(npc: dict, text: str, longer: tuple = ()) -> bool:
+    """The narration names this NPC (scene_context.name_at: not a bare substring, so ทอง is not found in ทองเหลือง
+    nor เจ้าท่า in a place called หอเจ้าท่า)."""
+    import scene_context
     names = [npc["name"], npc["name"].split()[0]] + npc["aliases"]
-    return any(n and len(n) >= 2 and n.casefold() in text.casefold() for n in names)
+    low = text.casefold()
+    return any(n and len(n) >= 2 and scene_context.name_at(low, n, longer) != -1 for n in names)
 
 
 def checklist(campaign: str, since: float) -> list[tuple[bool, str]]:
@@ -212,8 +216,10 @@ def checklist(campaign: str, since: float) -> list[tuple[bool, str]]:
                                 f"`**Last session:** {today}`"))
     if count:
         # A header bumped with no `## Session N` entry is how a whole session's events got lost: tick on the entry, not the file time.
-        items.append((done("session-log.md") and count in logged_sessions(camp),
-                      f"session-log.md: a `## Session {count}` entry for this session (Session count is {count}) with "
+        # Before the bump the header still shows last session's number: this session's entry is the next one.
+        this = count + 1 if isinstance(opened_at, int) and count == opened_at else count
+        items.append((done("session-log.md") and this in logged_sessions(camp),
+                      f"session-log.md: a `## Session {this}` entry for this session (Session count is {count}) with "
                       "Recap, Key Events, XP, Loot, Open Threads. Every win, level-up, pact and item that matters "
                       "later also goes to state.md → ## Pinned Facts"))
     else:
@@ -234,7 +240,12 @@ def checklist(campaign: str, since: float) -> list[tuple[bool, str]]:
     flags = _section(state, "Live State Flags")
     text = session_text(camp, since)
     npcs = npc_index(camp)
-    seen = [n for n in npcs if text and appeared(n, text)]
+    try:
+        import scene_context
+        longer = scene_context._longer(scene_context.entities(campaign))
+    except Exception:
+        longer = ()
+    seen = [n for n in npcs if text and appeared(n, text, longer)]
     others = [n for n in npcs if n not in seen]
     # Never ticked by file time: a touched npcs.md says nothing about whether *these* relationships
     # were written (one edited row used to tick the whole item, and the save skipped the rest).

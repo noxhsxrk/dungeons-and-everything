@@ -33,6 +33,16 @@ class RoutineTests(EngineCase):
         self.assertEqual(self.thing("appointment", "market-day")["status"], "kept")
         self.assertTrue(any(v["type"] == "npc_arrived" and "sell cartwheels" in v["text"] for v in out["visible_events"]))
 
+    def test_with_no_structured_day_where_gives_the_written_schedule(self):
+        # playtests: `where` said "nowhere known" for NPCs whose Schedule line was written in their record
+        full = self.camp / "npcs-full.md"
+        full.write_text(full.read_text(encoding="utf-8") + "\n## Old Hesk\n- **Role:** ferryman | **Location:** The Ford\n"
+                        "- **Schedule:** at the ferry from dawn to dusk, the inn after dark\n", encoding="utf-8")
+        got = self.where("Old Hesk")
+        self.assertIsNone(got["place"])
+        self.assertEqual(got["record"], {"schedule": "at the ferry from dawn to dusk, the inn after dark", "location": "The Ford"})
+        self.assertEqual(self.where("Nobody Known")["why"], "unknown")
+
     def test_a_trip_that_costs_is_paid_when_he_sets_out_or_not_made(self):
         self.do("the guild pays for the stall", {**MARKET_DAY, "cost": {"payer": "Millers' Guild", "wealth": 2}})
         self.do("he sets out", {"action": "wait", "minutes": 1000})

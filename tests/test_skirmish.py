@@ -134,6 +134,16 @@ class SkirmishTests(EngineCase):
         self.assertIn("flee into the fog", out["visible_events"][0]["text"])
         self.assertIn("no fight", self.data(self.do("again", {"action": "fight", "end": "x"}))["error"])
 
+    def test_a_nameless_enemys_harm_track_ends_with_the_fight(self):
+        # playtests: "bald thug" harm 2/2 stayed in state.md's engine block for good
+        self.do("a fight", {"action": "fight", "objective": "get out"},
+                {"action": "track", "owner": "bald thug", "id": "harm", "max": 2, "mark": 2},
+                {"action": "track", "owner": "Bren", "id": "harm", "max": 3, "mark": 1})          # Bren has a record
+        out = self.do("over", {"action": "fight", "end": "they scatter"})
+        self.assertEqual(self.data(out)["cleared_tracks"], ["bald thug"])
+        self.assertIsNone(self.thing("track", "bald thug/harm"))
+        self.assertEqual(self.thing("track", "bren/harm")["value"], 1)
+
     def test_a_fight_told_in_words_uses_zones(self):
         self.do("a stairwell fight, no grid",
                 {"action": "fight", "objective": "reach the street",

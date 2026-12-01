@@ -933,6 +933,9 @@ First-time bootstrap. Run `campaign_graph.py init --campaign <name>` to create t
 
 For existing campaigns being initialized for the first time, the `/dne load` flow offers to back the campaign directory up first; honour that flow rather than running init from a cold prompt.
 
+### `/dne graph merge-node --keep ID --drop ID`
+One person under two ids (the turn context warns "matches multiple nodes"): `campaign_graph.py merge-node --campaign <name> --keep <id> --drop <id>` moves the dropped node's edges onto the kept one.
+
 ### `/dne graph add-node --type T --name N [--tags ...] [--summary ...]`
 Add a single node. Type is open vocab; suggested: `npc`, `faction`, `place`, `item`, `thread`. Default id is `<type>_<name-slug>`.
 

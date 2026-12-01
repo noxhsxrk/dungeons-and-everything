@@ -77,16 +77,26 @@ def session_start(campaign: str) -> list[str]:
         count = int(re.search(r"\*\*Session count:\*\*\s*(\d+)", (camp / "state.md").read_text(encoding="utf-8")).group(1))
     except (OSError, AttributeError, ValueError):
         count = None
+    host = os.environ.get("DNE_SESSION_ID") or os.environ.get("CLAUDE_CODE_SESSION_ID") or ""
     marker = {"name": campaign, "since": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
               "xp": xp0,   # XP on each sheet as the session opens: everything above it must come from xp.py
-              "session_count": count}
+              "session_count": count, "host_session": host}
     # One /dne load marks twice (step 1 and step 5): a mark under 30 minutes old for this campaign is this session's.
     # Keep it, or the second mark resets the session start, the XP and count baselines, and a tutor mode just chosen.
-    # shortcut: a re-run later in the session still re-marks; key the session on an id if that bites.
+    # A turn played since the mark means that session is over and this is a new one, however soon (a new chat a few
+    # minutes after the last turn used to count as the old session).
+    # Where the host names its conversation (Claude Code), that settles it: the same conversation within 12 hours is
+    # the same session even after a save (a start re-run then reset the session and un-ticked the save), and another
+    # conversation is a new one at once.
     marker_file = paths.runtime_dir() / "active-campaign.json"
     try:
         old = json.loads(marker_file.read_text(encoding="utf-8"))
-        same_session = old.get("name") == campaign and time.time() - marker_file.stat().st_mtime < 1800
+        marked = marker_file.stat().st_mtime
+        played = any(d.stat().st_mtime > marked for d in (camp / ".snapshots").glob("turn_*"))
+        if host and old.get("host_session"):
+            same_session = old.get("name") == campaign and old["host_session"] == host and time.time() - marked < 12 * 3600
+        else:
+            same_session = old.get("name") == campaign and time.time() - marked < 1800 and not played
     except (OSError, ValueError, AttributeError):
         same_session = False
     if not same_session:
@@ -293,6 +303,16 @@ DUE, SCENE, RULE, DEPTH, NUDGE = 0, 1, 2, 3, 4
 NOTE_BUDGET = 3600
 
 
+def world_db_reader(campaign: str):
+    import world_db
+    return world_db.reader(campaign)
+
+
+def wdb_all(db, kind: str) -> dict:
+    import world_db
+    return world_db.all_of(db, kind)
+
+
 def _engine_parts(campaign: str, view: "dict | None") -> list:
     """(priority, line) pairs about the engine turn that just opened (world_engine: on)."""
     if not view or not view.get("turn_id"):
@@ -417,6 +437,14 @@ def turn_parts(campaign: str, count: bool = True, text: str = "", turn: "dict | 
     full = paths.session_flag(campaign, "engine", "full") != "light"
     braid = _system(campaign) != "d20"
     parts = _engine_parts(campaign, turn)
+    try:
+        with world_db_reader(campaign) as db:
+            for rec in (wdb_all(db, "owed") if db is not None else {}).values():
+                parts.append((DUE, f"OWED: {rec['owner']} hit a breaking point and has no scar yet. Send the condition "
+                                   f"`Scar: <what it left>` (-1 on one approach, clears \"milestone\"); the player picks the "
+                                   "approach (Theater: `theater.py pick --ask`)."))
+    except Exception:
+        pass
     if paths.session_flag(campaign, "theater", "off") == "on":
         parts.append((DUE, f"Theater: nobody plays the PCs. Unless this message is `play: …` (from the display: `[Name]: play: …`), it means the next "
                            f"beat: `{_py('theater.py')} -c {campaign} pick --pc <PC>` prints the PC's action (a question "

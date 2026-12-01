@@ -62,7 +62,7 @@
         {
           "at": 6,
           "dir": "up",
-          "note": "Breaking point: no more pushes. Take a lasting scar (a condition, -1 on one approach, cleared at a milestone), then set stress to 0"
+          "note": "Breaking point: stress goes back to 0 and a lasting scar is owed (a condition named Scar: ..., -1 on one approach, cleared at a milestone)"
         }
       ]
     }

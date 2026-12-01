@@ -33,7 +33,8 @@ class GuideTests(unittest.TestCase):
         self.sheet = self.camp / "characters" / "mira.md"
         self.set_sheet(1150)
         (self.rt / ".campaign").write_text("eden", encoding="utf-8")
-        self.env = {**os.environ, "DNE_CAMPAIGN_ROOT": str(self.root), "DNE_RUNTIME_DIR": str(self.rt),
+        self.env = {**{k: v for k, v in os.environ.items() if k not in ("DNE_SESSION_ID", "CLAUDE_CODE_SESSION_ID")},
+                    "DNE_CAMPAIGN_ROOT": str(self.root), "DNE_RUNTIME_DIR": str(self.rt),
                     "DNE_DISPLAY_HOST": "127.0.0.1:9", "DNE_AUTOSAVE_EVERY": "3"}
 
     def tearDown(self):
@@ -130,6 +131,31 @@ class GuideTests(unittest.TestCase):
         self.assertIn("Theater mode is on", start)
         self.assertRegex(start, r"SKILL-gm\.md lines \d+-\d+")
         self.assertIn("theater.py", self.player_turn())                  # and with every "next"
+
+    def test_a_turn_played_since_the_mark_makes_the_next_start_a_new_session(self):
+        # a new chat minutes after the last turn counted as the old session: tutor stayed on, save_check kept old ticks
+        self.run_py(DISPLAY / "push_stats.py", "--set-campaign", "eden")
+        marker = self.rt / "active-campaign.json"
+        old = time.time() - 600
+        os.utime(marker, (old, old))
+        (self.state.parent / ".snapshots" / "turn_0001").mkdir(parents=True)            # a turn was played after it
+        self.state.write_text("# Campaign: eden\n## Session Flags\n- tutor_mode: true\n", encoding="utf-8")
+        self.assertIn("tutor_mode was left on", self.run_py(DISPLAY / "push_stats.py", "--set-campaign", "eden"))
+        self.assertGreater(marker.stat().st_mtime, old + 300)                             # a new mark
+
+    def test_the_same_conversation_stays_one_session_after_play_and_another_is_new(self):
+        # a start re-run after the save reset the session and un-ticked the save; the host's conversation id settles it
+        self.env["DNE_SESSION_ID"] = "chat-1"
+        self.run_py(DISPLAY / "push_stats.py", "--set-campaign", "eden")
+        marker = self.rt / "active-campaign.json"
+        old = time.time() - 7200                                                          # two hours of play ago
+        os.utime(marker, (old, old))
+        (self.state.parent / ".snapshots" / "turn_0001").mkdir(parents=True)
+        self.run_py(DISPLAY / "push_stats.py", "--set-campaign", "eden")
+        self.assertLess(marker.stat().st_mtime, old + 60)                                 # the mark was kept
+        self.env["DNE_SESSION_ID"] = "chat-2"
+        self.run_py(DISPLAY / "push_stats.py", "--set-campaign", "eden")
+        self.assertGreater(marker.stat().st_mtime, old + 3600)                            # a new conversation: a new mark
 
     def test_session_start_flags_a_session_the_header_counts_but_the_log_lacks(self):
         # A GM bumped Session count to 2 at /dne end and wrote no log: the session's wins were lost.

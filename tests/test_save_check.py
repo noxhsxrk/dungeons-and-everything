@@ -86,6 +86,7 @@ class SaveCheckTests(unittest.TestCase):
         (self.root / "rt" / "active-campaign.json").write_text(json.dumps({"name": "glitch", "session_count": 3}), encoding="utf-8")
         out = self.run_check()
         self.assertIn("☐ state.md header", out)
+        self.assertIn("☐ session-log.md: a `## Session 4` entry", out)      # not last session's "Session 3"
         self.assertIn("☐ state.md → Faction Moves", out)
         (self.camp / "state.md").write_text(head.replace("count:** 3", "count:** 4") + "- The Tollmen shut the ford.\n",
                                             encoding="utf-8")
