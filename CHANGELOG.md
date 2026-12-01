@@ -8,6 +8,23 @@ The installed version is in the `VERSION` file at the repo root. Run `/dne updat
 
 ## [Unreleased]
 
+## [2.1.1-alpha] — 2026-12-01 — Theater mode, second playtest round
+
+Found by two more Theater playtests: a 5e campaign with two PCs and the world engine off, and a Braid replay with undo, redo, Theater off and on, and `/dne end`.
+
+### Fixed
+- With the world engine off nothing took an undo point for a Theater beat: `theater.py pick` now takes it before a beat's first roll (unless a snapshot was taken since the choices were stored).
+- `/dne theater off` left the stored choices, and a later `pick` rolled them into a scene long over. `choices`, `pick` and `play` now refuse while `theater` is off, and the command runs the new `theater.py clear`.
+- Two PCs: storing one PC's next choices before the other had acted bumped the beat and gave the first a second pick. `choices` now waits until every PC with stored choices has acted (`clear --pc` drops a PC who left the scene).
+- `judge` on a 7–9 sent "Accept the price?" to a party nobody plays: in Theater the cost is paid and the turn goes on. The 7–9 line of `roll` says the same.
+- Oracle answers that became canon were logged nowhere: `oracle.py ask --question "…"` writes them to the Theater record.
+- Session start in Theater said to store choices (overwriting a saved list) and to send `scene` "before the first turn" (refused: no open turn). It now keeps waiting choices, gives the recap and waits; the Braid checklist names the session `pool` refill.
+- A `play:` typed on the display arrives as `[Name]: play: …`; the per-turn note says so.
+
+### Changed
+- Theater rules, from what the GMs had to guess: several PCs (pick for all, then resolve; an action left with nothing to act on still fails as itself); a 5e sheet with no flaw or bond (take them from the pillar and backstory, or ask the user once); a 7–9 cost is always paid; push, help, tokens and Inspiration only in a beat drawn as `drive` or `bond`; 5e slots and reactions; who answers the end-of-session questions; the audience is not told which kind was drawn; `redo` brings the beat back with its rolls.
+
+
 ## [2.1.0-alpha] — 2026-12-01 — Theater mode
 
 ### Added
