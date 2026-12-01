@@ -285,6 +285,16 @@ def cmd_ask(args) -> int:
     chaos = _chaos_for(args)
     verdict, roll = yes_no(args.likelihood, chaos, rng=rng)
     print(f"{verdict.upper()}  (d100={roll}, likelihood={args.likelihood}, chaos={chaos})")
+    if args.question and args.campaign:           # Theater: an answer that became canon is on record, not only in the chat
+        try:
+            import theater
+            if theater.is_on(args.campaign):
+                data = theater.load(args.campaign)
+                data["log"].append({"type": "oracle", "beat": data["beat"], "question": args.question,
+                                    "text": verdict.upper(), "likelihood": args.likelihood, "d100": roll})
+                theater.save(args.campaign, data)
+        except Exception:
+            pass
     return 0
 
 
@@ -323,6 +333,7 @@ def main() -> int:
     sp.add_argument("--campaign", help="read chaos factor from this campaign")
     sp.add_argument("--chaos", type=int, help="explicit chaos factor (overrides --campaign)")
     sp.add_argument("--seed", type=int, help="seed the d100 (reproducible)")
+    sp.add_argument("--question", help="what was asked; logged in theater.json when Theater mode is on")
     sp.set_defaults(func=cmd_ask)
 
     sp = sub.add_parser("event", help="event focus: where the unexpected lands (d100)")

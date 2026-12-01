@@ -145,7 +145,7 @@ def _judge(ctx, intent: dict) -> dict:
     A plan with no `risk` succeeds without a roll (and still counts for `reward`). A roll needs both `risk` and
     `if_fails`: say what could go wrong and what changes if it does. `opens` is what a failure lets the players do
     that they could not before. On "success at a cost" the turn stops: the player is told the `cost` and chooses
-    accept or refuse. Do not choose for them. Accepting changes nothing by itself: send the cost as its own action
+    accept or refuse. Do not choose for them (Theater mode: nobody is asked, the cost is paid). Accepting changes nothing by itself: send the cost as its own action
     (`track` stress/harm, `pool`, a condition) in the same turn.
     Braid (System: core): "roll": {"spec": "2d6+1", "label": "Athletics"}, no DC; or {"approach": "finesse"} for 2d6 +
     the sheet's Finesse; "push": true and "help": "<name>" work as on `roll`. Story mode: no dice, the oracle answers
@@ -210,6 +210,9 @@ def _judge(ctx, intent: dict) -> dict:
     rolled = {"dice": raw, "total": total, **({"dc": dc} if system == "d20" else {}), "degree": degree,
               **({"edges": edge["notes"]} if edge["notes"] else {})}
     against = {"d20": f"{total} against {dc}", "core": f"{total} on 2d6"}.get(system, "the oracle says yes, but")
+    if degree == "success at a cost" and ctx.flag("theater", "off") == "on":
+        # nobody plays the PC: the character pays the named cost (SKILL-gm.md → Theater Mode), no question goes out
+        return close("success_at_a_cost", **rolled, cost=intent.get("cost", ""), theater="the cost is paid: send it as its own action")
     if degree == "success at a cost":
         return {"status": "waiting_for_player", "data": rolled,
                 "requests": [{"key": "cost", "kind": "decision", "expected": actor,

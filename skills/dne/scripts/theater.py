@@ -9,10 +9,12 @@ both the problem and the answer, the GM only lists what the character might do; 
         after each beat's narration: what Mira might do next, each from her own sheet. Kept, never shown.
     theater.py -c <campaign> pick --pc "Mira"
         when the viewer says "next": rolls one of the stored choices. That is her action this beat.
-    theater.py -c <campaign> pick --ask "the price of the 7-9" "pay the guard" "take the worse position"
-        any question the rules would put to a player (a cost, continue or turn back, a campfire answer).
+    theater.py -c <campaign> pick --ask "the bridge is out" "go on by the ford" "turn back" "wait for morning"
+        any question the rules would put to a player (continue or turn back, a reaction, a campfire answer).
     theater.py -c <campaign> play --pc "Mira" "<what the viewer typed after play:>"
         the viewer plays this one beat: the stored choices are dropped, unrolled.
+    theater.py -c <campaign> clear [--pc "Mira"]
+        drop stored choices unrolled: at `/dne theater off`, or for a PC who has left the scene.
     theater.py -c <campaign> status
 
 Every list and every roll is written to theater.json in the campaign folder, and a roll is made once: asking
@@ -26,6 +28,7 @@ import argparse
 import json
 import random
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -65,6 +68,26 @@ def stressed(campaign: str, pc: str) -> bool:
         return False
 
 
+def is_on(campaign: str) -> bool:
+    return paths.session_flag(campaign, "theater", "off") == "on"
+
+
+def _undo_point(campaign: str, data: dict) -> None:
+    """With the world engine off nothing snapshots a beat (the engine does it at `begin`; a Stop hook, where the host
+    has one, at the end of a turn). Take one before the first roll of a beat unless one was taken since the choices
+    were stored, so `/dne undo` has a beat to go back to."""
+    if paths.session_flag(campaign, "world_engine", "off") == "on":
+        return
+    try:
+        import turn_snapshot
+        snaps = turn_snapshot._list_snapshots(campaign)
+        newest = max((Path(s["dir"]).stat().st_mtime for s in snaps), default=0)
+        if newest < float(data.get("stored_at") or 0) or not snaps:
+            turn_snapshot.save_snapshot(campaign, f"theater beat {data['beat']}")
+    except Exception:
+        pass
+
+
 def store(campaign: str, pc: str, choices: list) -> dict:
     """Keep what `pc` might do next. Needs three or more, a flaw among them: a list of sensible moves is the GM choosing."""
     kinds = [c["kind"] for c in choices]
@@ -72,8 +95,13 @@ def store(campaign: str, pc: str, choices: list) -> dict:
         raise ValueError("give at least three choices, one of them --flaw (what gets this character in trouble)")
     data = load(campaign)
     if any(e["beat"] == data["beat"] and e["type"] in ("pick", "play") for e in data["log"]):
+        waiting = [p for p in data["pending"] if p != pc]
+        if waiting:                                        # two PCs: one resolved and re-stored before the other acted
+            raise ValueError(f"{', '.join(waiting)} has not acted this beat: `pick` for them first (or `clear --pc` "
+                             "for a PC who is not in this scene), then store the next choices")
         data["beat"] += 1                                  # that beat was played: these are for the next one
         data["asked"] = {}
+    data["stored_at"] = time.time()
     data["pending"][pc] = choices
     data["log"].append({"type": "choices", "beat": data["beat"], "pc": pc, "of": choices})   # a rewrite shows here
     save(campaign, data)
@@ -88,6 +116,7 @@ def pick(campaign: str, pc: str, rng: random.Random) -> dict:
         if last and last["type"] == "pick" and last["beat"] == data["beat"]:   # asked twice: the same answer, no second roll
             return {**last, "again": True}
         raise ValueError(f"nothing stored for {pc}: run `choices` after the narration, then `pick`")
+    _undo_point(campaign, data)
     tickets = [c for c in choices for _ in range(2 if c["kind"] == "flaw" and stressed(campaign, pc) else 1)]
     got = rng.choice(tickets)
     entry = {"type": "pick", "beat": data["beat"], "pc": pc, "kind": got["kind"], "text": got["text"],
@@ -115,11 +144,22 @@ def ask(campaign: str, question: str, options: list, rng: random.Random) -> dict
 
 def played(campaign: str, pc: str, text: str) -> dict:
     data = load(campaign)
+    _undo_point(campaign, data)
     dropped = data["pending"].pop(pc, None) or []
     entry = {"type": "play", "beat": data["beat"], "pc": pc, "text": text, "dropped": len(dropped), "of": dropped}
     data["log"].append(entry)
     save(campaign, data)
     return entry
+
+
+def clear(campaign: str, pc: "str | None" = None) -> dict:
+    data = load(campaign)
+    gone = {p: ch for p, ch in data["pending"].items() if pc in (None, p)}
+    for p, ch in gone.items():
+        del data["pending"][p]
+        data["log"].append({"type": "cleared", "beat": data["beat"], "pc": p, "of": ch})
+    save(campaign, data)
+    return {"cleared": sorted(gone)}
 
 
 def after_undo(campaign: str) -> "dict | None":
@@ -135,7 +175,7 @@ def after_undo(campaign: str) -> "dict | None":
     for e in played_now:
         if e.get("of"):
             data["pending"][e["pc"]] = e["of"]
-    data["log"] = [e for e in data["log"] if not (e["beat"] == beat and e["type"] in ("pick", "play", "ask"))]
+    data["log"] = [e for e in data["log"] if not (e["beat"] == beat and e["type"] in ("pick", "play", "ask", "oracle"))]
     data["asked"] = {}
     save(campaign, data)
     return {"beat": beat, "back": sorted(data["pending"])}
@@ -156,12 +196,18 @@ def main(argv=None) -> int:
     y = sub.add_parser("play")
     y.add_argument("--pc", required=True)
     y.add_argument("text")
+    x = sub.add_parser("clear")
+    x.add_argument("--pc")
     sub.add_parser("status")
     a = ap.parse_args(argv)
     if not (paths.find_campaign(a.campaign) / "state.md").is_file():
         print(f"No campaign '{a.campaign}'.", file=sys.stderr)
         return 2
     rng = random.Random(a.seed) if a.seed is not None else random.SystemRandom()
+    if a.cmd in ("choices", "pick", "play") and not is_on(a.campaign):
+        print("Theater is off for this campaign (`theater: on` in state.md → ## Session Flags, `/dne theater on`): "
+              "the players choose for their characters.", file=sys.stderr)
+        return 2
     try:
         if a.cmd == "choices":
             out = store(a.campaign, a.pc, [{"kind": k, "text": t} for k in KINDS for t in getattr(a, k)])
@@ -182,6 +228,9 @@ def main(argv=None) -> int:
             print(f"The viewer plays this beat: adjudicate \"[{a.pc}]: {a.text}\" as a player's own action "
                   f"({out['dropped']} stored choices dropped, unrolled). Theater goes on after it: store the next "
                   "choices after your narration.")
+        elif a.cmd == "clear":
+            out = clear(a.campaign, a.pc)
+            print("Dropped, unrolled: " + (", ".join(out["cleared"]) or "nothing was stored") + ".")
         else:
             data = load(a.campaign)
             waiting = ", ".join(f"{pc} ({len(ch)})" for pc, ch in data["pending"].items()) or "none"

@@ -1032,9 +1032,9 @@ Theater mode: the user watches, and dice play the PCs. The rules are `SKILL-gm.m
 2. Tell the user, in the table's language and in two or three lines: any message (*"next"*, *"ต่อ"*) plays the next beat; `play: <what the character does>` lets them play one beat themselves; `/dne theater off` gives the characters back to them.
 3. Play the first beat: store each PC's choices from the current situation (`theater.py choices`), `pick`, and narrate.
 
-**Off:** write `theater: off`. Choices still stored are left unrolled. The user plays their PCs from the next turn; ask once whether they roll their own dice again (`roll_mode: players`) or keep `auto`.
+**Off:** write `theater: off` and run `theater.py -c <campaign> clear` (choices still stored are dropped, unrolled; with the flag off the dice refuse to roll). The user plays their PCs from the next turn, so *Never Play the Player's Side* is back in full: no PC lines or actions from you. What the audience saw in a cutaway the players now know; their characters do not. Ask once whether they roll their own dice again (`roll_mode: players`) or keep `auto`.
 
-With the display and autorun, a submission from the display is "next" unless it starts with `play:`; the wait loop runs as usual.
+With the display and autorun, a submission from the display is "next" unless it is a `play:` (it arrives as `[<Name>]: play: …`); the wait loop runs as usual.
 
 ---
 
@@ -1104,7 +1104,7 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/turn_snapshot.py -c <campaign> undo [--to N]
 python3 ${CLAUDE_SKILL_DIR}/scripts/turn_snapshot.py -c <campaign> redo
 ```
 
-Theater mode: the undo also drops the undone beat's dice and puts its choices back unrolled. Say in one line what was taken back, then wait for the viewer's next message and `pick` again.
+Theater mode: the undo also drops the undone beat's dice and puts its choices back unrolled. Say in one line what was taken back, then wait for the viewer's next message and `pick` again. `redo` brings the undone beat back with the rolls it had; nothing is rolled again.
 
 ## `/dne shop <buy|sell|gold>`
 

@@ -157,8 +157,7 @@ def _roll(ctx: Ctx, intent: dict) -> dict:
 # SKILL-core §1: on a 7-9 the player picks; a plain roll has no question of its own, so the turn's narration asks it
 COST_CHOICE = ("name the cost and end your narration on the choice: accept it, or a worse position. "
                "Wait for the player; do not pick for them")
-COST_THEATER = ("Theater: name the cost; the character pays it and the beat goes on. Only if paying breaks a bond or "
-                "their drive, ask the dice (`theater.py pick --ask`). No question to the audience")
+COST_THEATER = "Theater: name the cost; the character pays it and the beat goes on. No question to the audience"
 
 
 def cost_choice(campaign: str) -> str:

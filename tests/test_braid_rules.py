@@ -309,6 +309,16 @@ class EdgesOnEveryCheck(EngineCase):
         self.assertEqual(self.data(r)["outcome"], "success_at_a_cost")
         self.assertEqual(self.thing("track", "mira/stress")["value"], 6)
 
+    def test_in_theater_a_judged_7_to_9_pays_its_cost_and_asks_nobody(self):
+        # Theater playtest: `judge` sent "Accept the price?" to a party nobody plays
+        state = self.camp / "state.md"
+        state.write_text(state.read_text(encoding="utf-8").rstrip("\n") + "\n- theater: on\n", encoding="utf-8")
+        r = self.do("judge", {"action": "judge", "actor": "Mira", "plan": "p", "risk": "r", "if_fails": "f", "cost": "c",
+                              "roll": {"spec": "2d6+0"}})
+        r = self.answer_all(r, "8")                                 # the roll only: no cost question follows
+        self.assertEqual((self.data(r)["outcome"], self.data(r)["cost"]), ("success_at_a_cost", "c"))
+        self.assertFalse(r.get("next_input"))
+
     def test_bargain_stacks_with_push_and_flashback_takes_help(self):
         self.do("setup", {"action": "bond", "a": "Mira", "b": "Theo", "set": 1},
                 {"action": "condition", "owner": "Mira", "name": "Shaken", "mod": -1, "approaches": ["heart"]})

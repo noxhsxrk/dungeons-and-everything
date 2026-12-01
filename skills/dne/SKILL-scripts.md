@@ -198,12 +198,13 @@ For Theater mode (`theater: on`, SKILL-gm.md → Theater Mode): the GM lists wha
 ```bash
 python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP choices --pc "Mira" --drive "…" --flaw "…" --bond "…" --careful "…"   # after each beat's narration; `--other "…"` adds more
 python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP pick --pc "Mira"                       # the viewer said "next": her action this beat
-python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP pick --ask "the price of the 7-9" "pay the guard" "take the worse position"   # a question the rules would put to a player
+python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP pick --ask "the bridge is out" "go on by the ford" "turn back"   # a question the rules would put to a player
 python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP play --pc "Mira" "<the viewer's text after play:>"   # the viewer plays this beat
+python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP clear [--pc "Mira"]      # drop stored choices unrolled (`/dne theater off`, a PC who left the scene)
 python3 ${CLAUDE_SKILL_DIR}/scripts/theater.py -c $CAMP status
 ```
 
-`choices` needs three or more, one of them `--flaw`. Each list and each roll is logged in the campaign's `theater.json`, and a roll is made once (asking again in the same beat returns the same answer). `/dne undo` drops the undone beat's rolls and puts its choices back unrolled. Odds are even; a flaw counts twice while that PC's Braid `stress` track is at half or more.
+`choices` needs three or more, one of them `--flaw`, and waits until every PC with stored choices has acted this beat. `choices`, `pick` and `play` refuse while `theater` is off. `oracle.py ask … --question "…"` adds its answer to the same record. With the world engine off, the first `pick` of a beat takes the undo point. Each list and each roll is logged in the campaign's `theater.json`, and a roll is made once (asking again in the same beat returns the same answer). `/dne undo` drops the undone beat's rolls and puts its choices back unrolled. Odds are even; a flaw counts twice while that PC's Braid `stress` track is at half or more.
 
 ---
 

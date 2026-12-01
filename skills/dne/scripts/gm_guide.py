@@ -113,6 +113,8 @@ def session_start(campaign: str) -> list[str]:
                             f"{SKILL / 'SKILL-core.md'} to its last line now, and use only its rules and "
                             "scripts this session.")
             steps.append(f"{_py('sheet.py')} -c {campaign} check   (every character sheet against the Braid rules)")
+            steps.append('A new session: send {"action": "pool", "refill": "session"} among the first turn\'s intents '
+                         "(tokens come back up to 1).")
             import modules                        # lazily: table imports gm_guide, the engine imports modules
             on = modules.enabled(campaign)
             if on:
@@ -143,7 +145,8 @@ def session_start(campaign: str) -> list[str]:
                         "Write the entry, and pin its lasting facts to state.md → ## Pinned Facts.")
     if paths.session_flag(campaign, "theater", "off") == "on":
         steps.append(f"Theater mode is on: the user watches and dice play the PCs ({section_lines('SKILL-gm.md', 'Theater Mode')}). "
-                     f"First beat: `{_py('theater.py')} -c {campaign} choices` for each PC, then `pick`.")
+                     f"`{_py('theater.py')} -c {campaign} status`: choices already waiting are kept; a PC with none "
+                     "gets `choices` from the current situation. Give the recap, then wait: `pick` when the viewer says to go on.")
     engine = paths.session_flag(campaign, "world_engine", "off") == "on"
     if engine:
         steps.append(f"{_py('turn.py')} -c {campaign} status   (world engine: if a turn is open, run `resume` and finish it "
@@ -154,7 +157,7 @@ def session_start(campaign: str) -> list[str]:
                 scene = world_db.get(db, "scene", "current") if db is not None else None
             if scene and scene.get("present"):
                 steps.append(f"The engine's scene is last session's: {scene.get('place') or 'no place'}, present: "
-                             f"{', '.join(scene['present'])}. Send `scene` with who is there now before the first turn.")
+                             f"{', '.join(scene['present'])}. Send `scene` with who is there now among the first turn's intents.")
         except Exception:
             pass
     if (camp / "factions.json").exists() and not engine:
@@ -342,7 +345,7 @@ def _braid_rules(campaign: str, full: bool) -> list:
                             f"in `{_py('sheet.py')} -c {campaign} xp|advance`."))
     parts.append((RULE, "Time passes only through the world engine: rest and downtime are `wait`, then recovery as "
                         "SKILL-core.md says (`track` marks down, `pool` refill); a journey is `travel`. An interrupted rest "
-                        "or journey waits for the players' choice; do not finish it for them (Theater: `theater.py pick --ask`)."))
+                        "or journey waits for the players' choice; do not finish it for them." + _theater_asks(campaign)))
     return parts
 
 
@@ -399,6 +402,10 @@ def fit(parts: list, budget: "int | None" = None, rotate: int = 0) -> list[str]:
     return kept
 
 
+def _theater_asks(campaign: str) -> str:
+    return " Theater: `theater.py pick --ask` chooses." if paths.session_flag(campaign, "theater", "off") == "on" else ""
+
+
 def turn_parts(campaign: str, count: bool = True, text: str = "", turn: "dict | None" = None) -> list:
     """Every (priority, line) the GM could be told with this player action, before the cap is applied.
 
@@ -411,7 +418,7 @@ def turn_parts(campaign: str, count: bool = True, text: str = "", turn: "dict | 
     braid = _system(campaign) != "d20"
     parts = _engine_parts(campaign, turn)
     if paths.session_flag(campaign, "theater", "off") == "on":
-        parts.append((DUE, f"Theater: nobody plays the PCs. Unless this message starts with `play:`, it means the next "
+        parts.append((DUE, f"Theater: nobody plays the PCs. Unless this message is `play: …` (from the display: `[Name]: play: …`), it means the next "
                            f"beat: `{_py('theater.py')} -c {campaign} pick --pc <PC>` prints the PC's action (a question "
                            "the rules would put to a player: `pick --ask`). Resolve it as a player's own. After your "
                            "narration store the next `choices`; never show them, never ask the audience what to do."))
@@ -425,7 +432,7 @@ def turn_parts(campaign: str, count: bool = True, text: str = "", turn: "dict | 
         parts.append((RULE, "Time passes only through the world engine: a rest is the action `rest`, a journey is "
                             "`travel`, waiting is `wait` (never calendar.py rest, economy.py rest or world_map.py travel: "
                             "they would move time or the party a second time). An interrupted rest or journey waits "
-                            "for the players' choice; do not finish it for them (Theater: `theater.py pick --ask`)."))
+                            "for the players' choice; do not finish it for them." + _theater_asks(campaign)))
     if full and not braid:
         parts.append((RULE,
         "Fights and rests run on the engine, never on narration alone. Before the first blow run "

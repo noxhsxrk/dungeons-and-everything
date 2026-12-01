@@ -71,6 +71,8 @@ class TheaterTests(unittest.TestCase):
         try:
             import theater
             import turn_snapshot
+            (self.camp / "state.md").write_text("# Campaign: stage\n## Session Flags\n- theater: on\n- world_engine: on\n",
+                                                encoding="utf-8")     # the engine snapshots at `begin`, after the pick
             self.run_py(*CHOICES)
             self.assertIsNone(theater.after_undo("stage"))             # nothing rolled yet: nothing to take back
             self.run_py("pick", "--pc", "Mira")
@@ -124,6 +126,51 @@ class TheaterTests(unittest.TestCase):
         finally:
             for k in ("DNE_CAMPAIGN_ROOT", "DNE_RUNTIME_DIR"):
                 os.environ.pop(k, None)
+
+    def test_with_the_engine_off_the_pick_takes_the_undo_point_itself(self):
+        # 5e playtest: with world_engine off nothing snapshotted a Theater beat, so /dne undo had nowhere to go
+        sys.path.insert(0, str(SCRIPTS))
+        os.environ.update(DNE_CAMPAIGN_ROOT=self.env["DNE_CAMPAIGN_ROOT"], DNE_RUNTIME_DIR=self.env["DNE_RUNTIME_DIR"])
+        try:
+            import turn_snapshot
+            self.run_py(*CHOICES)
+            self.run_py("pick", "--pc", "Mira")
+            self.run_py(*CHOICES)
+            self.run_py("pick", "--pc", "Mira")                         # beat 2
+            self.assertEqual(len(turn_snapshot._list_snapshots("stage")), 2)
+            turn_snapshot.undo_snapshot("stage", notify_display=False)
+        finally:
+            for k in ("DNE_CAMPAIGN_ROOT", "DNE_RUNTIME_DIR"):
+                os.environ.pop(k, None)
+        data = self.log()
+        self.assertEqual((data["beat"], len(data["pending"]["Mira"])), (2, 4))      # beat 2 is back, unrolled
+        self.assertEqual([(e["type"], e["beat"]) for e in data["log"]], [("choices", 1), ("pick", 1), ("choices", 2)])
+
+    def test_two_pcs_act_in_one_beat_and_theater_off_stops_the_dice(self):
+        second = ("choices", "--pc", "Theo", "--drive", "a", "--flaw", "b", "--careful", "c")
+        self.run_py(*CHOICES)
+        self.run_py(*second)
+        self.run_py("pick", "--pc", "Mira")
+        # 5e playtest: storing Mira's next list before Theo had acted bumped the beat and gave her a second pick
+        self.assertIn("Theo has not acted this beat", self.run_py(*CHOICES, code=2))
+        self.run_py("pick", "--pc", "Theo")
+        self.run_py(*CHOICES)
+        self.run_py(*second)
+        self.assertEqual(self.log()["beat"], 2)
+        self.assertIn("Dropped, unrolled: Theo", self.run_py("clear", "--pc", "Theo"))
+        (self.camp / "state.md").write_text("# Campaign: stage\n## Session Flags\n- theater: off\n", encoding="utf-8")
+        self.assertIn("Theater is off", self.run_py("pick", "--pc", "Mira", code=2))   # stale choices were still rolled
+        self.assertIn("Dropped, unrolled: Mira", self.run_py("clear"))
+
+    def test_an_oracle_answer_goes_on_the_record(self):
+        # 5e playtest: sixteen oracle answers became canon and were logged nowhere
+        r = subprocess.run([sys.executable, str(SCRIPTS / "oracle.py"), "ask", "--likelihood", "likely", "--campaign", "stage",
+                            "--seed", "4", "--question", "is the guard awake"], capture_output=True, encoding="utf-8",
+                           env=self.env, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        entry = self.log()["log"][-1]
+        self.assertEqual((entry["type"], entry["question"]), ("oracle", "is the guard awake"))
+        self.assertIn(entry["text"], r.stdout)
 
 
 if __name__ == "__main__":
