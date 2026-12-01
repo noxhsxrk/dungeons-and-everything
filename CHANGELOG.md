@@ -8,6 +8,22 @@ The installed version is in the `VERSION` file at the repo root. Run `/dne updat
 
 ## [Unreleased]
 
+## [2.1.3-alpha] — 2026-12-01 — Third Theater playtest round
+
+Found by two Theater playtests of 2.1.2 (Braid with the world engine on; 5e with two PCs and the engine off).
+
+### Fixed
+- `save_check.py`: the session-tail row ticked on a fresh `session-tail.md` while `verify_tail.sh` said STALE (it now judges `session_tail.json` itself); with no display and no engine it read last session's tail as this session's narration (an older tail is ignored, and the row says there is no narration on record); the state.md row ticked with only Current Situation written (Recent Events must have changed too); the graph row ticked on a node `npc.py add` made (it compares edges).
+- A `track` read of a track that does not exist made a new 0/4 one with a PC's thresholds; it now answers `exists: false`.
+- `turn.py finish` warned that an NPC "seems to speak" when the speech verb sat inside a noun (ถาม in คำถาม, ตอบ in คำตอบ, พูด in คำพูด).
+- Short Thai names: a fitting word is now needed on both sides, so ดำรง in ดำรงชีวิต, ครืน in ฟ้าร้องครืน and the question particle ไหม are no longer taken for a character.
+- Braid breaking point: a scar named in the table's language (`แผลใจ: …`) or any condition that clears at `milestone` settles what is owed; the owed scar is on every turn's view (`owed`), not only in the display's note.
+- A new `fight` clears harm tracks of nameless enemies left by an earlier one (five new brothers started at "2/3"); every turn's note says when a fight is still open.
+- Theater: `judge` on a 7–9 asks again in a `play:` beat (that PC is the viewer's); `pick` after a `play` says so; choices stored by an older script get their undo point; `undo` and `redo` say what they did to the dice; `oracle.py event` and `scene` take `--campaign --question` and go on the record; `status` counts oracle answers.
+
+### Changed
+- Theater rules: the careful move must still change the scene; 5e Inspiration is called before the roll; an Inspiration award does not name the list; a split party and a 5e round as one beat; a `play:` that cannot be done is said again in the same beat; at load, no dice question and no cold open; the oracle answers facts, not what an NPC wants.
+
 ## [2.1.2-alpha] — 2026-12-01 — Open bugs from the playtests
 
 ### Fixed
