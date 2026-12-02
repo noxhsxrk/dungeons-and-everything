@@ -117,7 +117,8 @@ def _fact(ctx, intent: dict) -> dict:
     is that lookout's, and `"witnesses": []` means nobody saw it."""
     world = _world(ctx)
     fid = str(intent.get("id") or f"fact-{ctx.action_id}")
-    place = journey.place_key(world.json("world-map.json", {"places": {}}), str(intent.get("place") or "")) or \
+    asked = str(intent.get("place") or intent.get("where") or "")
+    place = journey.place_key(world.json("world-map.json", {"places": {}}), asked) or \
         world.json("world-map.json", {}).get("party_location")
     witnesses = [holder_id(w, world) for w in intent.get("witnesses") or []]
     # named witnesses keep it among themselves unless it was public: defaulting to the whole place leaked secrets
@@ -127,7 +128,11 @@ def _fact(ctx, intent: dict) -> dict:
     world.put("fact", fid, record)
     for w in record["witnesses"]:
         learn(world, w, fid, record["text"], "witness", 1.0)
-    return {"status": "done", "elapsed_minutes": 0, "data": {"fact": fid, **record}}
+    data = {"fact": fid, **record}
+    if asked and journey.place_key(world.json("world-map.json", {"places": {}}), asked) != place:
+        data["note"] = (f"{asked!r} is not a place on the map: filed at {place!r}, where the party is. If that is wrong, "
+                        "name a map place or add this one (world_map.py add-place).")
+    return {"status": "done", "elapsed_minutes": 0, "data": data}
 
 
 @turn.handler("news")

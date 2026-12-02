@@ -96,6 +96,16 @@ class TheaterTests(unittest.TestCase):
                 break
         self.assertEqual('"step_up": true' in out, self.log()["log"][-1]["text"] == "yes", out)
 
+    def test_a_flaw_pick_is_told_it_must_cost_something(self):
+        seen = set()
+        for seed in range(40):
+            self.run_py(*CHOICES)
+            out = self.run_py("pick", "--pc", "Mira", seed=str(seed))
+            kind = self.log()["log"][-1]["kind"]
+            self.assertEqual("costs something this beat" in out, kind == "flaw", out)
+            seen.add(kind)
+        self.assertIn("flaw", seen)
+
     def test_pick_says_when_the_oracle_has_been_quiet(self):
         for beat in (1, 2, 3):
             self.run_py(*CHOICES)

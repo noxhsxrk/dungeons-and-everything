@@ -8,6 +8,22 @@ The installed version is in the `VERSION` file at the repo root. Run `/dne updat
 
 ## [Unreleased]
 
+## [2.1.6-alpha] — 2026-12-02 — Story shape by dice
+
+Found by the first watched Theater session and by creating the same campaign six times (three on 2.1.4, three on this version): the old version gave a council as the opposition all three times, a registry or accounts office as the second faction, and the same surname twice; this one gave a company sold last week that does not know it is in the way, a retired champion who wants to be stopped, and a crowd that has already decided.
+
+### Added
+- `story_dice.py roll`: at `/dne new`, before any cast exists, the dice give who or what stands in the way, the first trouble, what is at stake, the first ally and what the story ends on (lists in `data/story/shape.json`, grown with `words --prompt` and `words --merge`). Written to world.md `## Story Shape` and fixed like the players' own words. Braid and d20 alike.
+- `story_dice.py genres <matched>`: two presets the GM did not match, offered to the players beside its own reading. A genre the players did not accept is not in the campaign.
+
+### Fixed
+- A world.md left as the blank template is now said at load and on every turn until it is written (a campaign was built in a minute and played a whole session with it empty); so is a missing Story Shape in worlds made from this version on.
+- `npc.py add`, `faction.py add`, `world_map.py add-place` and `campaign_init.py --check` say when a name is not one `random_name.py` makes. They never refuse: a player's own name is fine.
+- `fact`: a `place` that is not on the map was filed at the party's place without a word, and `where` was ignored; the result now carries a note, and `where` is read.
+- `turn.py finish` listed a refused action among the committed ones; it is now marked `refused`.
+- Docs gave `modules.py check -c <campaign>`; the `-c` goes before `check` (four of six test GMs hit the error). `sheet.py new` now says to use `;` when a label holds a comma.
+- Theater: a pick drawn as `flaw` that led to no roll cost the character nothing. The rules and `pick` now say it costs something that beat.
+
 ## [2.1.5-alpha] — 2026-12-02 — Names by dice
 
 ### Added

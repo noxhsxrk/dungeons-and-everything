@@ -38,11 +38,11 @@ DATA = Path(__file__).resolve().parent.parent / "data" / "names"
 SLOT = re.compile(r"\{(\w+)\}")
 
 
-def load(kind: str) -> dict:
-    return {k: v for k, v in json.loads((DATA / f"{kind}.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+def load(kind: str, base: "Path | None" = None) -> dict:
+    return {k: v for k, v in json.loads(((base or DATA) / f"{kind}.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 
 
-def dump(kind: str, data: dict) -> None:
+def dump(kind: str, data: dict, base: "Path | None" = None) -> None:
     """One word list per line: a file a person can read and paste into."""
     out = ["{"]
     for si, (name, body) in enumerate(data.items()):
@@ -51,7 +51,7 @@ def dump(kind: str, data: dict) -> None:
             rows = [f"      {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}" for k, v in body[key].items()]
             out.append(f"    \"{key}\": {{\n" + ",\n".join(rows) + "\n    }" + ("," if key == "patterns" else ""))
         out.append("  }" + ("," if si < len(data) - 1 else ""))
-    (DATA / f"{kind}.json").write_text("\n".join(out) + "\n}\n", encoding="utf-8")
+    ((base or DATA) / f"{kind}.json").write_text("\n".join(out) + "\n}\n", encoding="utf-8")
 
 
 def problems(data: dict) -> list:
@@ -75,6 +75,24 @@ def draw(body: dict, group: "str | None", rng) -> str:
             break
     it = iter(words)
     return SLOT.sub(lambda _m: next(it), pattern)
+
+
+def rolled(kinds, name: str) -> bool:
+    """Could these lists have made `name`? The reminder at `npc.py add` and at campaign creation asks this."""
+    for kind in kinds:
+        for body in load(kind).values():
+            for pattern in {p for ps in body["patterns"].values() for p in ps}:
+                parts = SLOT.split(pattern)               # literal, slot, literal, slot, …
+                rx = "".join(re.escape(x) if i % 2 == 0 else
+                             "(?:" + "|".join(sorted(map(re.escape, body["words"][x]), key=len, reverse=True)) + ")"
+                             for i, x in enumerate(parts))
+                if re.fullmatch(rx, name.strip()):
+                    return True
+    return False
+
+
+REMINDER = ("{name!r} is not a name these dice make. A player's own name for it is fine; otherwise names come from "
+            "`random_name.py {kind} <set>` (SKILL-gm: Names come from the dice), not from you.")
 
 
 def count(body: dict, group: str) -> int:
@@ -111,8 +129,8 @@ Answer with JSON only, no comments, in exactly this shape (each value an array o
 {shape}"""
 
 
-def merge(kind: str, path: str) -> list:
-    data, new = load(kind), json.loads(Path(path).read_text(encoding="utf-8"))
+def merge(kind: str, path: str, base: "Path | None" = None) -> list:
+    data, new = load(kind, base), json.loads(Path(path).read_text(encoding="utf-8"))
     said = []
     for name, body in new.items():
         if name.startswith("_"):
@@ -139,7 +157,7 @@ def merge(kind: str, path: str) -> list:
         if idle:
             raise ValueError(f"nothing written. {name}: no pattern uses words.{', words.'.join(idle)}. Lists in use: "
                              + ", ".join(sorted(used)))
-    dump(kind, data)
+    dump(kind, data, base)
     return said
 
 

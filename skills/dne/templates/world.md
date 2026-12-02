@@ -10,6 +10,14 @@
 - **World Kit:** <worldkit.json — origins, classes, powers, gear, monsters | none (classic SRD fantasy)>
 - **Premise:** <the campaign in one sentence — what it's fundamentally about>
 
+## Story Shape
+*Rolled once at creation by `story_dice.py roll` and fixed like the players' own words. Each line as rolled, then what it is in this world.*
+- **In the way:** <the rolled line> — <who or what that is here>
+- **First trouble:** <the rolled line> — <how it opens>
+- **At stake:** <the rolled line> — <what that is here>
+- **First ally:** <the rolled line> — <which NPC>
+- **Ends on:** <the rolled line>
+
 ---
 
 ## World Foundations

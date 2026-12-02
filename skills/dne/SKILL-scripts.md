@@ -764,7 +764,7 @@ Engine actions, any system, meant for `core`/`story`: `track` (numbered track pe
 ```bash
 python3 ${CLAUDE_SKILL_DIR}/scripts/modules.py list                       # every module: id, name, when to use it
 python3 ${CLAUDE_SKILL_DIR}/scripts/modules.py show <id>                  # its data and rules text
-python3 ${CLAUDE_SKILL_DIR}/scripts/modules.py check [<id> …] [-c <campaign>]   # requires, conflicts, unknown ids, >8 on
+python3 ${CLAUDE_SKILL_DIR}/scripts/modules.py [-c <campaign>] check [<id> …]   # requires, conflicts, unknown ids, >8 on (`-c` goes before `check`)
 python3 ${CLAUDE_SKILL_DIR}/scripts/modules.py -c <campaign> rules        # the rules of the campaign's modules only
 ```
 The campaign's list is the Session Flag `- modules: a, b`. A module is `data/modules/<id>.json` (tracks, pools, thresholds, tables, numbers, requires/conflicts) + `<id>.md` (its rules, ≤40 lines) + optionally `scripts/mod_<id>.py` (its own engine action, e.g. `fright`, `doom`, `make_the_case`). Engine: `{"action": "modules", "apply": true}` gives every PC the declared tracks (repeatable; never resets a track). `case` takes `"skeleton": true` (the mystery in `story-skeleton.json`) and refuses a case that carries places but cannot be solved.
@@ -831,6 +831,15 @@ Engine campaigns only. In play use the actions `{"action": "wait", "hours": 6}` 
 python3 ${CLAUDE_SKILL_DIR}/scripts/scene_context.py -c <campaign> [--text "<input>"] [--for dm|player:<Name>|companion:<Name>] [--budget 1800] [--json]
 ```
 What a turn starts from, filtered by who may know it. The engine builds it at `begin`; run it yourself after a compaction to see who the turn is waiting on. Set the scene with the engine action `{"action": "scene", "place": "…", "present": ["…"]}`.
+
+### Story shape — `scripts/story_dice.py`
+```bash
+python3 ${CLAUDE_SKILL_DIR}/scripts/story_dice.py roll                    # in the way, first trouble, at stake, first ally, ends on
+python3 ${CLAUDE_SKILL_DIR}/scripts/story_dice.py roll --only ally        # one line again, when it contradicts a player's words
+python3 ${CLAUDE_SKILL_DIR}/scripts/story_dice.py genres court-intrigue,competition   # two presets not matched, to offer the players
+python3 ${CLAUDE_SKILL_DIR}/scripts/story_dice.py words --prompt          # a prompt for any AI; `words --merge FILE` takes its answer
+```
+At `/dne new`, before the cast and the factions are made (steps 1c and 6b), for Braid and d20 alike. Each line is a pattern filled from the lists in `data/story/shape.json`. Nothing looks at other campaigns.
 
 ### Names — `scripts/random_name.py`
 ```bash

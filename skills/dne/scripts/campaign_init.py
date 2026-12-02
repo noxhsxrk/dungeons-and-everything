@@ -88,6 +88,9 @@ def warnings(seed) -> list:
             code, text = _run({**os.environ, "PYTHONIOENCODING": "utf-8"}, "name_registry.py", "check", str(n["name"]), "--json")
             if code:
                 out.append({"path": f"npcs[{i}].name", "warning": f"{n['name']!r} is already used: {text[:200]}"})
+            import random_name
+            if not random_name.rolled(("npc", "alias"), str(n["name"])):
+                out.append({"path": f"npcs[{i}].name", "warning": random_name.REMINDER.format(name=str(n["name"]), kind="npc")})
     return out
 
 

@@ -282,6 +282,9 @@ def main() -> None:
             )
             tag = " [HIDDEN]" if pl["hidden"] else ""
             print(f"Added place '{pl['name']}' at ({pl['x']}, {pl['y']}) [{pl['biome']}/{pl['kind']}]{tag}")
+            import random_name
+            if not random_name.rolled(("town", "venue", "land"), pl["name"]):
+                print(random_name.REMINDER.format(name=pl["name"], kind="town|venue|land"))
         elif args.cmd == "connect":
             e = connect_places(args.campaign, args.a, args.b, road=not args.trail, miles=args.miles)
             kind = "road" if e["road"] else "trail"

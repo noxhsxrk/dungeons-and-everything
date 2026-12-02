@@ -673,7 +673,8 @@ def _committed(db, turn_id: str) -> dict:
             continue
         intent = json.loads(a["intent"] or "{}")
         res = json.loads(a["result"] or "{}")
-        actions.append({"action_id": a["action_id"], "action": intent.get("action"), "actor": intent.get("actor")})
+        actions.append({"action_id": a["action_id"], "action": intent.get("action"), "actor": intent.get("actor"),
+                        **({"refused": str((res.get("data") or {})["error"])[:160]} if (res.get("data") or {}).get("error") else {})})
         for e in ((res.get("data") or {}).get("applied") or []) + [v.get("event_id") for v in res.get("visible_events") or []]:
             if e and e not in events:
                 events.append(e)

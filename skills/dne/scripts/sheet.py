@@ -222,7 +222,8 @@ def cmd_new(campaign: str, a) -> int:
     labels = [x.strip() for x in a.labels.split(";" if ";" in a.labels else ",") if x.strip()]   # ";" when a label has commas
     lo, hi = RULES["labels_at_start"]
     if not lo <= len(labels) <= hi:
-        print(f"sheet.py: a new character has {lo}-{hi} labels (got {len(labels)})", file=sys.stderr)
+        print(f"sheet.py: a new character has {lo}-{hi} labels (got {len(labels)}). A label that holds a comma "
+              '("IQ 1,000: ..."): put ";" between the labels instead', file=sys.stderr)
         return 1
     path = paths.find_campaign(campaign) / "characters" / f"{paths.norm_key(name)}.md"
     if path.exists():

@@ -315,6 +315,9 @@ def cmd_add(campaign: str, args) -> int:
     else:
         print(f"Created {name}: CR {worldkit.format_cr(key)}, HP {stats['hp']}, AC {stats['ac']}, attack +{stats['attack']} "
               f"({stats['damage']} damage), save DC {stats['dc']}.")
+    import random_name
+    if not random_name.rolled(("npc", "alias"), name):
+        print(random_name.REMINDER.format(name=name, kind="npc"))
     print(f"Now write every `<fill: …>` part of `## {name}` in {full}: "
           + ", ".join(dict.fromkeys(m.split(",")[0] for m in FILL.findall(entry))) + ".")
     return 0

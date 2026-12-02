@@ -252,6 +252,9 @@ def main(argv=None) -> int:
             out = pick(a.campaign, a.pc, rng)
             print(f"{a.pc} ({out['kind']}): {out['text']}" + ("  (already rolled this beat: the same answer. A new beat? Store its `choices` first)" if out.get("again") else ""))
             print(AFTER_PICK.format(pc=a.pc))
+            if out["kind"] == "flaw":
+                print("This one is trouble by nature: it costs something this beat. If no roll with real stakes "
+                      "comes of it, the scene makes them pay at once (a cost, a witness, a door closed).")
             asked = [e["beat"] for e in data["log"] if e["type"] == "oracle"]
             if out["beat"] - (asked[-1] if asked else 0) >= QUIET:
                 print(f"No oracle question for {out['beat'] - (asked[-1] if asked else 0)} beats. A fact nobody has "

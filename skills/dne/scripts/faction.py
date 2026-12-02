@@ -309,6 +309,9 @@ def main() -> None:
             f.update(goal=None, clock=6, goal_stat="influence", progress=0, rivals=[])
             facs[args.name] = f
             name = args.name
+            import random_name
+            if not random_name.rolled(("faction",), name):
+                print(random_name.REMINDER.format(name=name, kind="faction"))
             if data.get("last_turn") is None:   # the first turn comes a week after tracking starts
                 data["last_turn"] = _now(args.campaign)
         else:

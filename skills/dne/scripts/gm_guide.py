@@ -155,6 +155,7 @@ def session_start(campaign: str) -> list[str]:
                         "Before the opening scene, tell the players and ask what happened in it (fights won, levels, "
                         "items, pacts, people met); also use characters/*.md, xp-ledger.jsonl and session_tail.json. "
                         "Write the entry, and pin its lasting facts to state.md → ## Pinned Facts.")
+    steps[:0] = world_gaps(camp)
     if paths.session_flag(campaign, "theater", "off") == "on":
         steps.append(f"Theater mode is on: the user watches and dice play the PCs ({section_lines('SKILL-gm.md', 'Theater Mode')}). "
                      f"`{_py('theater.py')} -c {campaign} status`: choices already waiting are kept; a PC with none "
@@ -428,6 +429,28 @@ def _theater_asks(campaign: str) -> str:
     return " Theater: `theater.py pick --ask` chooses." if paths.session_flag(campaign, "theater", "off") == "on" else ""
 
 
+def world_gaps(camp) -> list:
+    """What creation skipped in world.md: the template never filled in, or (worlds made since 2.1.6) no Story Shape."""
+    try:
+        text = (camp / "world.md").read_text(encoding="utf-8")
+    except OSError:
+        return []
+    out = []
+    if "<the description the table gave" in text or "<the campaign in one sentence" in text:
+        out.append("world.md is still the blank template: creation skipped the world. Write it now from what the "
+                   "players said and what has been played (tone, premise, foundations, the settlement, the threat, the "
+                   "factions), before the next scene.")
+    try:
+        made = json.loads((camp / "dne-version.json").read_text(encoding="utf-8")).get("created_with") or ""
+        new = tuple(int(x) for x in re.findall(r"\d+", made)[:3]) >= (2, 1, 6)
+    except (OSError, ValueError):
+        new = False
+    if new and ("## Story Shape" not in text or "<the rolled line>" in text):
+        out.append(f"world.md has no Story Shape: `{_py('story_dice.py')} roll`, write its five lines under "
+                   "`## Story Shape`, and bend the opposition, the first ally and the next trouble to them.")
+    return out
+
+
 def turn_parts(campaign: str, count: bool = True, text: str = "", turn: "dict | None" = None) -> list:
     """Every (priority, line) the GM could be told with this player action, before the cap is applied.
 
@@ -455,6 +478,7 @@ def turn_parts(campaign: str, count: bool = True, text: str = "", turn: "dict | 
                                 "settled, close it: {\"action\": \"fight\", \"end\": \"<what settled it>\"}."))
     except Exception:
         pass
+    parts += [(DUE, gap) for gap in world_gaps(paths.find_campaign(campaign))]
     if paths.session_flag(campaign, "theater", "off") == "on":
         parts.append((DUE, f"Theater: nobody plays the PCs. Unless this message is `play: …` (from the display: `[Name]: play: …`), it means the next "
                            f"beat: `{_py('theater.py')} -c {campaign} pick --pc <PC>` prints the PC's action (a question "
