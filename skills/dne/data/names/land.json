@@ -1,0 +1,32 @@
+{
+  "thai": {
+    "patterns": {
+      "region": ["{reg}{feature}{mod}", "{reg}{feature}"],
+      "water": ["{wat}{feature}", "{wat}{feature}{mod}"],
+      "height": ["{hi}{feature}", "{hi}{feature}{mod}"],
+      "wild": ["{wi}{feature}", "{wi}{feature}{mod}"]
+    },
+    "words": {
+      "reg": ["แคว้น", "มณฑล", "หัวเมือง", "เมือง", "นคร", "แดน"],
+      "wat": ["แม่น้ำ", "คลอง", "ห้วย", "บึง", "หนอง", "ทะเล", "อ่าว", "ลำ", "น้ำตก", "วัง", "แก่ง"],
+      "hi": ["เขา", "ดอย", "ภู", "ผา", "เนิน", "ถ้ำ", "ช่องเขา", "หุบ"],
+      "wi": ["ป่า", "ดง", "ทุ่ง", "พรุ", "ไร่", "โคก"],
+      "feature": ["ตะเคียน", "มะขาม", "ไผ่", "จาก", "กระทุ่ม", "ช้าง", "เสือ", "ปลาไหล", "กระบือ", "แร้ง", "หิน", "ทราย", "เกลือ", "ยาง", "สะแก", "บอน", "แค", "พลับ", "กุ่ม", "ตาล", "ลาน", "หว้า", "งิ้ว", "ไทร", "มะเดื่อ", "จิก", "ข่อย", "แสม", "ลำพู", "เต่า", "กา", "นกยูง", "จระเข้", "ตะกวด", "หมี", "กวาง", "ดินสอ", "ปูน", "เหล็ก", "ทอง", "ถ่าน", "คราม", "ครั่ง"],
+      "mod": ["ใหญ่", "น้อย", "เหนือ", "ใต้", "เก่า", "ใหม่", "งาม", "โทน", "คู่", "หลวง", "แดง", "ขาว", "ยาว", "ลึก", "ตื้น", "แห้ง", "เอน", "สามยอด", "เจ็ดคด", "ร้อยเลี้ยว"]
+    }
+  },
+  "english": {
+    "patterns": {
+      "region": ["{t_a}{reg}"],
+      "water": ["River {t_a}", "{t_a} Water", "{t_a}mere"],
+      "height": ["{t_a} {hi}"],
+      "wild": ["{t_a}wood", "{t_a} {wi}"]
+    },
+    "words": {
+      "t_a": ["Alder", "Barrow", "Cold", "Dun", "Elm", "Fox", "Glen", "Hazel", "Iron", "Kings", "Lang", "Mill", "Nether", "Otter", "Pike", "Quarry", "Red", "Salt", "Thistle", "Wether", "Yew", "Black", "Clay", "Dry", "East", "Fair", "Gos", "High", "Kirk", "Lyn", "Marsh", "Rush", "Stan", "Wick", "Wool", "Bram", "Cress"],
+      "reg": ["shire", "land", "march", "mark", "reach", "wold", "weald"],
+      "hi": ["Fell", "Tor", "Pike", "Edge", "Down", "Scar", "Knoll", "Law"],
+      "wi": ["Forest", "Moor", "Fen", "Heath", "Marsh", "Chase"]
+    }
+  }
+}

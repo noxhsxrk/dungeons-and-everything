@@ -1,0 +1,296 @@
+{
+  "thai": {
+    "patterns": {
+      "man": ["{m_a}{m_b} {fam_a}{fam_b}"],
+      "woman": ["{f_a}{f_b} {fam_a}{fam_b}"],
+      "elder": ["{old_a}{old_b} {fam_a}{fam_b}"],
+      "nick": ["{nick}"]
+    },
+    "words": {
+      "m_a": ["ธน", "กิตติ", "ณัฐ", "ภูมิ", "ศุภ", "วร", "ชัย", "พงศ์", "อนุ", "ปิย", "สิทธิ", "วีร", "เอก", "ธีร", "ชาญ", "อดิ", "นพ", "สุร", "ชาติ", "ทรง", "บุญ", "รัฐ", "วิ", "ศักดิ์", "อภิ", "อรรถ", "จักร", "เกียรติ", "คม", "ชน", "ดนุ", "ทิน", "ธวัช", "นันท", "พีร", "ภาณุ", "มน", "ยุทธ", "รณ", "ฤทธิ", "วุฒิ", "ศิว", "สิร", "อิทธิ", "เมธ", "ไกร", "กฤษ", "จิร", "ชล", "ตฤณ", "เทพ", "ปฏิ", "ปัณณ", "พชร", "ภาส", "รัช", "วัช", "สรร", "อัคร"],
+      "m_b": ["พล", "วัฒน์", "ชัย", "เดช", "กร", "ภัทร", "พงศ์", "ศักดิ์", "วิทย์", "ภพ", "ธร", "กิจ", "ยศ", "รัตน์", "ทัศน์", "วุฒิ", "ฤทธิ์", "นันท์", "เชษฐ์", "พันธ์", "ชาติ", "วิชญ์", "ดล", "กานต์", "ภูมิ", "เมธ", "สิทธิ์", "ณรงค์", "พิชญ์", "เทพ", "โรจน์", "เกียรติ", "ชนะ", "ทรัพย์", "ศิลป์", "วีร์", "คุณ", "ธรรม", "ไชย", "พัฒน์", "ชิต", "ดนัย", "ทิวา", "นาถ", "บดี", "พร", "ภาคย์", "มงคล", "รักษ์", "วรรธน์", "สรรค์", "อนันต์"],
+      "f_a": ["พิมพ์", "กมล", "ชนิ", "ณัฐ", "ศิริ", "วรร", "สุ", "กัญญา", "ปวีณ", "ธิดา", "จันทร์", "นภา", "พร", "รัตน", "อร", "ดารา", "มณี", "ลลิ", "วิไล", "สาย", "เพ็ญ", "บุษ", "ปาณิ", "ชุติ", "เกศ", "ขวัญ", "จิต", "ทิพย์", "นิ", "ปิย", "ภัทร", "รุ่ง", "วิมล", "ศศิ", "สุภา", "อัญ", "อุษา", "เบญจ", "แก้ว", "ชล", "ธัญ", "นันท", "ปัณ", "พัช", "ภิญ", "มน", "ยุพ", "รวิ", "กุล", "จารุ", "ชญา", "ฐิติ", "ณิชา", "ทักษ", "นวล", "ปรียา"],
+      "f_b": ["ชนก", "รัตน์", "พร", "ลักษณ์", "วรรณ", "นันท์", "ภา", "มาศ", "ทิพย์", "นุช", "ดา", "กานต์", "ญา", "ฤดี", "วดี", "ศรี", "กัญญ์", "มณี", "จิต", "ธิดา", "นาถ", "พักตร์", "เพ็ญ", "รำไพ", "ลดา", "สินี", "อร", "ธร", "ภรณ์", "กุล", "นิตย์", "พิมพ์", "มาลย์", "ยา", "รส", "วิไล", "สิริ", "อาภา", "ฉาย", "แข", "กร", "จันทร์", "ชไม", "ดาว", "ทอง", "นารี", "ประภา", "ผกา", "พรรณ", "ภัสร์", "มาลี", "รักษ์", "วลัย", "สุดา"],
+      "old_a": ["สม", "บุญ", "ทอง", "คำ"],
+      "old_b": ["ชาย", "ศักดิ์", "หมาย", "ปอง", "ศรี", "ใจ", "มี", "มา", "เลิศ", "ชู", "ส่ง", "เรือน", "ช่วย", "เกิด", "ยืน", "ดี", "ใบ", "สุข", "พูน", "ปัน", "แสน", "มูล", "รวย", "หวัง", "นึก", "คิด", "พร", "ชัย", "เพ็ชร", "หล้า", "จันทร์", "สี", "แดง", "อยู่", "คง", "ทวี", "ยัง", "รอด", "เติม", "ล้วน"],
+      "fam_a": ["ศรี", "สุข", "ทอง", "แก้ว", "บุญ", "วงศ์", "จันทร์", "รัตน", "ศิริ", "เจริญ", "พิทักษ์", "อินทร", "ชัย", "ธรรม", "นิล", "พรหม", "มณี", "รุ่ง", "วัฒน", "สุวรรณ", "เพชร", "แสง", "ใจ", "คำ", "ดวง", "ทรัพย์", "นาค", "ประเสริฐ", "พึ่ง", "มั่น", "ยิ่ง", "ราช", "ลือ", "วิเศษ", "สาย", "หอม", "อ่อน", "อุดม", "เกษม", "โชติ", "กาญจน", "กิตติ", "คง", "จิตร", "ชื่น", "ไชย", "ตั้ง", "เทียน", "นาม", "บัว", "ปาน", "ผ่อง", "พูล", "ภู่", "มา", "ยอด", "เรือง", "ลิ้ม", "วัน", "แสน"],
+      "fam_b": ["สวัสดิ์", "ประเสริฐ", "เจริญ", "มงคล", "วงศ์", "กุล", "พันธ์", "ศักดิ์", "สกุล", "ไพศาล", "วัฒนา", "รัตน์", "ทรัพย์", "ศรี", "สุข", "ชัย", "เดช", "ธรรม", "ประดิษฐ์", "พิทักษ์", "เรือง", "โรจน์", "วิไล", "สมบัติ", "สว่าง", "อนันต์", "อุดม", "เกษม", "โชค", "กิจ", "คุณ", "งาม", "จินดา", "ดี", "ทวี", "นุกูล", "บำรุง", "ประทีป", "ผล", "พานิช", "ภักดี", "มณี", "ยืนยง", "รักษ์", "ฤทธิ์", "วงษา", "สถิตย์", "สุวรรณ", "หิรัญ", "อารีย์", "กระจ่าง", "ขจร", "คำ", "ชูชีพ", "ตระกูล", "ทอง", "นิยม", "ประสาท"],
+      "nick": ["ต้น", "ฝน", "เอก", "นุ่น", "บอส", "แป้ง", "โอ๊ต", "มิ้นท์", "ก้อง", "ปอ", "เต้", "ฟ้า", "กาย", "ขิง", "ข้าว", "ไข่มุก", "จ๋า", "เจ", "ชมพู่", "ซัน", "ดิว", "ตาล", "ทราย", "น้ำ", "นนท์", "บีม", "เบล", "ปาล์ม", "ปลา", "ป๊อป", "ฝ้าย", "พลอย", "ภู", "มด", "เมฆ", "ยีนส์", "หยก", "ลูกตาล", "วิน", "ส้ม", "หมอก", "อุ้ม", "ไอซ์", "โอม", "กล้า", "คิว", "แจ็ค", "ต่าย", "เติ้ล", "ไทม์", "เนย", "บัว", "ใบเตย", "ปุ้ย", "แพร", "ฟิล์ม", "ม่อน", "เม่น", "โย", "หลิว", "อาร์ม", "เอิร์ธ", "โอ", "ตี๋", "หมวย", "เฮง", "จุ๊บ", "แต้ว", "กุ้ง", "ปู", "หนึ่ง", "สอง", "แบงค์", "มาร์ค", "กัน", "ออม", "ขวด", "ถั่ว", "เป้", "มะปราง", "ลูกหว้า"]
+    }
+  },
+  "english": {
+    "patterns": {
+      "man": ["{m} {fam_a}{fam_b}"],
+      "woman": ["{f} {fam_a}{fam_b}"]
+    },
+    "words": {
+      "m": ["Abel", "Amos", "Barnaby", "Caleb", "Cecil", "Dermot", "Edmund", "Elias", "Fergus", "Gideon", "Hale", "Horace", "Ivor", "Jasper", "Jonas", "Lemuel", "Linus", "Magnus", "Miles", "Ned", "Niall", "Orson", "Otis", "Percy", "Quentin", "Reuben", "Rufus", "Silas", "Simeon", "Tobias", "Ulric", "Vernon", "Walt", "Wendell", "Wilbur", "Amory", "Basil", "Clement", "Dunstan", "Ezra"],
+      "f": ["Ada", "Agnes", "Beatrix", "Blythe", "Cora", "Dinah", "Edith", "Elspeth", "Esme", "Flora", "Greta", "Hattie", "Hester", "Ida", "Imogen", "Josephine", "Juno", "Lenore", "Lottie", "Mabel", "Marian", "Minna", "Nell", "Odette", "Opal", "Petra", "Philippa", "Prudence", "Rhoda", "Rosalind", "Sybil", "Tabitha", "Thea", "Una", "Verity", "Viola", "Willa", "Winifred", "Zelda", "Constance"],
+      "fam_a": ["Ash", "Black", "Wood", "Hart", "Stone", "Mill", "Brook", "Fair", "Good", "Green", "Hall", "King", "Long", "Marsh", "North", "Oak", "Pen", "Red", "Rose", "Sand", "Thorn", "Under", "West", "White", "Win", "Wolf", "Yar", "Crow", "Dun", "East", "Fen", "Gold", "Had", "Kirk", "Lang", "Mer", "Nor", "Rad", "Shel", "Whit"],
+      "fam_b": ["ford", "wood", "ley", "ton", "field", "well", "man", "worth", "by", "ham", "brook", "stone", "more", "cott", "dale", "den", "grove", "hurst", "lock", "mont", "ridge", "shaw", "wick", "win", "bury", "croft", "gate", "land", "low", "mere"]
+    }
+  },
+  "fantasy": {
+    "patterns": {
+      "any": ["{a}{b}", "{a}{b} {e_a}{e_b}"]
+    },
+    "words": {
+      "a": ["Ael", "Bran", "Cor", "Dae", "Eld", "Fen", "Gar", "Hal", "Ith", "Jor", "Kael", "Lor", "Mor", "Nym", "Or", "Per", "Quil", "Rhy", "Sel", "Tor", "Ul", "Vey", "Wyn", "Xan", "Yr", "Zeph", "Ash", "Bel", "Cyr", "Dor", "Ery", "Fal", "Gwyn", "Hes", "Il", "Jas", "Kor", "Lys", "Mael", "Ner"],
+      "b": ["a", "an", "ar", "as", "eth", "ia", "iel", "in", "ion", "is", "ith", "or", "os", "ra", "ric", "wen", "yn", "ys", "dor", "mir", "nor", "rak", "van", "veth", "zar", "lin", "mar", "ras", "thos", "und"],
+      "e_a": ["Barley", "Copper", "Kettle", "Marsh", "Thimble", "Wick", "Pebble", "Sorrel", "Tallow", "Flint", "Hollow", "Bracken", "Candle", "Gander", "Larch", "Moss", "Nettle", "Oat", "Quill", "Rook", "Salt", "Tansy", "Vetch", "Wren", "Yarrow"],
+      "e_b": ["wright", "foot", "hand", "bottom", "brook", "mantle", "whistle", "barrow", "fellow", "burr", "comb", "down", "fern", "garth", "heath", "knoll", "lock", "mead", "thwaite"]
+    }
+  },
+  "elf": {
+    "patterns": {
+      "man": ["{e_a}{e_m} {e_fa}{e_fb}"],
+      "woman": ["{e_a}{e_f} {e_fa}{e_fb}"]
+    },
+    "words": {
+      "e_a": ["Ael", "Cael", "Eli", "Fae", "Gala", "Ith", "Lia", "Mir", "Nae", "Quel", "Rill", "Sil", "Thal", "Vae", "Ari", "Ber", "Cor", "Dae", "Elan", "Fin", "Hal", "Ily", "Lor", "Nym", "Syl", "Tha", "Ume", "Vel", "Yll", "Aer"],
+      "e_m": ["dor", "rion", "las", "thir", "ndil", "ran", "var", "mir", "lor", "nor", "ric", "thas", "vyr", "len", "dras"],
+      "e_f": ["wen", "riel", "la", "thra", "nna", "syl", "ra", "lith", "vyn", "eth", "ria", "sha", "lune", "mae", "wyn"],
+      "e_fa": ["Moon", "Silver", "Star", "Dawn", "Leaf", "Rain", "Swift", "Bright", "Green", "Summer", "Willow", "Mist", "River", "Wind", "Sun", "Thistle", "Amber", "Birch", "Fern", "Glade"],
+      "e_fb": ["song", "brook", "flower", "fall", "water", "bough", "bloom", "runner", "weaver", "singer", "strider", "gleam", "petal", "bower", "spring"]
+    }
+  },
+  "dwarf": {
+    "patterns": {
+      "man": ["{d_a}{d_m} {d_fa}{d_fb}"],
+      "woman": ["{d_a}{d_f} {d_fa}{d_fb}"]
+    },
+    "words": {
+      "d_a": ["Bal", "Bor", "Dol", "Dur", "Gim", "Grim", "Har", "Kil", "Mor", "Nor", "Thor", "Thra", "Ul", "Bram", "Dag", "Fro", "Gar", "Hul", "Kaz", "Rag", "Stor", "Tor", "Vond", "Brun", "Dwal"],
+      "d_m": ["in", "grim", "rak", "dan", "gar", "mund", "nar", "ok", "rik", "vald", "bur", "drin", "gan", "lin", "mir"],
+      "d_f": ["a", "hild", "dis", "ra", "na", "ga", "ryn", "la", "da", "vi", "runn", "ja"],
+      "d_fa": ["Iron", "Stone", "Copper", "Anvil", "Granite", "Hammer", "Flint", "Coal", "Bronze", "Deep", "Forge", "Ember", "Slate", "Barrel", "Oak", "Rune", "Steel", "Boulder", "Ash", "Keg"],
+      "d_fb": ["beard", "fist", "hand", "brow", "helm", "foot", "back", "shield", "heart", "delver", "forger", "breaker", "binder", "keeper"]
+    }
+  },
+  "orc": {
+    "patterns": {
+      "any": ["{o_a}{o_b}", "{o_a}{o_b} {o_ea}{o_eb}"]
+    },
+    "words": {
+      "o_a": ["Gor", "Mug", "Ur", "Sha", "Brak", "Dur", "Gash", "Krag", "Lug", "Naz", "Og", "Rok", "Thok", "Ug", "Vor", "Zug", "Bol", "Grom", "Hak", "Mor", "Skar", "Dro", "Gul", "Yar", "Azk"],
+      "o_b": ["ak", "ash", "bag", "dush", "gar", "ghul", "lok", "mak", "nak", "rag", "rim", "rot", "thak", "uk", "zog"],
+      "o_ea": ["Bone", "Tusk", "Iron", "Stone", "Mud", "Ox", "Boar", "Thunder", "Red", "Ash", "Wolf", "Bear", "Flint", "Mountain", "Drum"],
+      "o_eb": ["crusher", "splitter", "chewer", "biter", "walker", "caller", "breaker", "carver", "drummer", "hauler"]
+    }
+  },
+  "halfling": {
+    "patterns": {
+      "man": ["{h_m} {h_fa}{h_fb}"],
+      "woman": ["{h_f} {h_fa}{h_fb}"]
+    },
+    "words": {
+      "h_m": ["Alton", "Bingo", "Cade", "Corrin", "Eldon", "Finnan", "Garret", "Hob", "Jasper", "Lyle", "Merric", "Milo", "Ned", "Osborn", "Perrin", "Reed", "Roscoe", "Tobold", "Wellby", "Wilcome"],
+      "h_f": ["Andry", "Bree", "Callie", "Cora", "Dee", "Euphemia", "Jillian", "Kithri", "Lavinia", "Lidda", "Merla", "Nedda", "Paela", "Portia", "Rosie", "Seraphina", "Shaena", "Trym", "Vani", "Verna"],
+      "h_fa": ["Apple", "Barley", "Bramble", "Butter", "Clover", "Good", "Green", "High", "Honey", "Hill", "Tea", "Thistle", "Under", "Warm", "Wheat", "Brush", "Tall", "Mead", "Pip", "Nettle"],
+      "h_fb": ["barrel", "bottom", "burrow", "foot", "gather", "hand", "hollow", "kettle", "leaf", "meadow", "pot", "root", "top", "wick", "down"]
+    }
+  },
+  "gnome": {
+    "patterns": {
+      "any": ["{g_a}{g_b} {g_fa}{g_fb}"]
+    },
+    "words": {
+      "g_a": ["Bim", "Dim", "Fiz", "Gim", "Nim", "Zook", "Bod", "Wren", "Tink", "Pim", "Quib", "Nack", "Zan", "Fonk", "Ell", "Orr", "Dabb", "Jeb", "Kell", "Roon"],
+      "g_b": ["ble", "bo", "dle", "kin", "nik", "wick", "zle", "bin", "pen", "ret", "lo", "mip"],
+      "g_fa": ["Cog", "Sprocket", "Fizzle", "Tinker", "Glim", "Copper", "Spark", "Nimble", "Whistle", "Button", "Gear", "Bobbin", "Twist", "Wobble", "Thimble"],
+      "g_fb": ["spanner", "bolt", "wick", "gadget", "spring", "twist", "whirl", "nozzle", "crank", "tumble", "pocket", "lock"]
+    }
+  },
+  "goblin": {
+    "patterns": {
+      "any": ["{gb_a}{gb_b}"]
+    },
+    "words": {
+      "gb_a": ["Snik", "Grib", "Zat", "Mog", "Rik", "Nub", "Skab", "Vex", "Yik", "Drib", "Glob", "Krak", "Pib", "Snag", "Tug", "Wiz", "Blik", "Frak", "Gnash", "Hob"],
+      "gb_b": ["nik", "let", "zo", "ble", "gut", "nose", "tooth", "wart", "snot", "ear", "rat"]
+    }
+  },
+  "dragonborn": {
+    "patterns": {
+      "any": ["{dr_a}{dr_b} {dr_ca}{dr_cb}"]
+    },
+    "words": {
+      "dr_a": ["Arj", "Bal", "Bhar", "Don", "Ghesh", "Hesk", "Krix", "Med", "Nad", "Pand", "Rhog", "Shed", "Tar", "Tor", "Bir", "Dar", "Fari", "Har", "Jher", "Kav", "Mish", "Nal", "Perr", "Sor", "Thav"],
+      "dr_b": ["han", "asar", "ash", "aar", "in", "an", "rash", "arr", "jed", "ar", "inn", "mar", "ah", "een", "ra", "ann", "ik", "oth", "ux"],
+      "dr_ca": ["Kesh", "Vorn", "Thurr", "Dral", "Myr", "Ophar", "Shend", "Tarn", "Yarr", "Kimb", "Nemm", "Dael"],
+      "dr_cb": ["athur", "endrian", "imolik", "ixius", "uroth", "andar", "eliath", "oshan", "irev", "ylon"]
+    }
+  },
+  "tiefling": {
+    "patterns": {
+      "any": ["{t_a}{t_b}", "{t_a}{t_b}", "{virtue}"]
+    },
+    "words": {
+      "t_a": ["Ak", "Am", "Bar", "Dam", "Ek", "Kai", "Leu", "Mel", "Mor", "Pel", "Skam", "Ther", "Bry", "Kal", "Ne", "Ori", "Phe", "Rie", "Val", "Zar"],
+      "t_b": ["menos", "non", "akas", "akos", "emon", "ron", "cis", "ech", "thos", "aios", "ander", "seis", "ista", "lista", "meia", "anna", "laia", "ta", "eria", "ra"],
+      "virtue": ["Candor", "Errand", "Mercy", "Patience", "Tally", "Vesper", "Harbor", "Ember", "Solace", "Quarrel", "Lantern", "Promise", "Riddle", "Thrift", "Verdict"]
+    }
+  },
+  "japanese": {
+    "patterns": {
+      "man": ["{jf_a}{jf_b} {jm_a}{jm_b}"],
+      "woman": ["{jf_a}{jf_b} {jw_a}{jw_b}"]
+    },
+    "words": {
+      "jf_a": ["Yama", "Kawa", "Tana", "Naka", "Mori", "Ishi", "Matsu", "Take", "Fuji", "Hashi", "Kita", "Nishi", "Miya", "Oka", "Saka", "Shima", "Ue", "Yoshi", "Sugi", "Hara", "Ao", "Kuro", "Ko", "Taka", "Aki"],
+      "jf_b": ["moto", "guchi", "mura", "da", "kawa", "ta", "no", "zaki", "shita", "bayashi", "i", "yama", "saki", "numa", "hara", "gawa", "oka", "sawa", "be", "ki"],
+      "jm_a": ["Haru", "Kazu", "Taka", "Masa", "Hiro", "Yoshi", "Nobu", "Ken", "Shin", "Dai", "Ryo", "Sho", "Yu", "Kei", "Aki", "Tomo", "Nao", "Tatsu", "Sei", "Kou"],
+      "jm_b": ["to", "ki", "o", "ya", "hiko", "nori", "suke", "ta", "ichi", "ji", "shi", "maru", "hei"],
+      "jw_a": ["Haru", "Yuki", "Aki", "Nao", "Mi", "Sachi", "Tomo", "Chi", "Kazu", "Ai", "Mai", "Rei", "Sa", "Yu", "Emi", "Kei", "Nana", "Hana", "Aya", "Mio"],
+      "jw_b": ["ko", "mi", "ka", "na", "e", "yo", "ho", "ri", "ne", "ha"]
+    }
+  },
+  "chinese": {
+    "patterns": {
+      "man": ["{c_s} {c_a}{c_b}"],
+      "woman": ["{c_s} {c_fa}{c_fb}"]
+    },
+    "words": {
+      "c_s": ["Li", "Wang", "Zhang", "Liu", "Chen", "Yang", "Zhao", "Huang", "Zhou", "Wu", "Xu", "Sun", "Hu", "Zhu", "Gao", "Lin", "He", "Guo", "Ma", "Luo", "Liang", "Song", "Zheng", "Xie", "Han", "Tang", "Feng", "Yu", "Dong", "Xiao"],
+      "c_a": ["Wei", "Jian", "Ming", "Zhi", "Guo", "Hong", "Jun", "Yong", "Shi", "De", "Chang", "Hao", "Bo", "Cheng", "Tian", "Wen", "Xin", "Yi", "Zhen", "Kang"],
+      "c_b": ["ming", "hua", "qiang", "jun", "feng", "lei", "bin", "long", "sheng", "ping", "dong", "yuan", "hai", "ran", "yu"],
+      "c_fa": ["Xiao", "Mei", "Li", "Yu", "Hui", "Jing", "Xue", "Lan", "Qing", "Fang", "Ya", "Shu", "Yan", "Pei", "Ai", "Zi", "Yun", "Chun", "Rui", "Wan"],
+      "c_fb": ["lan", "hua", "fen", "ying", "juan", "xia", "mei", "ling", "yan", "qin", "rong", "zhen", "yue", "ning"]
+    }
+  },
+  "korean": {
+    "patterns": {
+      "any": ["{k_s} {k_a}{k_b}"]
+    },
+    "words": {
+      "k_s": ["Kim", "Lee", "Park", "Choi", "Jung", "Kang", "Cho", "Yoon", "Jang", "Lim", "Han", "Oh", "Seo", "Shin", "Kwon", "Hwang", "Ahn", "Song", "Ryu", "Hong", "Moon", "Yang", "Bae", "Baek", "Heo", "Nam", "Noh", "Ha", "Kwak", "Sung"],
+      "k_a": ["Min", "Ji", "Seo", "Ha", "Do", "Ye", "Su", "Hyun", "Jae", "Eun", "Young", "Sang", "Dong", "Kyung", "Tae", "Yu", "Joon", "Chan", "Bo", "Na"],
+      "k_b": ["jun", "woo", "ho", "hyun", "seok", "won", "bin", "hee", "ah", "rin", "young", "soo", "kyu", "hoon", "mi"]
+    }
+  },
+  "norse": {
+    "patterns": {
+      "man": ["{n_a}{n_m} {n_a}{n_m}sson"],
+      "woman": ["{n_a}{n_f} {n_a}{n_m}sdottir"]
+    },
+    "words": {
+      "n_a": ["Thor", "Sig", "Gun", "Ulf", "Hall", "Ein", "Rag", "Stein", "As", "Ketil", "Grim", "Arn", "Bryn", "Eld", "Frey", "Har", "Ing", "Odd", "Tor", "Val", "Vig", "Yng", "Hrod", "Skar", "Dag"],
+      "n_m": ["vald", "mund", "ar", "geir", "stein", "bjorn", "leif", "grim", "ulf", "kel", "finn", "brand", "rik", "ir", "var"],
+      "n_f": ["rid", "hild", "dis", "gerd", "run", "a", "unn", "ny", "borg", "laug", "frid", "veig"]
+    }
+  },
+  "arabic": {
+    "patterns": {
+      "man": ["{ar_m} ibn {ar_m} al-{ar_n}", "{ar_m} al-{ar_n}"],
+      "woman": ["{ar_f} bint {ar_m} al-{ar_n}", "{ar_f} al-{ar_n}"]
+    },
+    "words": {
+      "ar_m": ["Amir", "Basim", "Dawud", "Faris", "Ghazi", "Hakim", "Idris", "Jabir", "Karim", "Latif", "Mansur", "Nasir", "Omar", "Qasim", "Rashid", "Salim", "Tariq", "Usama", "Walid", "Yusuf", "Zahir", "Harun", "Jamal", "Khalid", "Munir"],
+      "ar_f": ["Amal", "Basma", "Dalia", "Farah", "Ghada", "Hala", "Iman", "Jamila", "Karima", "Layla", "Maryam", "Nadia", "Rania", "Salma", "Tahira", "Wafa", "Yasmin", "Zahra", "Hind", "Lubna", "Nour", "Samira", "Thurayya", "Widad", "Zaynab"],
+      "ar_n": ["Halabi", "Basri", "Tunisi", "Andalusi", "Najjar", "Haddad", "Khayyat", "Sabbagh", "Attar", "Rashidi", "Mansuri", "Qurashi", "Dimashqi", "Maghribi", "Fasi", "Khatib", "Warraq", "Sayigh", "Bazzaz", "Tabib"]
+    }
+  },
+  "latin": {
+    "patterns": {
+      "man": ["{la_p} {la_n}ius {la_c}"],
+      "woman": ["{la_n}ia {la_cf}"]
+    },
+    "words": {
+      "la_p": ["Aulus", "Gaius", "Lucius", "Marcus", "Publius", "Quintus", "Titus", "Decimus", "Gnaeus", "Servius", "Sextus", "Manius", "Numerius", "Spurius", "Tiberius"],
+      "la_n": ["Aurel", "Cael", "Corn", "Fab", "Flav", "Hort", "Jun", "Liv", "Marc", "Oct", "Pomp", "Serv", "Tull", "Val", "Verg", "Claud", "Domit", "Lucret", "Petron", "Vitell"],
+      "la_c": ["Agrippa", "Balbus", "Cato", "Celer", "Crispus", "Felix", "Florus", "Gallus", "Lentulus", "Macer", "Naso", "Niger", "Pius", "Rufus", "Sabinus", "Scaeva", "Severus", "Strabo", "Varro", "Vitalis"],
+      "la_cf": ["Major", "Minor", "Prima", "Secunda", "Tertia", "Rufina", "Sabina", "Severa", "Felicitas", "Marcella", "Priscilla", "Fausta", "Flora", "Crispina", "Galla"]
+    }
+  },
+  "slavic": {
+    "patterns": {
+      "man": ["{sl_m} {sl_f}{sl_e}"],
+      "woman": ["{sl_w} {sl_f}{sl_ef}"]
+    },
+    "words": {
+      "sl_m": ["Bogdan", "Dmitri", "Fyodor", "Grigor", "Ilya", "Kazimir", "Lev", "Miro", "Nikolai", "Oleg", "Pavel", "Radek", "Stanislav", "Timur", "Vadim", "Yaro", "Zoran", "Borys", "Dragan", "Jarek"],
+      "sl_w": ["Anya", "Bozena", "Daria", "Elena", "Galina", "Irina", "Katya", "Lada", "Milena", "Nadia", "Olga", "Polina", "Rada", "Svetlana", "Tamara", "Vera", "Yana", "Zora", "Zofia", "Ludmila"],
+      "sl_f": ["Volk", "Koval", "Petr", "Melnik", "Sokol", "Zelen", "Bel", "Chern", "Lebed", "Orl", "Vran", "Kuzn", "Gorsk", "Dub", "Kalin", "Rybak", "Sadov", "Step", "Zim", "Moroz"],
+      "sl_e": ["ov", "ev", "in", "sky", "enko"],
+      "sl_ef": ["ova", "eva", "ina", "ska", "enko"]
+    }
+  },
+  "french": {
+    "patterns": {
+      "man": ["{fr_m} {fr_s}"],
+      "woman": ["{fr_f} {fr_s}"]
+    },
+    "words": {
+      "fr_m": ["Alain", "Bastien", "Cyprien", "Désiré", "Étienne", "Fabrice", "Gaspard", "Honoré", "Isidore", "Jules", "Léandre", "Marcel", "Noël", "Octave", "Pascal", "Quentin", "Rémi", "Sylvain", "Théo", "Yves"],
+      "fr_f": ["Adèle", "Blanche", "Clémence", "Delphine", "Élodie", "Fanny", "Geneviève", "Hortense", "Inès", "Joséphine", "Léonie", "Margaux", "Ninon", "Odile", "Perrine", "Rosalie", "Solange", "Thérèse", "Violette", "Yvonne"],
+      "fr_s": ["Beaumont", "Carpentier", "Delacroix", "Fontaine", "Garnier", "Lambert", "Marchand", "Mercier", "Moreau", "Perrin", "Renard", "Rousseau", "Tessier", "Vasseur", "Boucher", "Chevalier", "Dufour", "Lefèvre", "Meunier", "Poirier", "Charpentier", "Faucher", "Girard", "Jourdain", "Leclerc"]
+    }
+  },
+  "spanish": {
+    "patterns": {
+      "man": ["{sp_m} {sp_s} {sp_s}"],
+      "woman": ["{sp_f} {sp_s} {sp_s}"]
+    },
+    "words": {
+      "sp_m": ["Alonso", "Benito", "Cristóbal", "Domingo", "Esteban", "Fermín", "Gonzalo", "Hernán", "Ignacio", "Joaquín", "Leandro", "Mateo", "Nicanor", "Octavio", "Pascual", "Ramiro", "Salvador", "Tomás", "Ulises", "Vicente"],
+      "sp_f": ["Adela", "Beatriz", "Carmen", "Dolores", "Esperanza", "Felisa", "Graciela", "Herminia", "Inés", "Jacinta", "Leonor", "Marisol", "Nieves", "Olalla", "Paloma", "Remedios", "Soledad", "Teresa", "Ximena", "Yolanda"],
+      "sp_s": ["Aguilar", "Bermejo", "Cabrera", "Delgado", "Escobar", "Fuentes", "Gallego", "Herrero", "Ibáñez", "Jurado", "Lozano", "Molina", "Navarro", "Ortega", "Pastor", "Quintero", "Robles", "Sandoval", "Trujillo", "Vargas", "Zamora", "Cordero", "Montoya", "Peralta", "Salazar"]
+    }
+  },
+  "german": {
+    "patterns": {
+      "man": ["{de_m} {de_sa}{de_sb}"],
+      "woman": ["{de_f} {de_sa}{de_sb}"]
+    },
+    "words": {
+      "de_m": ["Albrecht", "Bruno", "Conrad", "Dietrich", "Emil", "Friedrich", "Gustav", "Heinrich", "Jakob", "Karl", "Lorenz", "Matthias", "Otto", "Reinhard", "Stefan", "Ulrich", "Volker", "Werner", "Anselm", "Ludwig"],
+      "de_f": ["Agathe", "Brigitte", "Clara", "Dorothea", "Elke", "Frieda", "Gertrud", "Hedwig", "Ilse", "Johanna", "Katrin", "Liesel", "Margarete", "Ottilie", "Renate", "Sieglinde", "Trude", "Ursula", "Wilhelmine", "Annelie"],
+      "de_sa": ["Stein", "Berg", "Wald", "Eich", "Hof", "Rosen", "Schön", "Hart", "Licht", "Linden", "Gold", "Kirch", "Neu", "Alt", "Grün", "Weiss", "Braun", "Feld", "Bach", "Winter"],
+      "de_sb": ["mann", "bauer", "meier", "berg", "feld", "hoff", "thal", "bach", "stein", "wald", "brück", "horst"]
+    }
+  },
+  "celtic": {
+    "patterns": {
+      "man": ["{ce_m} {ce_p}{ce_s}"],
+      "woman": ["{ce_f} {ce_p}{ce_s}"]
+    },
+    "words": {
+      "ce_m": ["Aidan", "Bran", "Cathal", "Declan", "Eoin", "Fergal", "Gareth", "Hywel", "Iestyn", "Kieran", "Lorcan", "Madoc", "Niall", "Oisin", "Padraig", "Rhys", "Seamus", "Tadhg", "Emrys", "Cormac"],
+      "ce_f": ["Aoife", "Brigid", "Carys", "Deirdre", "Eilis", "Fionnuala", "Gwen", "Isolde", "Maeve", "Niamh", "Orla", "Rhiannon", "Saoirse", "Sian", "Una", "Bronagh", "Catrin", "Grainne", "Mairead", "Nesta"],
+      "ce_p": ["Mac", "O'", "Mc", "Fitz", "Kil"],
+      "ce_s": ["Brannagh", "Callan", "Donnell", "Fallon", "Garvan", "Hanlon", "Kerrigan", "Lorcan", "Madigan", "Nolan", "Quillan", "Rafferty", "Sullivan", "Tiernan", "Dermot", "Conall", "Farrell", "Brennan", "Corrigan", "Darragh"]
+    }
+  },
+  "indian": {
+    "patterns": {
+      "man": ["{in_m} {in_s}"],
+      "woman": ["{in_f} {in_s}"]
+    },
+    "words": {
+      "in_m": ["Aarav", "Bhaskar", "Chetan", "Devendra", "Eshan", "Gaurav", "Harish", "Ishaan", "Jayant", "Kiran", "Lokesh", "Manoj", "Naveen", "Omkar", "Pranav", "Rajiv", "Sandeep", "Tarun", "Uday", "Vikram"],
+      "in_f": ["Aditi", "Bhavna", "Chitra", "Deepika", "Esha", "Gauri", "Indira", "Jyoti", "Kavita", "Lata", "Meera", "Nandini", "Pallavi", "Radhika", "Sunita", "Tara", "Uma", "Vasudha", "Yamini", "Zoya"],
+      "in_s": ["Agarwal", "Banerjee", "Chatterjee", "Desai", "Fernandes", "Gupta", "Iyer", "Joshi", "Kulkarni", "Mehta", "Nair", "Pillai", "Rao", "Sharma", "Trivedi", "Verma", "Bhatt", "Chaudhary", "Dutta", "Menon", "Reddy", "Sinha", "Thakur", "Kapoor", "Malhotra"]
+    }
+  },
+  "greek": {
+    "patterns": {
+      "man": ["{gr_a}{gr_m}"],
+      "woman": ["{gr_a}{gr_f}"]
+    },
+    "words": {
+      "gr_a": ["Nik", "Alex", "Dem", "Kall", "Phil", "Arist", "Eu", "Lys", "Theo", "Xen", "Her", "Hipp", "Kle", "Pol", "Sophr", "Tim", "Andr", "Ant", "Dio", "Mel"],
+      "gr_m": ["andros", "okles", "odoros", "ias", "ippos", "on", "ion", "aios", "enes", "arkhos", "omakhos", "ides"],
+      "gr_f": ["andra", "okleia", "odora", "ia", "ippe", "one", "ione", "aia", "arete", "omakhe", "ida", "istrate"]
+    }
+  },
+  "scifi": {
+    "patterns": {
+      "any": ["{sf_g} {sf_s}-{sf_n}", "{sf_g} {sf_s}", "{sf_g} {sf_s}"]
+    },
+    "words": {
+      "sf_g": ["Juno", "Kael", "Mira", "Orin", "Tavi", "Vex", "Wren", "Zaid", "Anika", "Bo", "Calla", "Dax", "Elio", "Fenn", "Hana", "Idris", "Jax", "Kira", "Lio", "Sunniva"],
+      "sf_s": ["Okafor", "Tanaka", "Vasquez", "Lindqvist", "Adeyemi", "Petrov", "Nakamura", "Okonkwo", "Haddad", "Kowalski", "Nguyen", "Castellanos", "Achterberg", "Mbeki", "Rahman", "Sorensen", "Takahashi", "Varga", "Yilmaz", "Zhou"],
+      "sf_n": ["Seven", "Nine", "Twelve", "Delta", "Vega", "Tau", "Kepler", "Ceres", "Io", "Mir"]
+    }
+  }
+}

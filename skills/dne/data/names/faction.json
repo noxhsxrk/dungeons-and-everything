@@ -1,0 +1,36 @@
+{
+  "thai": {
+    "patterns": {
+      "old": ["{org}{thing}{mod}", "{org}{thing}", "{thing}{mod}"],
+      "modern": ["{org_m}{thing_m}{mod_m}", "{org_m}{thing_m}", "{thing_m}{mod_m}"]
+    },
+    "words": {
+      "org": ["สมาคม", "ชมรม", "กลุ่ม", "แก๊ง", "บริษัท", "ห้าง", "สหกรณ์", "มูลนิธิ", "ภาคี", "คณะ", "สำนัก", "กอง", "สโมสร", "เครือ", "ตระกูล", "สาย", "ก๊ก", "ซุ้ม", "บ้าน", "วง", "หมู่", "พรรค", "สภา", "หอ", "โรง", "ค่าย", "กงสี", "สหพันธ์", "ชุมนุม", "ศาลา"],
+      "thing": ["ตะเกียง", "กระดิ่ง", "เกลือ", "ข้าวเปลือก", "เข็ม", "ตราชั่ง", "กุญแจ", "สะพาน", "ท่าน้ำ", "โรงสี", "ว่าว", "หมากรุก", "กระจก", "ระฆัง", "เชือก", "ไม้ขีด", "กระดุม", "ครก", "ตะกร้อ", "น้ำตาล", "ปูน", "เรือจ้าง", "ลูกคิด", "สมอ", "หวี", "ใบชา", "กาน้ำ", "ขวาน", "แห", "อวน", "ตะปู", "ถ่าน", "โคม", "ฆ้อง", "ปี่", "กลอง", "เทียน", "ร่ม", "เกวียน", "ล้อ", "คันไถ", "กรรไกร", "ด้าย", "หม้อ", "ไห", "โอ่ง", "ตุ่ม", "สาก", "จอบ"],
+      "mod": ["ทอง", "แดง", "เก้า", "สามแยก", "เหนือ", "ใต้", "เก่า", "หลวง", "ริมคลอง", "หลังวัด", "ปากซอย", "เจ็ดสี", "คู่", "ขาว", "เขียว", "เหล็ก", "ไม้", "ดิน", "หิน", "ตะวันออก", "ตะวันตก", "ท้ายตลาด", "หน้าเมือง", "ห้าแพร่ง", "ลอย", "หัก", "เปล่า", "ร้อน", "เย็น", "แห้ง", "หอม", "ขม", "เค็ม", "ยาว", "สั้น", "ใหญ่", "น้อย", "ครึ่ง", "สิบสอง", "ร้อยปี"],
+      "org_m": ["ชมรม", "สโมสร", "บริษัท", "กลุ่ม", "แก๊ง", "สมาคม", "มูลนิธิ", "เครือ", "ทีม", "สภา", "ชุมนุม", "ห้าง", "สหภาพ", "กองทุน", "สำนักงาน", "ศูนย์", "วง", "ซุ้ม", "สาย", "บ้าน"],
+      "thing_m": ["ลิฟต์", "ป้ายรถเมล์", "ตู้กด", "ดาดฟ้า", "สายไฟ", "โรงอาหาร", "ชั้นลอย", "ไฟแดง", "ตึกแถว", "รถไฟฟ้า", "สนามบาส", "ห้องสมุด", "ทางด่วน", "ตลาดนัด", "ร้านเกม", "ซอยตัน", "ลานจอด", "เสาสัญญาณ", "ตู้ล็อกเกอร์", "บันไดหนีไฟ", "สะพานลอย", "ตู้เย็น", "พัดลม", "เครื่องซักผ้า", "ร้านถ่ายเอกสาร", "โต๊ะปิงปอง", "กระดานดำ", "สมุดพก", "รถสองแถว", "ท่าเรือด่วน", "หอพัก", "ป้อมยาม", "ห้องแล็บ", "เสาธง", "สระว่ายน้ำ", "ร้านข้าวแกง", "วินมอเตอร์ไซค์", "ตู้ไปรษณีย์", "คิวรถตู้", "แผงลอย"],
+      "mod_m": ["ชั้นเจ็ด", "หลังตึก", "สายสอง", "รอบดึก", "เบอร์เก้า", "ฝั่งธน", "ปากซอย", "ท้ายซอย", "ตึกเก่า", "ห้องสาม", "รุ่นสิบสอง", "กะเช้า", "สีส้ม", "ประตูสี่", "ซอยห้า", "ชั้นใต้ดิน", "วันศุกร์", "ริมคลอง", "หน้าโรงเรียน", "ใต้สะพาน", "เลขคี่", "ขาเข้า", "ขาออก", "รอบบ่าย", "ปีหนึ่ง", "มุมตึก", "ตรงข้ามวัด", "สายแปด", "หัวโค้ง", "ท้ายแถว"]
+    }
+  },
+  "english": {
+    "patterns": {
+      "any": ["The {mod} {thing} {org}", "{org} of the {thing}", "The {thing} and {thing}", "{thing} {org}"]
+    },
+    "words": {
+      "org": ["Guild", "Company", "Circle", "Union", "League", "Lodge", "Order", "Society", "Syndicate", "Office", "Bureau", "Crew", "House", "Trust", "Club", "Brotherhood", "Chapter", "Cartel", "Exchange", "Assembly"],
+      "thing": ["Lantern", "Kettle", "Anchor", "Ledger", "Needle", "Bell", "Salt", "Ferry", "Compass", "Thimble", "Harrow", "Loom", "Sextant", "Key", "Scale", "Wren", "Heron", "Barley", "Chalk", "Tin", "Rope", "Oar", "Hinge", "Kiln", "Spindle", "Awl", "Brass", "Cork", "Flint", "Wax", "Bobbin", "Cleat", "Gimlet", "Hasp", "Trowel", "Wicket", "Yoke", "Plumb", "Rivet", "Sieve"],
+      "mod": ["Seventh", "Lower", "East", "Old", "Free", "Honest", "Third", "Upper", "Quiet", "Northern", "Second", "Outer", "Little", "Long", "Plain", "United", "Merchant", "River", "Harbor", "Hill", "Common", "Crooked", "Dry", "Early", "Fourth", "Green", "Half", "Idle", "Late", "Mended"]
+    }
+  },
+  "fantasy": {
+    "patterns": {
+      "any": ["The {org} of the {mod} {thing}", "The {mod} {org}", "The {thing} {org}"]
+    },
+    "words": {
+      "org": ["Order", "Conclave", "Covenant", "Host", "Court", "Choir", "Wardens", "Keepers", "Hands", "Sworn", "Company", "Kin", "Circle", "Vigil", "Synod", "Throng", "Lodge", "Banner", "Table", "Watch"],
+      "thing": ["Thorn", "Ember", "Tide", "Antler", "Loom", "Bell", "Salt", "Ash", "Hearth", "Reed", "Stag", "Kiln", "Gull", "Amber", "Briar", "Cairn", "Fen", "Glass", "Horn", "Ivy", "Lark", "Marrow", "Oath", "Pyre", "Quarry", "Rime", "Spire", "Tallow", "Vine", "Well", "Yew"],
+      "mod": ["Ninth", "Sunken", "Mended", "Patient", "Unbowed", "Hollow", "Green", "Lesser", "Elder", "Wandering", "Gilded", "Salted", "Barefoot", "Drowned", "Kindled", "Leaning", "Mossed", "Open", "Bitter", "Unlit"]
+    }
+  }
+}

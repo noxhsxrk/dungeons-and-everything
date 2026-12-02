@@ -1,0 +1,21 @@
+{
+  "thai": {
+    "patterns": {
+      "any": ["{ev}{act}{thing}"]
+    },
+    "words": {
+      "ev": ["งาน", "เทศกาล", "ประเพณี", "บุญ", "พิธี", "วัน", "งานวัด", "มหกรรม"],
+      "act": ["แห่", "ลอย", "จุด", "ไหว้", "แข่ง", "ตี", "เผา", "ปล่อย", "ชัก", "กวน", "สรง", "รับ", "ส่ง", "นับ", "ล้าง", "ซ่อม", "ยก", "เวียน", "ทอด", "กิน"],
+      "thing": ["ตะเกียง", "โอ่ง", "ว่าว", "เรือ", "กลอง", "ระฆัง", "เกลือ", "ข้าวใหม่", "เทียน", "โคม", "ผ้า", "ด้าย", "บันได", "เกวียน", "สะพาน", "ครก", "หม้อ", "ร่ม", "ตะกร้า", "ธง"]
+    }
+  },
+  "english": {
+    "patterns": {
+      "any": ["The {thing} {type}", "{thing} {type}"]
+    },
+    "words": {
+      "thing": ["Kettle", "Lantern", "Herring", "Barley", "Candle", "Salt", "Bell", "Ribbon", "Goose", "Plough", "Thimble", "Oar", "Loaf", "Kite", "Hinge"],
+      "type": ["Fair", "Fast", "Night", "Sunday", "Feast", "Races", "Wake", "Assize", "Muster", "Regatta", "Market", "Vigil", "Burning", "Blessing", "Count"]
+    }
+  }
+}

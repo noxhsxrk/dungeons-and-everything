@@ -38,7 +38,8 @@ import paths  # noqa: E402
 KINDS = ("drive", "flaw", "bond", "careful", "other")
 AFTER_PICK = ("This is {pc}'s declared action this beat: adjudicate it by the normal rules (world engine: "
               "`turn.py begin` with \"[{pc}]: <it>\"), let it fail if the dice say so. Do not show the choices. "
-              "Open where the last beat stopped, on {pc} deciding this, so the viewer sees why. Going somewhere "
+              "Open where the last beat stopped, on {pc} deciding this, so the viewer sees why; no header that gives "
+              "the action or the roll away before the narration. Going somewhere "
               "else or letting hours pass is the whole beat: show it and stop on arrival. "
               "After your narration, store the next ones with `choices`.")
 AFTER_CHOICES = ("Each is one thing they do here, in the next few minutes of this scene; a choice to leave says "
@@ -238,14 +239,15 @@ def main(argv=None) -> int:
             print("The dice answered for the character: play it. Do not ask the viewer.")
             if "token" in a.ask[0].casefold() and out["text"].strip().casefold() not in NO:
                 print('Spend it now, before you narrate: {"action": "pool", "owner": "<PC>", "id": "tokens", '
-                      '"step_up": true}. The check moves one step up and that result is the one you play.')
+                      '"step_up": true}. The check moves one step up and that result is the one you play. If the engine '
+                      'refuses (a `position` roll is read at once and cannot be stepped up), the token stays and the result stands.')
         elif a.cmd == "pick":
             if not a.pc:
                 raise ValueError("pick needs --pc <name> (or --ask <question> <options…>)")
             data = load(a.campaign)
             age = time.time() - data.get("stored_at", 0)
             if a.seed is None and a.pc in data["pending"] and 0 <= age < PAUSE:
-                raise ValueError(f"{a.pc}'s choices were stored {age:.0f} seconds ago: the viewer has not read that beat "
+                raise ValueError(f"{a.pc}'s choices were stored {int(age)} seconds ago: the viewer has not read that beat "
                                  "yet. One beat per message: end your reply now, and `pick` when they say to go on.")
             out = pick(a.campaign, a.pc, rng)
             print(f"{a.pc} ({out['kind']}): {out['text']}" + ("  (already rolled this beat: the same answer. A new beat? Store its `choices` first)" if out.get("again") else ""))

@@ -832,6 +832,18 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/scene_context.py -c <campaign> [--text "<inp
 ```
 What a turn starts from, filtered by who may know it. The engine builds it at `begin`; run it yourself after a compaction to see who the turn is waiting on. Set the scene with the engine action `{"action": "scene", "place": "…", "present": ["…"]}`.
 
+### Names — `scripts/random_name.py`
+```bash
+python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py npc norse woman     # one name; sets are peoples and tongues (elf, dwarf, japanese, arabic, thai…)
+python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py npc any             # the set is drawn too: "name  [set]"
+python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py faction thai modern # a group, a company, a gang; thai groups: old, modern
+python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py town english -n 3   # -n only when the first is already taken in this campaign
+python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py npc                 # the sets and groups of a kind
+python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py npc --merge more.json   # add words, sets or patterns from a file of the same shape
+python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py title thai --prompt     # a prompt for any AI; its JSON answer is what --merge takes
+```
+A name is a pattern (`"{m_a}{m_b} {fam_a}{fam_b}"`) with each slot filled from its word list in `data/names/<kind>.json`; the dice choose both. Kinds: `npc`, `alias`, `faction`, `town`, `venue`, `land`, `creature`, `item`, `title`, `deity`, `power`, `event` (a new kind is a new file). Sets: 25 for people and 11 for towns (fantasy peoples and real tongues); `thai` and `english` for every kind. The lists hold words only, so adding twenty words to a list adds thousands of names.
+
 ### NPC Records — `scripts/npc.py`
 ```bash
 python3 ${CLAUDE_SKILL_DIR}/scripts/npc.py -c <campaign> add --name "<Name>" --role "<role>" --cr <CR> --aliases "<names used in play>"

@@ -1,0 +1,28 @@
+{
+  "thai": {
+    "patterns": {
+      "any": ["{n}{prep}{place}", "{count}{n}", "{time}ที่{place}", "{n}{state}", "{n}{prep}{place}"]
+    },
+    "words": {
+      "n": ["กุญแจ", "ตะเกียง", "ระฆัง", "เชือก", "กระดุม", "จดหมาย", "ตั๋ว", "แผนที่", "สมุดบัญชี", "รองเท้า", "หมวก", "ร่ม", "ถ้วยชา", "เก้าอี้", "บันได", "หน้าต่าง", "นาฬิกา", "ตราประทับ", "ใบเสร็จ", "เหรียญ", "กระเป๋า", "รูปถ่าย", "เทียน", "ไม้ขีด", "แก้วน้ำ", "ผ้าเช็ดหน้า", "ป้ายชื่อ", "กล่องข้าว", "ซองจดหมาย", "ลูกกุญแจ"],
+      "prep": ["ใต้", "บน", "หลัง", "หน้า", "กลาง", "ริม", "ใน", "นอก", "ข้าง", "ท้าย"],
+      "place": ["โอ่ง", "ทุ่ง", "ตลาด", "สะพาน", "โรงสี", "ศาลา", "ท่าน้ำ", "ลานวัด", "ห้องเก็บของ", "ดาดฟ้า", "โรงอาหาร", "ป้ายรถเมล์", "ตู้ล็อกเกอร์", "ห้องสมุด", "สนามบาส", "ซอยตัน", "บ่อน้ำ", "ยุ้งข้าว", "หอระฆัง", "ท้องนา", "คลอง", "ชานชาลา", "ห้องพักครู", "โกดัง", "ลิฟต์"],
+      "count": ["สาม", "เจ็ด", "เก้า", "สิบสอง", "ครึ่ง", "สอง", "ร้อย", "ห้า", "สี่สิบ", "หนึ่ง"],
+      "time": ["คืน", "เช้า", "บ่าย", "ค่ำ", "เที่ยง", "หน้าฝน", "หน้าแล้ง", "วันพระ", "วันจ่ายตลาด", "คืนเดือนหงาย", "ปลายปี", "ต้นเทอม", "วันศุกร์", "ตีสาม", "รุ่งสาง"],
+      "state": ["ที่หายไป", "ที่ไม่มีเจ้าของ", "ที่ส่งไม่ถึง", "ที่ถูกลืม", "ใบสุดท้าย", "ที่ยังอุ่น", "ที่กลับด้าน", "ที่ไม่ได้สั่ง", "ผิดเบอร์", "เกินมาหนึ่ง", "ขาดไปครึ่ง", "ที่ล็อกจากข้างใน", "ที่ไม่มีใครรับ", "ที่มาถึงก่อน", "ที่เปียกครึ่งเดียว"]
+    }
+  },
+  "english": {
+    "patterns": {
+      "any": ["The {n} {prep} the {place}", "{count} {n}s", "The {state} {n}", "{time} at the {place}"]
+    },
+    "words": {
+      "n": ["Key", "Lantern", "Bell", "Rope", "Button", "Letter", "Ticket", "Map", "Ledger", "Boot", "Hat", "Umbrella", "Teacup", "Chair", "Ladder", "Window", "Clock", "Seal", "Receipt", "Coin", "Satchel", "Photograph", "Candle", "Tumbler"],
+      "prep": ["Under", "Behind", "Above", "Beside", "Inside", "Outside", "Beyond", "Below"],
+      "place": ["Bridge", "Mill", "Market", "Well", "Belfry", "Granary", "Platform", "Staff Room", "Warehouse", "Lift", "Canal", "Rooftop", "Canteen", "Bus Stop", "Locker Room", "Library", "Orchard", "Ferry", "Boathouse", "Back Stairs"],
+      "count": ["Three", "Seven", "Nine", "Twelve", "Two", "Five", "Forty", "Eleven"],
+      "state": ["Missing", "Unsent", "Borrowed", "Second", "Wrong", "Locked", "Unclaimed", "Half-burnt", "Spare", "Returned", "Forged", "Left-behind", "Uncounted", "Late", "Extra"],
+      "time": ["Night", "Morning", "Noon", "Evening", "Market Day", "First Frost", "Low Tide", "Term's End", "Friday", "Three O'Clock", "Daybreak", "Harvest"]
+    }
+  }
+}

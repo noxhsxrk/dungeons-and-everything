@@ -8,6 +8,19 @@ The installed version is in the `VERSION` file at the repo root. Run `/dne updat
 
 ## [Unreleased]
 
+## [2.1.5-alpha] — 2026-12-02 — Names by dice
+
+### Added
+- `random_name.py <kind> <set> [group]`: names built by dice from word lists in `data/names/`, for people, bynames, groups, towns, venues, lands, creatures, items, titles, deities, powers and events (25 sets of people's names: elf, dwarf, orc, halfling, gnome, goblin, dragonborn, tiefling, japanese, chinese, korean, norse, arabic, latin, slavic, french, spanish, german, celtic, indian, greek, scifi, thai, english, fantasy; 11 for towns; `any` draws the set too; `--merge` adds words from a file, `--prompt` prints a request for more words to give another model). The GM names things with it instead of choosing: the same given names, surnames and title words kept coming back across campaigns.
+
+Found by replaying six beats of that session under 2.1.4.
+
+### Fixed
+- Theater: the `step_up` line printed after a token "yes" did not say the engine refuses it after a `position` roll; the rules now say a token follows a `roll` only.
+- Theater rules pointed at a clock in the turn's view (there is none: `calendar.py now`) and told the GM not to `travel` between rooms, which left the party's place stale; they now say to correct the map distance once.
+- `pick`'s pause message could read "stored 10 seconds ago" while refusing.
+- Theater: a beat no longer opens with a header giving the PC's action and the roll's result (seen in the watched session: "Beat 1 — …: 12, critical success" above the narration).
+
 ## [2.1.4-alpha] — 2026-12-02 — Theater pacing
 
 Found by the first Theater session a person watched (24 beats, Braid, engine on): the story ran too fast to follow.

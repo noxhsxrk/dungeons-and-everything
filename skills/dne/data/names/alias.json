@@ -1,0 +1,22 @@
+{
+  "thai": {
+    "patterns": {
+      "any": ["{who}{mark}", "{who}{thing}", "{who}{thing}"]
+    },
+    "words": {
+      "who": ["เสือ", "เฮีย", "เจ๊", "ครู", "หมอ", "ลุง", "ป้า", "น้า", "ตา", "ยาย", "พี่", "ไอ้", "นาย", "จ่า", "ผู้กอง", "หลวง", "ขุน", "หมื่น", "อาจารย์", "เถ้าแก่", "ซ้อ", "เสี่ย", "โกว", "เณร", "ทิด", "หมวด", "สารวัตร", "แม่", "พ่อ", "อา"],
+      "mark": ["ใบ", "หูตึง", "ตาเดียว", "มือซ้าย", "ขาเป๋", "เคราแพะ", "ฟันทอง", "หลังค่อม", "เสียงแหบ", "นิ้วด้วน", "ผมเปีย", "หน้าบาก", "คอยาว", "ตาหวาน", "ปากหนัก", "ใจเย็น", "มือเบา", "ตีนไว", "หัวล้าน", "หน้านิ่ง", "ขี้ลืม", "พูดน้อย", "ยิ้มยาก", "เดินช้า", "นอนดึก", "ตื่นเช้า", "กินจุ", "สายตาสั้น", "แขนเดียว", "เล็บยาว"],
+      "thing": ["ตะปู", "กระดุม", "ขวาน", "เข็ม", "ตะเกียง", "กาน้ำ", "ไม้ขีด", "ลูกคิด", "กรรไกร", "ถ่าน", "ปูน", "เกลือ", "ข้าวตัง", "น้ำแข็ง", "ถั่วต้ม", "ปลาทู", "มะขาม", "กล้วยแขก", "สังกะสี", "ยางรถ", "ไขควง", "ประแจ", "สมุด", "ชอล์ก", "ไม้บรรทัด", "นกหวีด", "ลูกปิงปอง", "กระป๋อง", "สายยาง", "ถุงเท้า"]
+    }
+  },
+  "english": {
+    "patterns": {
+      "any": ["{adj} {noun}", "{noun} {fam}"]
+    },
+    "words": {
+      "adj": ["Old", "Lucky", "Quiet", "Half", "Honest", "Twice", "Long", "Little", "Soft", "Slow", "Early", "Late", "Left", "Dry", "Merry", "Plain", "Lean", "Wide", "Cold", "Kind", "Grey", "Tall", "Deaf", "Sweet", "Sour", "Sharp", "Blunt", "Easy", "Sudden", "Patient"],
+      "noun": ["Kettle", "Thumb", "Penny", "Button", "Spoon", "Latch", "Whistle", "Ladle", "Nail", "Cork", "Candle", "Collar", "Biscuit", "Elbow", "Hinge", "Mitten", "Pocket", "Ribbon", "Saddle", "Thimble", "Bucket", "Ferret", "Gosling", "Magpie", "Badger", "Turnip", "Pickle", "Walnut", "Crumpet", "Bramble"],
+      "fam": ["Pike", "Marrow", "Tolliver", "Hask", "Bramley", "Quill", "Ostler", "Venn", "Dabney", "Garrick", "Hollis", "Inch", "Jessop", "Kemble", "Lark", "Mudge", "Nettle", "Orme", "Prewitt", "Rudge", "Skene", "Tripp", "Ullock", "Vane", "Wragg"]
+    }
+  }
+}

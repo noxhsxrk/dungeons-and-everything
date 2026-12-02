@@ -1,0 +1,23 @@
+{
+  "thai": {
+    "patterns": {
+      "any": ["{dt}{thing}{mod}", "{dt}{thing}"]
+    },
+    "words": {
+      "dt": ["เจ้าพ่อ", "เจ้าแม่", "ปู่", "ย่า", "ท้าว", "พระ", "องค์", "แม่", "พ่อปู่", "แม่ย่า", "หลวงพ่อ", "เสด็จพ่อ"],
+      "thing": ["ตะเคียน", "โพธิ์", "ไทร", "โอ่ง", "ครก", "สาก", "เกลือ", "ข้าว", "ตะเกียง", "ระฆัง", "เรือ", "สะพาน", "ท่าน้ำ", "ประตู", "บันได", "กระดิ่ง", "เข็ม", "ด้าย", "เตาไฟ", "บ่อน้ำ"],
+      "mod": ["ทอง", "เขียว", "ขาว", "เจ็ดสี", "สามตา", "ร้อยมือ", "หูทิพย์", "ไม่หลับ", "เฝ้าทาง", "นับเม็ดข้าว", "ถือตะเกียง", "หลังเต่า", "ขี่ควาย", "ใต้น้ำ", "บนขื่อ", "ปากซอย", "กลางทุ่ง"]
+    }
+  },
+  "english": {
+    "patterns": {
+      "any": ["{a}{b}, {role} of {domain}", "{role} of {domain}"]
+    },
+    "words": {
+      "a": ["Ael", "Bran", "Cor", "Dae", "Eld", "Fen", "Gar", "Hal", "Ith", "Jor", "Kael", "Lor", "Mor", "Nym", "Or", "Per", "Quil", "Rhy", "Sel", "Tor", "Ul", "Vey", "Wyn", "Yr", "Zeph"],
+      "b": ["a", "an", "ar", "as", "eth", "ia", "iel", "in", "ion", "is", "ith", "or", "os", "ra", "ric", "wen", "yn", "ys", "dor", "mir"],
+      "role": ["Keeper", "Mother", "Father", "Counter", "Mender", "Warden", "Lender", "Listener", "Carrier", "Sower", "Weigher", "Lighter"],
+      "domain": ["Thresholds", "Ledgers", "Wells", "Ferries", "Loaves", "Needles", "Lamps", "Debts", "Orchards", "Crossroads", "Hinges", "Seeds", "Small Hours", "Lost Buttons", "Honest Weights", "Bridges", "Looms", "Doorsteps", "Kitchens", "Late Trains"]
+    }
+  }
+}

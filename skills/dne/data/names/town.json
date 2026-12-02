@@ -1,0 +1,103 @@
+{
+  "thai": {
+    "patterns": {
+      "any": ["{pre}{feature}", "{pre}{feature}{mod}", "{pre}{feature}"]
+    },
+    "words": {
+      "pre": ["บ้าน", "บาง", "ท่า", "หนอง", "ดอน", "โคก", "ห้วย", "นา", "วัง", "ปาก", "คลอง", "เขา", "ทุ่ง", "แม่", "โพธิ์", "หัว", "เกาะ", "ลาด", "สัน", "ป่า", "บึง", "บ่อ", "ด่าน", "เนิน", "แหลม", "อ่าว", "ช่อง", "ซับ", "ตลาด", "ศาลา"],
+      "feature": ["ตะเคียน", "มะขาม", "ไผ่", "จาก", "กระทุ่ม", "ช้าง", "เสือ", "ปลาไหล", "กระบือ", "แร้ง", "หิน", "ทราย", "เกลือ", "ยาง", "สะแก", "ขาม", "บอน", "แค", "พลับ", "กุ่ม", "ตาล", "ลาน", "หว้า", "งิ้ว", "ไทร", "มะเดื่อ", "จิก", "โพ", "ข่อย", "แสม", "ลำพู", "กระจับ", "เต่า", "กา", "นกยูง", "จระเข้", "ตะกวด", "หมี", "กวาง", "ควาย", "ม้า", "แพะ", "ดินสอ", "ปูน", "เหล็ก", "ทอง", "ถ่าน", "คราม", "ครั่ง"],
+      "mod": ["ใหญ่", "น้อย", "เหนือ", "ใต้", "เก่า", "ใหม่", "งาม", "เตี้ย", "โทน", "คู่", "หลวง", "แดง", "ขาว", "ดำ", "ยาว", "ลึก", "ตื้น", "แห้ง", "เอน", "ล้ม"]
+    }
+  },
+  "english": {
+    "patterns": {
+      "any": ["{t_a}{t_b}", "{t_a}{t_b}", "{mod} {t_a}{t_b}"]
+    },
+    "words": {
+      "t_a": ["Alder", "Barrow", "Cold", "Dun", "Elm", "Fox", "Glen", "Hazel", "Iron", "Kings", "Lang", "Mill", "Nether", "Otter", "Pike", "Quarry", "Red", "Salt", "Thistle", "Up", "Wether", "Yew", "Black", "Clay", "Dry", "East", "Fair", "Gos", "High", "Kirk", "Lyn", "Marsh", "New", "Old", "Rush", "Stan", "Wick", "Wool", "Bram", "Cress"],
+      "t_b": ["ford", "ton", "ham", "wick", "by", "stead", "mouth", "bridge", "field", "combe", "don", "ey", "gate", "holt", "hurst", "ley", "mere", "pool", "port", "thorpe", "wall", "well", "worth", "moor", "haven", "cross", "bourne", "dale", "fell", "garth"],
+      "mod": ["Upper", "Lower", "Great", "Little", "Old", "New", "North", "South", "East", "West", "Market", "Long"]
+    }
+  },
+  "fantasy": {
+    "patterns": {
+      "any": ["{a}{b}"]
+    },
+    "words": {
+      "a": ["Vel", "Kar", "Ost", "Myr", "Tal", "Dra", "Esk", "Hol", "Ien", "Qua", "Sor", "Thal", "Und", "Var", "Wes", "Yll", "Zan", "Bry", "Cal", "Dol", "Fer", "Gal", "Hav", "Isk", "Jun", "Kes", "Lun", "Mar", "Nar", "Oss"],
+      "b": ["gard", "heim", "mar", "oth", "port", "reach", "stead", "vale", "wyn", "dun", "eth", "fall", "holm", "ia", "keep", "lund", "mere", "ness", "os", "ra", "shire", "thal", "ur", "ven", "wick", "ar", "burg", "crest", "del", "en"]
+    }
+  },
+  "elf": {
+    "patterns": {
+      "any": ["{a}{b}"]
+    },
+    "words": {
+      "a": ["Syl", "Ael", "Lith", "Mira", "Nen", "Quel", "Thal", "Vana", "Ilu", "Cala", "Fae", "Gil", "Lora", "Ery", "Ama"],
+      "b": ["anor", "ethil", "dell", "wen", "ost", "mere", "lorn", "rond", "iel", "thir", "vale", "linde"]
+    }
+  },
+  "dwarf": {
+    "patterns": {
+      "any": ["{a}{b}"]
+    },
+    "words": {
+      "a": ["Khaz", "Dur", "Bar", "Gund", "Kar", "Thor", "Mor", "Zar", "Bel", "Dol", "Nar", "Grim", "Azg", "Hor", "Kel"],
+      "b": ["dum", "heim", "grad", "hold", "delve", "gar", "barak", "ruhn", "tharn", "kuld", "forge", "mund"]
+    }
+  },
+  "orc": {
+    "patterns": {
+      "any": ["{a}{b}"]
+    },
+    "words": {
+      "a": ["Gor", "Mug", "Ur", "Krag", "Lug", "Naz", "Rok", "Thok", "Ug", "Zug", "Bol", "Grom", "Skar", "Dro", "Azk"],
+      "b": ["gash", "rak", "dush", "mok", "hold", "pit", "maw", "rim", "tor", "zul"]
+    }
+  },
+  "japanese": {
+    "patterns": {
+      "any": ["{a}{b}"]
+    },
+    "words": {
+      "a": ["Aka", "Shiro", "Kita", "Minami", "Naga", "Oo", "Ko", "Taka", "Yama", "Kawa", "Hana", "Matsu", "Sakura", "Ishi", "Kami"],
+      "b": ["saki", "shima", "yama", "gawa", "hara", "zawa", "mura", "machi", "mori", "numa", "ura", "tsu"]
+    }
+  },
+  "chinese": {
+    "patterns": {
+      "any": ["{a}{b}"]
+    },
+    "words": {
+      "a": ["Bei", "Nan", "Dong", "Xi", "Chang", "Tai", "Qing", "Hong", "Yun", "Long", "Jin", "Shan", "Hai", "An", "Ning"],
+      "b": ["jing", "zhou", "yang", "an", "ning", "hai", "shan", "cheng", "men", "he"]
+    }
+  },
+  "norse": {
+    "patterns": {
+      "any": ["{a}{b}"]
+    },
+    "words": {
+      "a": ["Ulf", "Stein", "Bjorn", "Eld", "Frost", "Grim", "Hav", "Is", "Lang", "Mjol", "Nord", "Skog", "Vik", "Thor", "Sund"],
+      "b": ["heim", "vik", "fjord", "stad", "by", "dal", "ness", "garth", "holm", "vang"]
+    }
+  },
+  "arabic": {
+    "patterns": {
+      "any": ["{pre} al-{n}"]
+    },
+    "words": {
+      "pre": ["Qasr", "Bab", "Wadi", "Bir", "Tell", "Ain", "Souk", "Ras", "Jebel", "Dar"],
+      "n": ["Zaytun", "Nakhil", "Milh", "Tin", "Ward", "Hajar", "Ramla", "Nahr", "Tujjar", "Hammam", "Safar", "Qamar", "Rih", "Rumman", "Khubz"]
+    }
+  },
+  "latin": {
+    "patterns": {
+      "any": ["{a}{b}"]
+    },
+    "words": {
+      "a": ["Aqu", "Alb", "Ferr", "Flor", "Port", "Vill", "Camp", "Mont", "Vin", "Castr", "Silv", "Pon", "Arg", "Luc", "Oliv"],
+      "b": ["entum", "ia", "ona", "ium", "anum", "ella", "ina", "era", "entia", "ensis"]
+    }
+  }
+}
