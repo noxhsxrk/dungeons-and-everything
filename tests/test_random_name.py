@@ -25,7 +25,7 @@ class RandomNameTests(unittest.TestCase):
     def test_every_shipped_list_can_be_drawn_from(self):
         kinds = sorted(p.stem for p in rn.DATA.glob("*.json"))
         self.assertLessEqual({"npc", "alias", "faction", "town", "venue", "land", "creature", "item", "title", "deity",
-                              "power", "event"}, set(kinds))
+                              "power", "event", "calendar", "people"}, set(kinds))
         for kind in kinds:
             data = rn.load(kind)
             self.assertEqual(rn.problems(data), [], kind)
@@ -57,6 +57,12 @@ class RandomNameTests(unittest.TestCase):
             self.assertIn(f'"{slot}"', out)
         shape = json.loads(out.strip().splitlines()[-1])
         self.assertEqual(set(shape["thai"]["words"]), set(rn.load("faction")["thai"]["words"]))
+
+    def test_a_year_of_months_has_no_name_twice(self):
+        for seed in range(5):
+            code, out, _ = run("calendar", "thai", "month", "-n", "12", "--seed", str(seed))
+            self.assertEqual(0, code)
+            self.assertEqual(12, len(set(out.split("\n")) - {""}))
 
     def test_any_draws_the_set_as_well(self):
         seen = set()

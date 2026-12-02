@@ -1,0 +1,29 @@
+{
+  "thai": {
+    "patterns": {
+      "any": ["ชาว{t}", "เผ่า{t}", "ชาว{t}{mod}", "คน{t}"]
+    },
+    "words": {
+      "t": ["เกลือ", "น้ำ", "ดอย", "เรือ", "ทุ่ง", "ป่า", "หิน", "ลม", "ทราย", "เกาะ", "ถ้ำ", "หนอง", "ห้วย", "ผา", "ไผ่", "หวาย", "ตาล", "ข้าว", "เหล็ก", "ทองแดง", "ดินแดง", "ฝ้าย", "คราม", "ผึ้ง", "ปลา", "แพ", "ท่า", "สะพาน", "ตลาด", "หมอก", "เขา", "คลอง", "ปากน้ำ", "บึง", "โคก", "เนิน", "ชายฝั่ง", "ทุ่งหญ้า"],
+      "mod": ["ขาว", "แดง", "เหนือ", "ใต้", "เก่า", "ล่าง", "บน", "ใหญ่", "น้อย", "ตะวันออก", "ตะวันตก", "ใน", "นอก"]
+    }
+  },
+  "english": {
+    "patterns": {
+      "any": ["the {a}folk", "the {a} {b}"]
+    },
+    "words": {
+      "a": ["River", "Salt", "Marsh", "Hill", "Reed", "Stone", "Ash", "Fen", "Moor", "Tide", "Oak", "Flint", "Wool", "Barge", "Kiln", "Lantern", "Copper", "Chalk", "Heath", "Dune", "Ferry", "Mill", "Peat", "Glass", "Tin", "Harbor", "Orchard", "Quarry", "Meadow", "Canal", "Bridge", "Island", "Ridge", "Valley"],
+      "b": ["People", "Kin", "Clans", "Walkers", "Keepers", "Born", "Wrights", "Houses", "Families"]
+    }
+  },
+  "fantasy": {
+    "patterns": {
+      "any": ["{a}{b}", "the {a}{b}"]
+    },
+    "words": {
+      "a": ["Vel", "Kor", "Thal", "Mer", "Sil", "Dra", "Ny", "Oru", "Fen", "Zha", "Bel", "Ith", "Qua", "Har", "Lum", "Tes", "Var", "Eld", "Ond", "Ry", "Sar", "Um", "Kae", "Ash", "Tor", "Iss", "Mor", "Pel", "Wyn", "Gal"],
+      "b": ["ari", "ani", "eth", "im", "ar", "ori", "ae", "un", "esh", "in", "oth", "yr", "ai", "eni"]
+    }
+  }
+}

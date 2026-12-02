@@ -23,9 +23,11 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -162,15 +164,18 @@ class ArmorClassTests(unittest.TestCase):
             self.ac(armor="mithral-plate")
 
     def test_cli_prints_ac_and_exits_nonzero_on_unknown_armor(self):
+        root = tempfile.TemporaryDirectory()               # not the machine's own active campaign
+        self.addCleanup(root.cleanup)
+        env = {**os.environ, "DNE_CAMPAIGN_ROOT": root.name}
         ok = subprocess.run(
             [sys.executable, str(SCRIPTS / "character.py"), "calc", "--class", "fighter",
              "--armor", "plate-armor", "--shield", "STR=15", "DEX=16"],
-            capture_output=True, encoding="utf-8")
+            capture_output=True, encoding="utf-8", env=env)
         self.assertEqual(ok.returncode, 0, ok.stderr)
         self.assertIn("Armor Class: 20", ok.stdout)
         bad = subprocess.run(
             [sys.executable, str(SCRIPTS / "character.py"), "calc", "--armor", "nope"],
-            capture_output=True, encoding="utf-8")
+            capture_output=True, encoding="utf-8", env=env)
         self.assertEqual(bad.returncode, 2)
 
 

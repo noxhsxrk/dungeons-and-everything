@@ -847,6 +847,8 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py npc norse woman     # one nam
 python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py npc any             # the set is drawn too: "name  [set]"
 python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py faction thai modern # a group, a company, a gang; thai groups: old, modern
 python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py town english -n 3   # -n only when the first is already taken in this campaign
+python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py calendar fantasy month -n 12   # a year's months, no name twice; `day -n 7` for the week
+python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py people fantasy     # a people, species or folk
 python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py npc                 # the sets and groups of a kind
 python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py npc --merge more.json   # add words, sets or patterns from a file of the same shape
 python3 ${CLAUDE_SKILL_DIR}/scripts/random_name.py title thai --prompt     # a prompt for any AI; its JSON answer is what --merge takes

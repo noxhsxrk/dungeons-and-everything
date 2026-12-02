@@ -7,7 +7,10 @@ Run from repo root:
 import pathlib
 import unittest
 
-import yaml
+try:
+    import yaml
+except ImportError:                       # CI installs pyyaml; a machine without it skips this file
+    raise unittest.SkipTest("pyyaml is not installed")
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 SKILL = REPO / "skills" / "dne" if (REPO / "skills" / "dne").is_dir() else REPO

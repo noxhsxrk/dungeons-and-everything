@@ -24,9 +24,11 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -41,8 +43,9 @@ _spec.loader.exec_module(character)
 
 
 def cli(*args):
-    return subprocess.run([sys.executable, str(SCRIPTS / "character.py"), *args],
-                          capture_output=True, encoding="utf-8")
+    with tempfile.TemporaryDirectory() as root:           # not the machine's own active campaign
+        return subprocess.run([sys.executable, str(SCRIPTS / "character.py"), *args], capture_output=True,
+                              encoding="utf-8", env={**os.environ, "DNE_CAMPAIGN_ROOT": root})
 
 
 BASE = ["STR=15", "DEX=13", "CON=14", "INT=8", "WIS=12", "CHA=10"]

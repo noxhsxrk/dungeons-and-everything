@@ -1,0 +1,34 @@
+{
+  "thai": {
+    "patterns": {
+      "month": ["เดือน{m}"],
+      "day": ["วัน{d}"]
+    },
+    "words": {
+      "m": ["ข้าวใหม่", "น้ำหลาก", "ลมว่าว", "เกี่ยวข้าว", "หว่านกล้า", "น้ำแห้ง", "ฝนแรก", "หมอกลง", "ดอกงิ้ว", "ผลัดใบ", "มะม่วงสุก", "ปลาขึ้น", "ไถนา", "ลมหนาว", "แดดจัด", "น้ำลด", "ทอผ้า", "ตากเกลือ", "ฟ้าร้อง", "ดาวลูกไก่", "เก็บฝ้าย", "ตัดอ้อย", "ลงแขก", "จุดโคม", "ฟางแห้ง", "กบร้อง", "ดอกคูน", "หน่อไม้", "ผึ้งหลวง", "ต้นกล้า", "น้ำค้าง", "ไหว้ครู", "ซ่อมเรือ", "เปิดตลาด", "ปิดเตา", "ตาลสุก", "ลมทะเล", "ข้าวตั้งท้อง", "ดอกจาน", "เห็ดขึ้น"],
+      "d": ["เกลือ", "ข้าว", "น้ำ", "ไฟ", "ลม", "ดิน", "เหล็ก", "ไม้", "ตลาด", "เรือ", "พัก", "ทอ", "ไถ", "นับ", "ซ่อม", "ไหว้", "ชั่ง", "ปลา", "ฟืน", "โคม", "ระฆัง", "ครู", "หาบ", "ล้างท่า"]
+    }
+  },
+  "english": {
+    "patterns": {
+      "month": ["{a}{b}"],
+      "day": ["{d}day"]
+    },
+    "words": {
+      "a": ["Thaw", "Seed", "Rain", "Bloom", "Hay", "Reap", "Frost", "Snow", "Mist", "Lamb", "Plough", "Sow", "Bud", "Leaf", "Storm", "Dry", "Flood", "Wind", "Fog", "Gale", "Mow", "Shear", "Wool", "Apple", "Barley", "Oat", "Rye", "Nut", "Berry", "Ice", "Mud", "Dust", "Ember", "Candle", "Lantern", "Herring", "Cider", "Honey", "Swallow", "Goose"],
+      "b": ["month", "tide", "mas", "fall", "turn", "moon", "wane", "rise", "time"],
+      "d": ["Market", "Wash", "Bake", "Rest", "Toll", "Forge", "Mill", "Plough", "Loom", "Salt", "Fish", "Lamp", "Hearth", "Tally", "Mend", "Rope", "Bell", "Field", "Guild", "Court", "Fair", "Wage", "Oath", "Stall"]
+    }
+  },
+  "fantasy": {
+    "patterns": {
+      "month": ["{a}{b}"],
+      "day": ["{a}{d}"]
+    },
+    "words": {
+      "a": ["Ael", "Bren", "Cal", "Dor", "Eth", "Fen", "Gal", "Hal", "Ith", "Jor", "Kel", "Lor", "Mir", "Nar", "Oth", "Pel", "Quen", "Rhu", "Sel", "Tor", "Ul", "Vas", "Wen", "Yr", "Zan", "Cyr", "Dun", "Asha", "Ond", "Lum"],
+      "b": ["aris", "emon", "ilun", "oreth", "uan", "ember", "ith", "arra", "onis", "imar", "ael", "undra", "esh", "olan"],
+      "d": ["dei", "dag", "sen", "nar", "dis", "mor", "veth", "tal"]
+    }
+  }
+}

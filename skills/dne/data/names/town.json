@@ -4,9 +4,9 @@
       "any": ["{pre}{feature}", "{pre}{feature}{mod}", "{pre}{feature}"]
     },
     "words": {
-      "pre": ["บ้าน", "บาง", "ท่า", "หนอง", "ดอน", "โคก", "ห้วย", "นา", "วัง", "ปาก", "คลอง", "เขา", "ทุ่ง", "แม่", "โพธิ์", "หัว", "เกาะ", "ลาด", "สัน", "ป่า", "บึง", "บ่อ", "ด่าน", "เนิน", "แหลม", "อ่าว", "ช่อง", "ซับ", "ตลาด", "ศาลา"],
-      "feature": ["ตะเคียน", "มะขาม", "ไผ่", "จาก", "กระทุ่ม", "ช้าง", "เสือ", "ปลาไหล", "กระบือ", "แร้ง", "หิน", "ทราย", "เกลือ", "ยาง", "สะแก", "ขาม", "บอน", "แค", "พลับ", "กุ่ม", "ตาล", "ลาน", "หว้า", "งิ้ว", "ไทร", "มะเดื่อ", "จิก", "โพ", "ข่อย", "แสม", "ลำพู", "กระจับ", "เต่า", "กา", "นกยูง", "จระเข้", "ตะกวด", "หมี", "กวาง", "ควาย", "ม้า", "แพะ", "ดินสอ", "ปูน", "เหล็ก", "ทอง", "ถ่าน", "คราม", "ครั่ง"],
-      "mod": ["ใหญ่", "น้อย", "เหนือ", "ใต้", "เก่า", "ใหม่", "งาม", "เตี้ย", "โทน", "คู่", "หลวง", "แดง", "ขาว", "ดำ", "ยาว", "ลึก", "ตื้น", "แห้ง", "เอน", "ล้ม"]
+      "pre": ["บ้าน", "บาง", "ท่า", "หนอง", "ดอน", "โคก", "ห้วย", "นา", "วัง", "ปาก", "คลอง", "เขา", "ทุ่ง", "แม่", "โพธิ์", "หัว", "เกาะ", "ลาด", "สัน", "ป่า", "บึง", "บ่อ", "ด่าน", "เนิน", "แหลม", "อ่าว", "ช่อง", "ซับ", "ตลาด", "ศาลา", "เมือง", "โนน", "ท้าย", "ชุม", "สวน", "ไร่", "ดง", "ดอย", "ภู", "หาด", "เวียง", "เชียง", "น้ำ", "สระ", "ลำ", "แก่ง", "ย่าน", "ปากทาง", "แพรก", "หัวฝาย", "คลองเล็ก", "เชิงผา", "สันป่า", "หัวทุ่ง", "ม่อน", "ค่าย", "ปากดง", "หนองน้ำ", "คัน", "ท้ายฝาย", "ริมธาร", "เชิงดอย", "ลาน", "คุ้ม", "คู", "ร่อง", "คุ้ง", "นิคม", "คีรี", "ควน", "ริมเล", "ปากห้วย", "หัวสะพาน", "ท้ายเกาะ", "ริมผา", "ปากคลอง", "ริมแก่ง", "โป่ง", "อ่าง"],
+      "feature": ["ตะเคียน", "มะขาม", "ไผ่", "จาก", "กระทุ่ม", "ช้าง", "เสือ", "ปลาไหล", "กระบือ", "แร้ง", "หิน", "ทราย", "เกลือ", "ยาง", "สะแก", "ขาม", "บอน", "แค", "พลับ", "กุ่ม", "ตาล", "ลาน", "หว้า", "งิ้ว", "ไทร", "มะเดื่อ", "จิก", "โพ", "ข่อย", "แสม", "ลำพู", "กระจับ", "เต่า", "กา", "นกยูง", "จระเข้", "ตะกวด", "หมี", "กวาง", "ควาย", "ม้า", "แพะ", "ดินสอ", "ปูน", "เหล็ก", "ทอง", "ถ่าน", "คราม", "ครั่ง", "โพธิ์", "สัก", "ประดู่", "มะม่วง", "มะพร้าว", "มะเกลือ", "มะปราง", "มะกอก", "สะเดา", "กระถิน", "ขนุน", "โกงกาง", "บัว", "หวาย", "แฝก", "คา", "อ้อ", "แขม", "ศิลา", "โคลน", "ดินแดง", "เงิน", "ตะกั่ว", "ปลาหมอ", "หมาก", "พลู", "มะรุม", "มะตูม", "จำปา", "มะกรูด", "พยอม", "กระท้อน", "ตะแบก", "ราชพฤกษ์", "กัลปพฤกษ์", "ปาล์ม", "มะพลับ", "มะหวด", "มะไฟ", "โสก", "บุนนาค", "กระโดน", "กันเกรา", "จามจุรี", "พะยูง", "มะเฟือง", "มะดัน", "มะยม", "ลำแพน", "ยางนา", "มะพูด", "สะตอ", "ปีบ", "มะหาด", "ชิงชัน"],
+      "mod": ["ใหญ่", "น้อย", "เหนือ", "ใต้", "เก่า", "ใหม่", "งาม", "เตี้ย", "โทน", "คู่", "หลวง", "แดง", "ขาว", "ดำ", "ยาว", "ลึก", "ตื้น", "แห้ง", "เอน", "ล้ม", "ตะวันออก", "ตะวันตก", "ออก", "ตก", "กลาง", "ล่าง", "บน", "ใน", "นอก", "ราษฎร์", "พัฒนา", "สามัคคี", "เจริญ", "สันติ", "บูรพา", "ประจิม", "อุดร", "ทักษิณ", "ทอง", "เงิน", "เขียว", "เหลือง", "ใส", "สอง", "สาม", "สี่", "ห้า", "หก", "เจ็ด", "แปด", "เก้า", "สิบ", "ร้อย", "โบราณ", "ตั้ง", "มน", "ชิด", "ริมบึง", "ขนาน", "แหลม", "โดด", "ฝั่งซ้าย", "ตรง", "โด่ง", "ริมผา", "แบน", "แหว่ง", "คด", "ปลายแถว", "ห่าง", "ต้นแถว", "สูง", "ต่ำ", "บนสุด", "ฝั่งขวา", "ยาวรี", "กลม", "ลาด", "เชิงดอย", "ปากอ่าว", "แฝด", "ขวาง", "เว้า", "กว้าง", "แคบ", "โค้ง", "เดี่ยว", "ท้ายนา"]
     }
   },
   "english": {
@@ -14,9 +14,9 @@
       "any": ["{t_a}{t_b}", "{t_a}{t_b}", "{mod} {t_a}{t_b}"]
     },
     "words": {
-      "t_a": ["Alder", "Barrow", "Cold", "Dun", "Elm", "Fox", "Glen", "Hazel", "Iron", "Kings", "Lang", "Mill", "Nether", "Otter", "Pike", "Quarry", "Red", "Salt", "Thistle", "Up", "Wether", "Yew", "Black", "Clay", "Dry", "East", "Fair", "Gos", "High", "Kirk", "Lyn", "Marsh", "New", "Old", "Rush", "Stan", "Wick", "Wool", "Bram", "Cress"],
-      "t_b": ["ford", "ton", "ham", "wick", "by", "stead", "mouth", "bridge", "field", "combe", "don", "ey", "gate", "holt", "hurst", "ley", "mere", "pool", "port", "thorpe", "wall", "well", "worth", "moor", "haven", "cross", "bourne", "dale", "fell", "garth"],
-      "mod": ["Upper", "Lower", "Great", "Little", "Old", "New", "North", "South", "East", "West", "Market", "Long"]
+      "t_a": ["Alder", "Barrow", "Cold", "Dun", "Elm", "Fox", "Glen", "Hazel", "Iron", "Kings", "Lang", "Mill", "Nether", "Otter", "Pike", "Quarry", "Red", "Salt", "Thistle", "Up", "Wether", "Yew", "Black", "Clay", "Dry", "East", "Fair", "Gos", "High", "Kirk", "Lyn", "Marsh", "New", "Old", "Rush", "Stan", "Wick", "Wool", "Bram", "Cress", "Ash", "Birch", "Bracken", "Bramble", "Briar", "Broad", "Chalk", "Clear", "Copper", "Crag", "Deep", "Fern", "Flint", "Grey", "Green", "Hollow", "Long", "Low", "Moss", "Oak", "Peat", "Reed", "Sedge", "Silver", "Slate", "Stone", "Thorn", "Sable", "Windy", "Cedar", "Clover", "Rye", "Hornbeam", "Wheat", "Oat", "Aspen", "Broom", "Beech", "Pine", "Swift", "Stony", "Orchard", "Still", "Shallow", "Bright", "Linden", "Thornbush", "Fir", "Mere", "Maple", "Larch", "Tall", "Mossy"],
+      "t_b": ["ford", "ton", "ham", "wick", "by", "stead", "mouth", "bridge", "field", "combe", "don", "ey", "gate", "holt", "hurst", "ley", "mere", "pool", "port", "thorpe", "wall", "well", "worth", "moor", "haven", "cross", "bourne", "dale", "fell", "garth", "bury", "brook", "burn", "hill", "vale", "marsh", "fen", "wood", "shaw", "croft", "toft", "holm", "ness", "cliff", "edge", "head", "ridge", "green", "mill", "grange", "den", "lea", "cester", "end", "thorp", "cote", "coate", "burycombe", "ditch", "grove", "fleet", "caster", "burgh", "cliffe", "holme", "down"],
+      "mod": ["Upper", "Lower", "Great", "Little", "Old", "New", "North", "South", "East", "West", "Market", "Long", "High", "Low", "Middle", "Mid", "Inner", "Outer", "Near", "Far", "Broad", "Dry", "Wet", "Cold", "Warm", "Red", "Green", "White", "Grey", "Ferry", "Bridge", "Abbey", "Priory", "Chapel", "King's", "Queen's", "Bishop's", "Abbot's", "Monk's", "Saint", "Stony", "Muddy", "Sandy", "Chalky", "Southern", "Central", "Valley", "Castle", "Twin", "Greater", "Hilltop", "Walled", "Port", "Westward", "Ancient", "Lakeside", "Mountain", "Inland", "Chartered", "Lesser", "Sainted", "Short", "Mainland", "Island", "Riverside", "Crown", "Western", "Royal", "Northern", "Eastern", "Free"]
     }
   },
   "fantasy": {
@@ -24,8 +24,8 @@
       "any": ["{a}{b}"]
     },
     "words": {
-      "a": ["Vel", "Kar", "Ost", "Myr", "Tal", "Dra", "Esk", "Hol", "Ien", "Qua", "Sor", "Thal", "Und", "Var", "Wes", "Yll", "Zan", "Bry", "Cal", "Dol", "Fer", "Gal", "Hav", "Isk", "Jun", "Kes", "Lun", "Mar", "Nar", "Oss"],
-      "b": ["gard", "heim", "mar", "oth", "port", "reach", "stead", "vale", "wyn", "dun", "eth", "fall", "holm", "ia", "keep", "lund", "mere", "ness", "os", "ra", "shire", "thal", "ur", "ven", "wick", "ar", "burg", "crest", "del", "en"]
+      "a": ["Vel", "Kar", "Ost", "Myr", "Tal", "Dra", "Esk", "Hol", "Ien", "Qua", "Sor", "Thal", "Und", "Var", "Wes", "Yll", "Zan", "Bry", "Cal", "Dol", "Fer", "Gal", "Hav", "Isk", "Jun", "Kes", "Lun", "Mar", "Nar", "Oss", "Al", "Ar", "Bal", "Bel", "Bor", "Bren", "Cor", "Dal", "Dar", "Del", "Dor", "Eld", "Fal", "Fen", "Gar", "Hal", "Har", "Hel", "Jor", "Kal", "Kel", "Kor", "Lar", "Lor", "Mal", "Mor", "Nal", "Nor", "Or", "Pel", "Ral", "Ren", "Sal", "Sol", "Tor", "Val", "Pal", "Ir", "Rel", "Yar", "Ul", "Mel", "Ced", "Sar", "Brek", "Er", "El", "En", "Harl", "Sel", "Zel", "Dren", "Il", "Ver", "Kir", "Nel", "Ter", "Per", "Jal", "Cas"],
+      "b": ["gard", "heim", "mar", "oth", "port", "reach", "stead", "vale", "wyn", "dun", "eth", "fall", "holm", "ia", "keep", "lund", "mere", "ness", "os", "ra", "shire", "thal", "ur", "ven", "wick", "ar", "burg", "crest", "del", "en", "hold", "watch", "ford", "bridge", "haven", "gate", "wall", "spire", "tower", "hall", "dale", "fell", "tor", "crag", "burgh", "berg", "stad", "land", "mark", "march", "wood", "holt", "shaw", "dell", "glen", "crown", "stone", "rock", "cairn", "barrow", "mound", "crossing", "elmar", "amren", "astren", "bren", "aren", "edan", "orval", "ebron", "edran", "osken", "adran", "odren", "achen", "adell", "obren", "embor", "ethen", "idran", "ambar", "ulmar", "elden", "evren", "urven", "avan", "aneth", "olmar", "endal", "athol", "estral", "irol", "alden", "ungar", "erven", "dalen", "aken", "cador", "onden", "ivren", "umber", "iskar"]
     }
   },
   "elf": {
@@ -33,8 +33,8 @@
       "any": ["{a}{b}"]
     },
     "words": {
-      "a": ["Syl", "Ael", "Lith", "Mira", "Nen", "Quel", "Thal", "Vana", "Ilu", "Cala", "Fae", "Gil", "Lora", "Ery", "Ama"],
-      "b": ["anor", "ethil", "dell", "wen", "ost", "mere", "lorn", "rond", "iel", "thir", "vale", "linde"]
+      "a": ["Syl", "Ael", "Lith", "Mira", "Nen", "Quel", "Thal", "Vana", "Ilu", "Cala", "Fae", "Gil", "Lora", "Ery", "Ama", "Al", "An", "Ar", "Bel", "Cael", "Cal", "Cel", "Eil", "El", "Eli", "Elen", "Fal", "Gal", "Hal", "Il", "Iri", "Lae", "Lar", "Lir", "Lor", "Lyr", "Mae", "Mel", "Mer", "Nae", "Nel", "Nir", "Ori", "Pel", "Ril", "Sel", "Ser", "Sil", "Sol", "Tal", "Tir", "Val", "Vael", "Yl", "Sael", "Laer", "Leth", "En", "Er", "Cer", "Del", "Hith", "Hel", "Men", "Ith", "Ol", "Nael", "Mael", "Len", "Or", "Lin", "Aer", "Fel", "Fil", "Ren", "Est"],
+      "b": ["anor", "ethil", "dell", "wen", "ost", "mere", "lorn", "rond", "iel", "thir", "vale", "linde", "ador", "alor", "amel", "amir", "anar", "anil", "arion", "asil", "athir", "elor", "enor", "eriel", "esil", "ethor", "ilor", "inor", "iriel", "isil", "ithil", "olon", "onor", "oriel", "orin", "othal", "ulon", "unar", "uriel", "valen", "veren", "veth", "glade", "grove", "wood", "brook", "spring", "leaf", "bough", "song", "mist", "star", "ialen", "alasse", "aneth", "ythea", "ionel", "aven", "eshar", "aleth", "asiel", "inaris", "ivren", "othil", "belin", "lathen", "dorel", "ardil", "ethren", "edhel", "eneth", "oren", "ulien", "edrin", "oruin", "athren", "iath", "evelin", "elisar", "uinel", "imbel", "aran", "erion", "alon", "ilien", "irith", "indrel", "ithal", "aelith", "elenne", "amaris"]
     }
   },
   "dwarf": {
@@ -42,8 +42,8 @@
       "any": ["{a}{b}"]
     },
     "words": {
-      "a": ["Khaz", "Dur", "Bar", "Gund", "Kar", "Thor", "Mor", "Zar", "Bel", "Dol", "Nar", "Grim", "Azg", "Hor", "Kel"],
-      "b": ["dum", "heim", "grad", "hold", "delve", "gar", "barak", "ruhn", "tharn", "kuld", "forge", "mund"]
+      "a": ["Khaz", "Dur", "Bar", "Gund", "Kar", "Thor", "Mor", "Zar", "Bel", "Dol", "Nar", "Grim", "Azg", "Hor", "Kel", "Az", "Bal", "Bor", "Brag", "Brok", "Dain", "Dal", "Dor", "Drak", "Drom", "Dun", "Far", "Fund", "Gar", "Gim", "Glor", "Gor", "Gran", "Grod", "Grom", "Grun", "Har", "Kaz", "Keld", "Khor", "Kor", "Krag", "Kraz", "Nor", "Or", "Thain", "Thrak", "Thror", "Tor", "Skor", "Grum", "Garn", "Fald", "Thol", "Gnar", "Urd", "Norg", "Kald", "Hruk", "Frum", "Zarn", "Volg", "Brak", "Gral", "Krum", "Varn", "Krad", "Tarn", "Ragn", "Stur", "Torv", "Darg", "Orm", "Dvek", "Drun", "Beld", "Ghar", "Gild", "Glod", "Kard", "Fenk", "Khar", "Lod", "Ruld", "Hald"],
+      "b": ["dum", "heim", "grad", "hold", "delve", "gar", "barak", "ruhn", "tharn", "kuld", "forge", "mund", "ad", "ak", "al", "an", "ar", "az", "bar", "berg", "bor", "burgh", "crag", "dale", "deep", "door", "fall", "fast", "fell", "gate", "hall", "hammer", "hearth", "helm", "hill", "keep", "kirk", "mark", "mine", "peak", "rock", "shaft", "spire", "stad", "stead", "stone", "tor", "vault", "wall", "watch", "thaldum", "agrom", "brakka", "erdan", "athom", "orrak", "gromar", "arrok", "akkar", "drogan", "kradur", "argam", "ekkar", "ezrum", "koram", "torum", "urdan", "izrum", "rumak", "bazan", "skeldan", "anruk", "kelgar", "irgan", "amrod", "beldum", "kardun", "haldan", "grondum", "garrum", "edrum", "ardok", "ulgar", "ordum", "khem", "adun", "garom", "aldum", "osram", "koldum"]
     }
   },
   "orc": {
@@ -51,8 +51,8 @@
       "any": ["{a}{b}"]
     },
     "words": {
-      "a": ["Gor", "Mug", "Ur", "Krag", "Lug", "Naz", "Rok", "Thok", "Ug", "Zug", "Bol", "Grom", "Skar", "Dro", "Azk"],
-      "b": ["gash", "rak", "dush", "mok", "hold", "pit", "maw", "rim", "tor", "zul"]
+      "a": ["Gor", "Mug", "Ur", "Krag", "Lug", "Naz", "Rok", "Thok", "Ug", "Zug", "Bol", "Grom", "Skar", "Dro", "Azk", "Az", "Bag", "Barg", "Bolg", "Borg", "Brag", "Brog", "Brug", "Dag", "Dorg", "Drag", "Dreg", "Drog", "Durg", "Gag", "Garg", "Gaz", "Gnar", "Grak", "Graz", "Grim", "Grog", "Grot", "Grul", "Grum", "Gug", "Gul", "Kag", "Karg", "Kaz", "Khag", "Korg", "Krog", "Kruk", "Lag", "Mag", "Morg", "Nag", "Thrak", "Nog", "Grud", "Drig", "Glug", "Gnob", "Zog", "Klob", "Skul", "Zag", "Skrag", "Mrok", "Krug", "Draz", "Gak", "Kriv", "Ruk", "Kraz", "Gvak", "Trug", "Ogr", "Vorg", "Khar", "Skab", "Narg", "Gruk", "Ugg", "Rag", "Thog", "Grek"],
+      "b": ["gash", "rak", "dush", "mok", "hold", "pit", "maw", "rim", "tor", "zul", "ak", "ar", "ash", "az", "bag", "bar", "bash", "bog", "bor", "burg", "crag", "dag", "dak", "dar", "dol", "dor", "dug", "duk", "dur", "fang", "gar", "gaz", "gor", "grak", "grim", "grog", "gul", "gut", "horn", "kag", "kar", "kaz", "khor", "krag", "luk", "mag", "mar", "mor", "muk", "arzug", "kragor", "mokka", "lobrak", "korgat", "argat", "roggat", "gromuk", "orzug", "zograt", "ezgar", "guram", "bokka", "drogun", "egga", "oggar", "thogar", "krozug", "gardug", "morzug", "brakka", "rugat", "gorat", "skarag", "akkar", "urzak", "grazum", "izrok", "uggrat", "narzug", "kakar", "gakar", "nograk", "okrat", "gabor", "drakka", "grokka", "iggat", "vagrat", "agga"]
     }
   },
   "japanese": {
@@ -60,8 +60,8 @@
       "any": ["{a}{b}"]
     },
     "words": {
-      "a": ["Aka", "Shiro", "Kita", "Minami", "Naga", "Oo", "Ko", "Taka", "Yama", "Kawa", "Hana", "Matsu", "Sakura", "Ishi", "Kami"],
-      "b": ["saki", "shima", "yama", "gawa", "hara", "zawa", "mura", "machi", "mori", "numa", "ura", "tsu"]
+      "a": ["Aka", "Shiro", "Kita", "Minami", "Naga", "Oo", "Ko", "Taka", "Yama", "Kawa", "Hana", "Matsu", "Sakura", "Ishi", "Kami", "Ao", "Kuro", "Ki", "Midori", "Higashi", "Nishi", "Naka", "Shimo", "O", "Shin", "Furu", "Hira", "Hiro", "Fuka", "Asa", "Haya", "Ara", "Sawa", "Mori", "Hayashi", "Take", "Ume", "Sugi", "Yanagi", "Kashiwa", "Tani", "Iwa", "Suna", "Shio", "Yu", "Fuku", "Kuri", "Ogi", "Tera", "Tori", "Kaji", "Tsuji", "Ike", "Kishi", "Hara", "Oka", "Numa", "Shira", "Hoshi", "Saka", "Ura", "Maki", "Mizo", "Hama", "Yoko", "Ono", "Kiku", "Koga", "Arai"],
+      "b": ["saki", "shima", "yama", "gawa", "hara", "zawa", "mura", "machi", "mori", "numa", "ura", "tsu", "kawa", "tani", "dani", "sawa", "hayashi", "bara", "no", "ta", "da", "cho", "shi", "hama", "iso", "misaki", "oka", "zaka", "saka", "mine", "dake", "take", "ike", "fuchi", "se", "watari", "hashi", "bashi", "mon", "jo", "shiro", "dera", "tera", "miya", "hachi", "seki", "ichi", "yado", "bayashi", "dai", "batake", "tsuka", "sakae", "jima", "taira", "michi", "kubo", "nada", "shimizu", "daira", "yachi", "hiroba", "izumi", "sone"]
     }
   },
   "chinese": {
@@ -69,8 +69,8 @@
       "any": ["{a}{b}"]
     },
     "words": {
-      "a": ["Bei", "Nan", "Dong", "Xi", "Chang", "Tai", "Qing", "Hong", "Yun", "Long", "Jin", "Shan", "Hai", "An", "Ning"],
-      "b": ["jing", "zhou", "yang", "an", "ning", "hai", "shan", "cheng", "men", "he"]
+      "a": ["Bei", "Nan", "Dong", "Xi", "Chang", "Tai", "Qing", "Hong", "Yun", "Long", "Jin", "Shan", "Hai", "An", "Ning", "Zhong", "Shang", "Xia", "Da", "Xiao", "Xin", "Gu", "Lao", "Bai", "Huang", "Yin", "Tie", "Shi", "He", "Jiang", "Hu", "Shui", "Lin", "Song", "Zhu", "Mei", "Tao", "Liu", "Hua", "Feng", "Ping", "Kang", "Fu", "Yong", "Guang", "Quan", "Chun", "Lu", "Mu", "Cheng", "Heng", "Cui", "Cang", "Lian", "Wan", "Ling", "Wu", "Qiu", "Rong", "Yan", "Hui", "Luo", "Gui", "Chi", "Tong"],
+      "b": ["jing", "zhou", "yang", "an", "ning", "hai", "shan", "cheng", "men", "he", "du", "fu", "xian", "zhen", "cun", "xiang", "gang", "kou", "guan", "qiao", "tan", "wan", "dao", "ling", "gu", "ping", "yuan", "chuan", "jiang", "hu", "ze", "chi", "quan", "tang", "pu", "ba", "tai", "lou", "ge", "ting", "lin", "tian", "chang", "shui", "shu", "guo", "zhai", "qin", "po", "fang", "wu", "bao", "dian", "feng"]
     }
   },
   "norse": {
@@ -78,8 +78,8 @@
       "any": ["{a}{b}"]
     },
     "words": {
-      "a": ["Ulf", "Stein", "Bjorn", "Eld", "Frost", "Grim", "Hav", "Is", "Lang", "Mjol", "Nord", "Skog", "Vik", "Thor", "Sund"],
-      "b": ["heim", "vik", "fjord", "stad", "by", "dal", "ness", "garth", "holm", "vang"]
+      "a": ["Ulf", "Stein", "Bjorn", "Eld", "Frost", "Grim", "Hav", "Is", "Lang", "Mjol", "Nord", "Skog", "Vik", "Thor", "Sund", "Ask", "Birk", "Eik", "Lind", "Furu", "Gran", "Hauk", "Orn", "Svan", "Hjort", "Elg", "Rein", "Ref", "Varg", "Orm", "Lax", "Sel", "Hval", "Sno", "Vind", "Storm", "Sol", "Myr", "Dal", "Fjell", "Berg", "Strand", "Vatn", "Kald", "Varm", "Breid", "Hoj", "Stor", "Lit", "Gull", "Mani", "Bjarga", "Hest", "Hraun", "Nes", "Arnar", "Fugla", "Geit", "Snæ", "Brekka", "Hross", "Regn", "Hauka", "Hasl", "Naut", "Eiki", "Ux", "Fisk", "Leir", "Lag", "Viði", "Saud", "Holta", "Birki", "Hagl", "Mel", "Reyni", "Aska", "Sand", "Grjot"],
+      "b": ["heim", "vik", "fjord", "stad", "by", "dal", "ness", "garth", "holm", "vang", "berg", "fjell", "nes", "ey", "skog", "mark", "land", "gard", "tun", "borg", "hus", "hof", "voll", "eng", "aker", "bakk", "strand", "sand", "sund", "straum", "foss", "vatn", "sjor", "myr", "hei", "lid", "kleiv", "skard", "gil", "hamar", "urd", "stein", "rud", "seter", "toft", "thorpe", "brekka", "laut", "myri", "fors", "gja", "hvamm", "bustad", "mos", "haug", "bol", "fit", "klett", "fjall", "botn", "eyrr", "holt", "rein", "lund", "tunga", "os", "thveit", "brunn", "sel", "bakki"]
     }
   },
   "arabic": {
@@ -87,8 +87,8 @@
       "any": ["{pre} al-{n}"]
     },
     "words": {
-      "pre": ["Qasr", "Bab", "Wadi", "Bir", "Tell", "Ain", "Souk", "Ras", "Jebel", "Dar"],
-      "n": ["Zaytun", "Nakhil", "Milh", "Tin", "Ward", "Hajar", "Ramla", "Nahr", "Tujjar", "Hammam", "Safar", "Qamar", "Rih", "Rumman", "Khubz"]
+      "pre": ["Qasr", "Bab", "Wadi", "Bir", "Tell", "Ain", "Souk", "Ras", "Jebel", "Dar", "Madinat", "Qaryat", "Dayr", "Hisn", "Qalat", "Burj", "Khan", "Suq", "Bayt", "Ayn", "Nahr", "Bahr", "Jabal", "Tall", "Sahl", "Marj", "Bustan", "Jazirat", "Mina", "Jisr", "Ribat", "Zawiya", "Mahallat", "Kafr", "Khirbat", "Sharm", "Khawr", "Ghadir", "Madrasa", "Mazar", "Markaz", "Makhzan", "Rabat", "Qal'at", "Maqam", "Maydan", "Masna'", "Marsa", "Saqiyat", "Hadiqat", "Hara", "Wahat", "Matla'", "Mamarr", "Qubbat", "Makhfar", "Hammam", "Sahil", "Bilad", "Manzil", "Rahbat"],
+      "n": ["Zaytun", "Nakhil", "Milh", "Tin", "Ward", "Hajar", "Ramla", "Nahr", "Tujjar", "Hammam", "Safar", "Qamar", "Rih", "Rumman", "Khubz", "Inab", "Tuffah", "Lawz", "Jawz", "Fustuq", "Qamh", "Shair", "Qutn", "Harir", "Suf", "Kattan", "Fakhar", "Zujaj", "Nuhas", "Hadid", "Fidda", "Dhahab", "Raml", "Sakhr", "Jibs", "Jir", "Kils", "Ma", "Uyun", "Anhar", "Jibal", "Riyah", "Shams", "Nujum", "Tuyur", "Saqr", "Ghazal", "Jamal", "Khayl", "Samak", "Lulu", "Marjan", "Za'tar", "Thalj", "Karm", "Qahwa", "Yasmin", "Sha'ir", "Sakhra", "Khayyat", "Najm", "Fiddah", "Haddad", "Matar", "Bahr", "Qasab", "Mishmish", "Rayhan", "Warraq", "Khazaf", "Sidr", "Hawa", "Sahab", "Barq", "Attar"]
     }
   },
   "latin": {
@@ -96,8 +96,8 @@
       "any": ["{a}{b}"]
     },
     "words": {
-      "a": ["Aqu", "Alb", "Ferr", "Flor", "Port", "Vill", "Camp", "Mont", "Vin", "Castr", "Silv", "Pon", "Arg", "Luc", "Oliv"],
-      "b": ["entum", "ia", "ona", "ium", "anum", "ella", "ina", "era", "entia", "ensis"]
+      "a": ["Aqu", "Alb", "Ferr", "Flor", "Port", "Vill", "Camp", "Mont", "Vin", "Castr", "Silv", "Pon", "Arg", "Luc", "Oliv", "Agr", "Alt", "Ant", "Argent", "Aur", "Bell", "Bon", "Cap", "Cast", "Cer", "Clar", "Col", "Cor", "Corn", "Fab", "Fav", "Fel", "Firm", "Font", "Form", "Fort", "Frig", "Fulv", "Gem", "Herb", "Hort", "Lav", "Magn", "Mar", "Nov", "Ost", "Petr", "Pin", "Pont", "Cerv", "Spin", "Ros", "Junip", "Hord", "Lign", "Gemm", "Fag", "Gran", "Ceram", "Cedr", "Frument", "Colum", "Ulm", "Rup", "Prun", "Mur", "Capr", "Sax", "Querc", "Salic", "Betul", "Tamar", "Citr", "Cann", "Fic", "Laur", "Popul", "Mal", "Cupress", "Pom"],
+      "b": ["entum", "ia", "ona", "ium", "anum", "ella", "ina", "era", "entia", "ensis", "a", "ae", "acum", "aria", "arium", "as", "ata", "atum", "ea", "eia", "ena", "enia", "ensa", "erium", "erna", "ernum", "esia", "esium", "eta", "etum", "iana", "ianum", "ica", "icum", "ida", "inium", "inum", "io", "is", "isa", "ola", "olum", "onia", "osa", "ula", "um", "ensia", "aea", "anda", "ilium", "iola", "esca", "icula", "enum", "iaca", "onum", "enna", "ilia", "illum", "alis", "enae", "iacum", "illa", "ellae", "eria", "aena", "illae", "iva", "enda", "enium"]
     }
   }
 }

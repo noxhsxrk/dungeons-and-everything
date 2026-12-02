@@ -13,7 +13,8 @@ random_name.py — names built from word lists by dice, so a name is never the G
 Kinds: npc (a person), alias (a byname), faction (a group), town (a settlement), venue (a shop, inn, school,
 temple), land (a region, water, height or wild place), creature (a beast or a spirit), item (a relic, a vessel),
 title (a quest, chapter, case or beat), deity (a god or a faith's figure), power (a technique or spell),
-event (a festival or contest). A new kind is a new file.
+event (a festival or contest), calendar (a month or a weekday: `-n 12` for a year), people (a people, species
+or folk). A new kind is a new file.
 
 Words live in data/names/<kind>.json, one file per kind:
 
@@ -188,9 +189,15 @@ def main(argv=None) -> int:
             print(prompt(a.kind, a.set, data[a.set]))
             return 0
         rng = random.Random(a.seed) if a.seed is not None else random.SystemRandom()
+        seen = set()
         for _ in range(max(1, a.n)):
-            name = rng.choice(mixed) if mixed else a.set
-            print(draw(data[name], a.group, rng) + (f"  [{name}]" if mixed else ""))
+            for _try in range(20):                        # -n 12 for a year's months: no name twice in one call
+                name = rng.choice(mixed) if mixed else a.set
+                line = draw(data[name], a.group, rng) + (f"  [{name}]" if mixed else "")
+                if line not in seen:
+                    break
+            seen.add(line)
+            print(line)
     except (ValueError, OSError) as exc:
         print(str(exc), file=sys.stderr)
         return 2

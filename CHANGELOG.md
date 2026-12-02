@@ -8,6 +8,25 @@ The installed version is in the `VERSION` file at the repo root. Run `/dne updat
 
 ## [Unreleased]
 
+## [2.1.7-alpha] — 2026-12-02 — More words
+
+Two files of words written by other models, read line by line before they went in.
+
+### Added
+- Name lists: 12,523 more words across the twelve kinds there were (a person 2,220 → 7,839, a settlement 447 → 1,895, a group 370 → 993). Patterns are unchanged, so every set makes many more names and the same few come up far less often.
+- Two more kinds of name: `calendar` (the months and weekdays of an invented calendar; `-n 12` gives a year with no name twice) and `people` (a people, species or folk). Thai, English and fantasy sets each.
+- Story shape lists: 460 more lines; each of the nine lists goes from 20–36 lines to 68–93.
+
+### Not taken from those files
+- About 130 name parts that broke when joined: Celtic prefixes that need a space the pattern does not have (`NiAulay`), Slavic endings that start with a consonant or belong to the other sex (`Orlvich`), whole Norse names given as name parts, orc and goblin endings that read as `omg`, dwarf family names from animal parts, bodies of a court or an army in the modern Thai group list.
+- Group names that read as a joke in a serious story: household things in the modern Thai lists (a "fan fund", a "microwave society"), kitchen things in the English ones (`Trust of the Mitten`), courts and army units as a kind of group, and playful describers in the fantasy ones (`The Bashful Legion`). The modern Thai list gains 46 things a real group forms around instead: a trade, a game, a route, a kind of member.
+- 260 story lines tied to one setting (a ferry, a kiln, a flock, a village pump) or pointing at something no other line sets up. These lists are rolled for every genre.
+
+### Fixed
+- Five tests of `character.py` read the machine's own active campaign and failed wherever that campaign runs on Braid; they now run against an empty campaign folder.
+- `random_name.py -n N` no longer prints the same name twice in one call.
+- `test_verb_table` is skipped, not an error, on a machine without pyyaml.
+
 ## [2.1.6-alpha] — 2026-12-02 — Story shape by dice
 
 Found by the first watched Theater session and by creating the same campaign six times (three on 2.1.4, three on this version): the old version gave a council as the opposition all three times, a registry or accounts office as the second faction, and the same surname twice; this one gave a company sold last week that does not know it is in the way, a retired champion who wants to be stopped, and a crowd that has already decided.
